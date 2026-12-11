@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -29,6 +30,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
@@ -42,11 +44,12 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
- * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, and the Fire item.
+ * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, the Fire item,
+ * and a custom music disc.
  * The dimensions, biomes, ore generation, loot, recipes and advancements are
  * data files under src/main/resources/data/slopdims.
  */
-public final class SlopDims implements ModInitializer {
+public final class SpopDims implements ModInitializer {
     public static final String MOD_ID = "slopdims";
 
     public static Identifier id(final String path) {
@@ -83,7 +86,7 @@ public final class SlopDims implements ModInitializer {
             .sound(SoundType.GLASS));
 
     public static final Block JUMBLE_PORTAL = registerBlockWithoutItem("jumble_portal",
-        SlopPortalBlock::new,
+        SpopPortalBlock::new,
         BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_CYAN)
             .noCollision()
@@ -149,21 +152,21 @@ public final class SlopDims implements ModInitializer {
         props -> new PortalKeyItem(props, JUMBLE_PORTAL), new Item.Properties().stacksTo(1));
 
     // ----------------------------------------------------------------- tools
-    // The first argument of SlopMaterials.damage is netherite's own attack damage argument.
+    // The first argument of SpopMaterials.damage is netherite's own attack damage argument.
     public static final Item SLOPSTEEL_SWORD = registerItem("slopsteel_sword", Item::new,
-        new Item.Properties().sword(SlopMaterials.TOOL, SlopMaterials.damage(3.0F), -2.4F).fireResistant());
+        new Item.Properties().sword(SlopMaterials.TOOL, SpopMaterials.damage(3.0F), -2.4F).fireResistant());
 
     public static final Item SLOPSTEEL_PICKAXE = registerItem("slopsteel_pickaxe", Item::new,
-        new Item.Properties().pickaxe(SlopMaterials.TOOL, SlopMaterials.damage(1.0F), -2.8F).fireResistant());
+        new Item.Properties().pickaxe(SlopMaterials.TOOL, SpopMaterials.damage(1.0F), -2.8F).fireResistant());
 
     public static final Item SLOPSTEEL_AXE = registerItem("slopsteel_axe", Item::new,
-        new Item.Properties().axe(SlopMaterials.TOOL, SlopMaterials.damage(5.0F), -3.0F).fireResistant());
+        new Item.Properties().axe(SlopMaterials.TOOL, SpopMaterials.damage(5.0F), -3.0F).fireResistant());
 
     public static final Item SLOPSTEEL_SHOVEL = registerItem("slopsteel_shovel", Item::new,
-        new Item.Properties().shovel(SlopMaterials.TOOL, SlopMaterials.damage(1.5F), -3.0F).fireResistant());
+        new Item.Properties().shovel(SlopMaterials.TOOL, SpopMaterials.damage(1.5F), -3.0F).fireResistant());
 
     public static final Item SLOPSTEEL_HOE = registerItem("slopsteel_hoe", Item::new,
-        new Item.Properties().hoe(SlopMaterials.TOOL, SlopMaterials.damage(-4.0F), 0.0F).fireResistant());
+        new Item.Properties().hoe(SlopMaterials.TOOL, SpopMaterials.damage(-4.0F), 0.0F).fireResistant());
 
     // ----------------------------------------------------------------- armor
     public static final Item SLOPSTEEL_HELMET = registerItem("slopsteel_helmet", Item::new,
@@ -178,6 +181,15 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
+    // ------------------------------------------------------------ music disc
+    public static final SoundEvent MUSIC_DISC_ADMIRING_YOU_SOUND = registerSoundEvent("music_disc.admiring_you");
+
+    public static final ResourceKey<JukeboxSong> ADMIRING_YOU_SONG =
+        ResourceKey.create(Registries.JUKEBOX_SONG, id("admiring_you"));
+
+    public static final Item MUSIC_DISC_ADMIRING_YOU = registerItem("music_disc_admiring_you",
+        Item::new,
+        new Item.Properties().stacksTo(1).jukeboxPlayable(ADMIRING_YOU_SONG));
 
     // ---------------------------------------------------------- creature eggs
     public static final Item PETAL_STALKER_SPAWN_EGG = registerItem("petal_stalker_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.PETAL_STALKER));
@@ -205,6 +217,7 @@ public final class SlopDims implements ModInitializer {
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
+                    MUSIC_DISC_ADMIRING_YOU,
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
@@ -287,6 +300,11 @@ public final class SlopDims implements ModInitializer {
     }
 
     // --------------------------------------------------------------- helpers
+    private static SoundEvent registerSoundEvent(final String name) {
+        final Identifier id = id(name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.of(id));
+    }
+
     private static Item registerItem(final String name, final Function<Item.Properties, Item> factory,
                                      final Item.Properties properties) {
         final ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name));
