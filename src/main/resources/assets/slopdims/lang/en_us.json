@@ -21,5 +21,15 @@
   "item.slopdims.jumble_key": "Jumble Key",
   "item.slopdims.music_disc_admiring_you": "Music Disc",
   "block.slopdims.blossom_portal": "Blossomlands Portal",
-  "block.slopdims.jumble_portal": "Jumble Portal"
+  "block.slopdims.jumble_portal": "Jumble Portal",
+  "block.slopdims.alpha_grass": "Alpha Grass",
+  "item.slopdims.alpha_grass": "Alpha Grass",
+  "block.slopdims.alpha_dirt": "Alpha Dirt",
+  "item.slopdims.alpha_dirt": "Alpha Dirt",
+  "block.slopdims.alpha_wood": "Alpha Wood",
+  "item.slopdims.alpha_wood": "Alpha Wood",
+  "block.slopdims.alpha_leaf": "Alpha Leaf",
+  "item.slopdims.alpha_leaf": "Alpha Leaf",
+  "block.slopdims.alpha_cobblestone": "Alpha Cobblestone",
+  "item.slopdims.alpha_cobblestone": "Alpha Cobblestone"
 }

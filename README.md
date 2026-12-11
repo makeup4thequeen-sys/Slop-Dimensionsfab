@@ -27,6 +27,10 @@ To test without installing: `./gradlew runClient`.
 - Rosite Gem + Chaosium Gem (shapeless) = Slopsteel Ingot, then craft sword, pickaxe, axe, shovel, hoe,
   helmet, chestplate, leggings, boots from ingots and sticks like netherite-tier gear.
 - Advancements under the "Slop Dimensions" tab.
+- **Alpha island**: a small floating island in The Jumble at x=128, y=270, z=128, built from five Alpha-textured blocks
+  (Alpha Grass, Alpha Dirt, Alpha Wood, Alpha Leaf, Alpha Cobblestone). It builds itself the first time anyone
+  is in The Jumble. Visit it with `/execute in slopdims:jumble run tp @s 128 272 128`. The textures are supplied
+  by the mod's author from their own copy of the game. All five blocks are in the creative tab.
 
 ## 5.2x netherite
 Durability, mining speed, attack damage (total), enchantability, armor points, toughness and
