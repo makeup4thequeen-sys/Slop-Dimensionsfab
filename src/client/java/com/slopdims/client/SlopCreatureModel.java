@@ -34,7 +34,7 @@ public final class SlopCreatureModel extends EntityModel<LivingEntityRenderState
         PartDefinition root = mesh.getRoot();
         if (style == 11) {
             root.addOrReplaceChild("sheldon_sprite", CubeListBuilder.create().texOffs(64, 16)
-                .addBox(-64.0F, -218.0F, -0.5F, 128.0F, 218.0F, 1.0F), PartPose.ZERO);
+                .addBox(-42.0F, -218.0F, -0.5F, 84.0F, 218.0F, 1.0F), PartPose.ZERO);
             return LayerDefinition.create(mesh, 512, 256);
         }
         float bodyW = style == 10 ? 12 : (style == 8 ? 10 : 7 + (style % 3));
