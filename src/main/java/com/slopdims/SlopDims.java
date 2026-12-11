@@ -86,6 +86,17 @@ public final class SlopDims implements ModInitializer {
             .lightLevel(state -> 11)
             .sound(SoundType.GLASS));
 
+    // ----------------------------------------------------------- Jumblewood
+    public static final Block JUMBLEWOOD_LOG = registerBlock("jumblewood_log",
+        Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+            .strength(2.0F).sound(SoundType.WOOD));
+    public static final Block STRIPPED_JUMBLEWOOD_LOG = registerBlock("stripped_jumblewood_log",
+        Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+            .strength(2.0F).sound(SoundType.WOOD));
+    public static final Block JUMBLEWOOD_PLANKS = registerBlock("jumblewood_planks",
+        Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+            .strength(2.0F).sound(SoundType.WOOD));
+
     // ------------------------------------------------------------- materials
     public static final Item ROSITE_GEM = registerItem("rosite_gem", Item::new, new Item.Properties());
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
@@ -140,6 +151,7 @@ public final class SlopDims implements ModInitializer {
             .displayItems((params, output) -> {
                 for (final Item item : List.of(
                     BLOSSOM_KEY, JUMBLE_KEY,
+                    JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
