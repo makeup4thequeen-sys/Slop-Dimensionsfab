@@ -29,6 +29,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -88,10 +89,10 @@ public final class SlopDims implements ModInitializer {
 
     // ----------------------------------------------------------- Jumblewood
     public static final Block JUMBLEWOOD_LOG = registerBlock("jumblewood_log",
-        Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+        RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
             .strength(2.0F).sound(SoundType.WOOD));
     public static final Block STRIPPED_JUMBLEWOOD_LOG = registerBlock("stripped_jumblewood_log",
-        Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+        RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
             .strength(2.0F).sound(SoundType.WOOD));
     public static final Block JUMBLEWOOD_PLANKS = registerBlock("jumblewood_planks",
         Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
