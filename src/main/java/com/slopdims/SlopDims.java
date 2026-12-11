@@ -113,6 +113,7 @@ public final class SlopDims implements ModInitializer {
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
+    public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
 
     // ----------------------------------------------------------- status effects
     public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
@@ -183,6 +184,7 @@ public final class SlopDims implements ModInitializer {
 
     // ------------------------------------------------------------ music disc
     public static final SoundEvent MUSIC_DISC_ADMIRING_YOU_SOUND = registerSoundEvent("music_disc.admiring_you");
+    public static final SoundEvent BAZINGA_SOUND = registerSoundEvent("bazinga");
 
     public static final ResourceKey<JukeboxSong> ADMIRING_YOU_SONG =
         ResourceKey.create(Registries.JUKEBOX_SONG, id("admiring_you"));
@@ -218,7 +220,7 @@ public final class SlopDims implements ModInitializer {
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
-                    MUSIC_DISC_ADMIRING_YOU,
+                    MUSIC_DISC_ADMIRING_YOU, MODEL_TRAIN,
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
