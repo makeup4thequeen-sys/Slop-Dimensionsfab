@@ -1,22 +1,30 @@
 package com.slopdims;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.Function;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -105,10 +113,55 @@ public final class SlopDims implements ModInitializer {
             })
             .build());
 
+    // ---------------------------------------------------------------- travel
+    private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
+    private static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
+    private static final int TRAVEL_COOLDOWN_TICKS = 40;
+    private static final Map<UUID, Integer> TRAVEL_COOLDOWN = new HashMap<>();
+
     @Override
     public void onInitialize() {
-        // All registration happens in the static initializers above, which run
-        // when Fabric loads this class. Nothing else to do.
+        // Registration happens in the static initializers above, which run when
+        // Fabric loads this class. Here we only hook up dimension travel:
+        // sneak on Crying Obsidian (Blossomlands) or a Lodestone (The Jumble).
+        ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
+    }
+
+    private static void tickTravel(final MinecraftServer server) {
+        final int now = server.getTickCount();
+        for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (!player.isShiftKeyDown()) {
+                continue;
+            }
+            final Integer readyAt = TRAVEL_COOLDOWN.get(player.getUUID());
+            if (readyAt != null && now < readyAt) {
+                continue;
+            }
+
+            final Block below = player.level().getBlockState(player.blockPosition().below()).getBlock();
+            final ResourceKey<Level> here = player.level().dimension();
+            String function = null;
+            if (below == Blocks.CRYING_OBSIDIAN) {
+                if (here == Level.OVERWORLD) {
+                    function = "enter_blossomlands";
+                } else if (here == BLOSSOMLANDS) {
+                    function = "go_home";
+                }
+            } else if (below == Blocks.LODESTONE) {
+                if (here == Level.OVERWORLD) {
+                    function = "enter_jumble";
+                } else if (here == JUMBLE) {
+                    function = "go_home";
+                }
+            }
+            if (function == null) {
+                continue;
+            }
+
+            TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                "execute as " + player.getStringUUID() + " at @s run function " + MOD_ID + ":" + function);
+        }
     }
 
     // --------------------------------------------------------------- helpers

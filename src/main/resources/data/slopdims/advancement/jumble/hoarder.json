@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:chaosium_gem"
+    },
+    "title": {
+      "text": "Chaos Hoarder"
+    },
+    "description": {
+      "text": "Collect 32 Chaosium Gems."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:jumble/chaosium",
+  "criteria": {
+    "gems": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:chaosium_gem",
+            "count": {
+              "min": 32
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}
