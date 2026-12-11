@@ -6,6 +6,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
@@ -55,7 +56,7 @@ public final class SlopCreature extends Monster {
             remaining -= taken;
         }
         ItemStack train = new ItemStack(SlopDims.MODEL_TRAIN);
-        player.getInventory().placeItemBackInInventory(train);
+        player.getInventory().placeItemBackInInventory(train, Prediction.SERVER_ONLY);
         level().playSound(null, blockPosition(), SlopDims.BAZINGA_SOUND, SoundSource.NEUTRAL, 1.0F, 1.0F);
         player.sendSystemMessage(Component.literal("Sheldon: A precision-engineered model train. Bazinga!"));
         return InteractionResult.SUCCESS;
