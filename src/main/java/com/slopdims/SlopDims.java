@@ -235,7 +235,7 @@ public final class SlopDims implements ModInitializer {
     // --------------------------------------------------------------- helpers
     private static SoundEvent registerSoundEvent(final String name) {
         final Identifier id = id(name);
-        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.of(id));
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
     }
 
     private static Item registerItem(final String name, final Function<Item.Properties, Item> factory,
