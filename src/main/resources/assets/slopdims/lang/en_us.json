@@ -25,5 +25,16 @@
   "block.slopdims.stripped_jumblewood_log": "Stripped Jumblewood Log",
   "block.slopdims.jumblewood_planks": "Jumblewood Planks",
   "effect.slopdims.spinal_surge": "Spinal Surge",
-  "effect.slopdims.nerve_rot": "Nerve Rot"
+  "effect.slopdims.nerve_rot": "Nerve Rot",
+  "entity.slopdims.petal_stalker": "Petal Stalker",
+  "entity.slopdims.thornback": "Thornback",
+  "entity.slopdims.nectar_wisp": "Nectar Wisp",
+  "entity.slopdims.briarling": "Briarling",
+  "entity.slopdims.roseguard": "Roseguard",
+  "entity.slopdims.static_hound": "Static Hound",
+  "entity.slopdims.glitch_mite": "Glitch Mite",
+  "entity.slopdims.null_walker": "Null Walker",
+  "entity.slopdims.fracture_brute": "Fracture Brute",
+  "entity.slopdims.error_wraith": "Error Wraith",
+  "entity.slopdims.spine_floater": "Spine Floater"
 }
