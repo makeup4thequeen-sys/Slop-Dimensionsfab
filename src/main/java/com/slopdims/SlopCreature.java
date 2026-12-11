@@ -1,5 +1,9 @@
 package com.slopdims;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -17,11 +21,13 @@ import net.minecraft.world.level.Level;
 /** Shared AI base for Slop Dimensions' original, separately registered creatures. */
 public final class SlopCreature extends Monster {
     private final int creatureStyle;
+    private final ServerBossEvent bossBar = new ServerBossEvent(Component.literal("Spine Floater"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
 
     public SlopCreature(EntityType<? extends SlopCreature> type, Level level, int creatureStyle) {
         super(type, level);
         this.creatureStyle = creatureStyle;
         this.xpReward = creatureStyle == 10 ? 80 : creatureStyle >= 5 ? 12 : 8;
+        if (creatureStyle == 10) setNoGravity(true);
     }
 
     public int getCreatureStyle() {
