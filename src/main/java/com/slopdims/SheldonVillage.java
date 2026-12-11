@@ -67,8 +67,7 @@ public final class SheldonVillage {
                     ensureSheldon(level, village.x, village.z, floorY + 1);
 
                     if (distanceSquared <= DISCOVER_RADIUS * DISCOVER_RADIUS
-                        && !player.getTags().contains(DISCOVERY_TAG)) {
-                        player.addTag(DISCOVERY_TAG);
+                        && player.addTag(DISCOVERY_TAG)) {
                         server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                             "execute as " + player.getStringUUID()
                                 + " at @s run advancement grant @s only slopdims:jumble/bazinga");
