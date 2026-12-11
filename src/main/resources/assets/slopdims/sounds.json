@@ -1,0 +1,10 @@
+{
+  "music_disc.admiring_you": {
+    "sounds": [
+      {
+        "name": "slopdims:music_disc/admiring_you",
+        "stream": true
+      }
+    ]
+  }
+}
