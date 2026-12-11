@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,10 +22,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -105,6 +110,37 @@ public final class SlopDims implements ModInitializer {
 
     /** The classic ingredient for chainmail armor. Only found in dungeon chests in The Jumble. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
+
+    // ----------------------------------------------------------- status effects
+    public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
+        BuiltInRegistries.MOB_EFFECT, id("spinal_surge"),
+        new MobEffect(MobEffectCategory.BENEFICIAL, 0x8FD7E8) {
+            @Override
+            public boolean shouldApplyEffectTickThisTick(final int duration, final int amplifier) {
+                return duration % Math.max(1, 40 >> amplifier) == 0;
+            }
+
+            @Override
+            public boolean applyEffectTick(final ServerLevel level, final LivingEntity entity, final int amplifier) {
+                entity.heal(1.0F + amplifier);
+                return true;
+            }
+        });
+
+    public static final Holder<MobEffect> NERVE_ROT = Registry.registerForHolder(
+        BuiltInRegistries.MOB_EFFECT, id("nerve_rot"),
+        new MobEffect(MobEffectCategory.HARMFUL, 0xA56B9B) {
+            @Override
+            public boolean shouldApplyEffectTickThisTick(final int duration, final int amplifier) {
+                return duration % Math.max(1, 40 >> amplifier) == 0;
+            }
+
+            @Override
+            public boolean applyEffectTick(final ServerLevel level, final LivingEntity entity, final int amplifier) {
+                entity.hurtServer(level, level.damageSources().magic(), 1.0F + amplifier);
+                return true;
+            }
+        });
 
     // ------------------------------------------------------------------ keys
     public static final Item BLOSSOM_KEY = registerItem("blossom_key",
