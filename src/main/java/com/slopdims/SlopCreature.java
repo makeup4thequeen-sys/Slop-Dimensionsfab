@@ -2,7 +2,6 @@ package com.slopdims;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -30,7 +29,6 @@ public final class SlopCreature extends Monster {
         if (creatureStyle == 10) setNoGravity(true);
         if (creatureStyle == 11) {
             setPersistenceRequired();
-            setInvulnerable(true);
         }
     }
 
