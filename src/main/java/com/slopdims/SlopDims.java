@@ -178,6 +178,20 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
+
+    // ---------------------------------------------------------- creature eggs
+    public static final Item PETAL_STALKER_SPAWN_EGG = registerItem("petal_stalker_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.PETAL_STALKER));
+    public static final Item THORNBACK_SPAWN_EGG = registerItem("thornback_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.THORNBACK));
+    public static final Item NECTAR_WISP_SPAWN_EGG = registerItem("nectar_wisp_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.NECTAR_WISP));
+    public static final Item BRIARLING_SPAWN_EGG = registerItem("briarling_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.BRIARLING));
+    public static final Item ROSEGUARD_SPAWN_EGG = registerItem("roseguard_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.ROSEGUARD));
+    public static final Item STATIC_HOUND_SPAWN_EGG = registerItem("static_hound_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.STATIC_HOUND));
+    public static final Item GLITCH_MITE_SPAWN_EGG = registerItem("glitch_mite_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.GLITCH_MITE));
+    public static final Item NULL_WALKER_SPAWN_EGG = registerItem("null_walker_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.NULL_WALKER));
+    public static final Item FRACTURE_BRUTE_SPAWN_EGG = registerItem("fracture_brute_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.FRACTURE_BRUTE));
+    public static final Item ERROR_WRAITH_SPAWN_EGG = registerItem("error_wraith_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.ERROR_WRAITH));
+    public static final Item SPINE_FLOATER_SPAWN_EGG = registerItem("spine_floater_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SPINE_FLOATER));
+
     // ------------------------------------------------------------------- tab
     public static final CreativeModeTab SLOP_TAB = Registry.register(
         BuiltInRegistries.CREATIVE_MODE_TAB,
@@ -192,7 +206,11 @@ public final class SlopDims implements ModInitializer {
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
-                    SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS
+                    SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
+                    PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
+                    BRIARLING_SPAWN_EGG, ROSEGUARD_SPAWN_EGG, STATIC_HOUND_SPAWN_EGG,
+                    GLITCH_MITE_SPAWN_EGG, NULL_WALKER_SPAWN_EGG, FRACTURE_BRUTE_SPAWN_EGG,
+                    ERROR_WRAITH_SPAWN_EGG, SPINE_FLOATER_SPAWN_EGG
                 )) {
                     output.accept(item);
                 }
