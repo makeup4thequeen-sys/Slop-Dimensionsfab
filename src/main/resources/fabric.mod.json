@@ -1,19 +1,26 @@
 {
-	"schemaVersion": 1,
-	"id": "slopdims",
-	"version": "${version}",
-	"name": "Slop Dimensions",
-	"description": "Two custom dimensions (the Blossomlands and The Jumble), a custom ore in each, and Slopsteel armor and tools that are 5.2 times better than netherite.",
-	"authors": ["Claude"],
-	"license": "MIT",
-	"environment": "*",
-	"entrypoints": {
-		"main": ["com.slopdims.SlopDims"]
-	},
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "slopdims",
+  "version": "${version}",
+  "name": "Slop Dimensions",
+  "description": "Two custom dimensions (the Blossomlands and The Jumble), a custom ore in each, and Slopsteel armor and tools that are 5.2 times better than netherite.",
+  "authors": [
+    "Claude"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.slopdims.SlopDims"
+    ],
+    "client": [
+      "com.slopdims.client.SlopDimsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }
