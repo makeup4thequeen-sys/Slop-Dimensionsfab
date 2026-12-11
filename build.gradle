@@ -4,9 +4,12 @@ plugins {
 }
 
 loom {
+	splitEnvironmentSourceSets()
+
 	mods {
 		"slopdims" {
 			sourceSet sourceSets.main
+			sourceSet sourceSets.client
 		}
 	}
 }
