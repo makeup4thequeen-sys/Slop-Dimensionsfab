@@ -18,6 +18,11 @@ public final class SlopCreatureModel extends EntityModel<LivingEntityRenderState
     public SlopCreatureModel(ModelPart root, int style) {
         super(root);
         this.style = style;
+        if (style == 11) {
+            root.xScale = 0.125F;
+            root.yScale = 0.125F;
+            root.zScale = 0.125F;
+        }
     }
 
     public static ModelLayerLocation layer(int style) {
@@ -27,6 +32,11 @@ public final class SlopCreatureModel extends EntityModel<LivingEntityRenderState
     public static LayerDefinition createLayer(int style) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
+        if (style == 11) {
+            root.addOrReplaceChild("sheldon_sprite", CubeListBuilder.create().texOffs(64, 16)
+                .addBox(-64.0F, -218.0F, -0.5F, 128.0F, 218.0F, 1.0F), PartPose.ZERO);
+            return LayerDefinition.create(mesh, 512, 256);
+        }
         float bodyW = style == 10 ? 12 : (style == 8 ? 10 : 7 + (style % 3));
         float bodyH = style == 10 ? 14 : (style == 8 ? 10 : 8);
         root.addOrReplaceChild("core", CubeListBuilder.create().texOffs(0, 0)

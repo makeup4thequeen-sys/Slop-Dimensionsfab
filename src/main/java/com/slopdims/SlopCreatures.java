@@ -34,12 +34,19 @@ public final class SlopCreatures {
     public static final EntityType<SlopCreature> ERROR_WRAITH = register("error_wraith", 0.85F, 1.9F, 9, 26, 0.32, 6, 2);
 
     public static final EntityType<SlopCreature> SPINE_FLOATER = register("spine_floater", 2.0F, 3.4F, 10, 260, 0.26, 16, 12);
+    public static final EntityType<SlopCreature> SHELDON = register("sheldon", 1.1F, 1.8F, 11, 20, 0.18, 0, 0, MobCategory.CREATURE);
 
     private static EntityType<SlopCreature> register(String name, float width, float height, int style,
                                                        double health, double speed, double damage, double armor) {
+        return register(name, width, height, style, health, speed, damage, armor, MobCategory.MONSTER);
+    }
+
+    private static EntityType<SlopCreature> register(String name, float width, float height, int style,
+                                                       double health, double speed, double damage, double armor,
+                                                       MobCategory category) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, SlopDims.id(name));
         EntityType<SlopCreature> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
-            EntityType.Builder.<SlopCreature>of((entityType, level) -> new SlopCreature(entityType, level, style), MobCategory.MONSTER)
+            EntityType.Builder.<SlopCreature>of((entityType, level) -> new SlopCreature(entityType, level, style), category)
                 .sized(width, height).clientTrackingRange(10).build(key));
         FabricDefaultAttributeRegistry.register(type, SlopCreature.attributes(health, speed, damage, armor));
         return type;
@@ -71,7 +78,7 @@ public final class SlopCreatures {
             if (level.getRandom().nextInt(4) == 0) {
                 List<EntityType<SlopCreature>> pool = blossom ? BLOSSOM_MOBS : JUMBLE_MOBS;
                 if (level.getEntitiesOfClass(SlopCreature.class, player.getBoundingBox().inflate(40),
-                    mob -> mob.getCreatureStyle() != 10).size() < 8) {
+                    mob -> mob.getCreatureStyle() < 10).size() < 8) {
                     EntityType<SlopCreature> chosen = pool.get(level.getRandom().nextInt(pool.size()));
                     spawnNearPlayer(level, player, chosen, pool.indexOf(chosen) + (blossom ? 0 : 5));
                 }

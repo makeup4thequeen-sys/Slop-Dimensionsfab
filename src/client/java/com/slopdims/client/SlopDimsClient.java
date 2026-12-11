@@ -8,7 +8,7 @@ import com.slopdims.SlopCreatures;
 public final class SlopDimsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        for (int style = 0; style <= 10; style++) {
+        for (int style = 0; style <= 11; style++) {
             final int selectedStyle = style;
             ModelLayerRegistry.registerModelLayer(SlopCreatureModel.layer(style),
                 () -> SlopCreatureModel.createLayer(selectedStyle));
@@ -24,5 +24,6 @@ public final class SlopDimsClient implements ClientModInitializer {
         EntityRenderers.register(SlopCreatures.FRACTURE_BRUTE, c -> new SlopCreatureRenderer(c, 8));
         EntityRenderers.register(SlopCreatures.ERROR_WRAITH, c -> new SlopCreatureRenderer(c, 9));
         EntityRenderers.register(SlopCreatures.SPINE_FLOATER, c -> new SlopCreatureRenderer(c, 10));
+        EntityRenderers.register(SlopCreatures.SHELDON, c -> new SlopCreatureRenderer(c, 11));
     }
 }

@@ -1,0 +1,14 @@
+{
+  "display": {
+    "icon": {"id":"minecraft:emerald"},
+    "title": {"text":"Bazinga"},
+    "description": {"text":"Find Sheldon Village in The Jumble."},
+    "frame":"goal",
+    "show_toast":true,
+    "announce_to_chat":true,
+    "hidden":false
+  },
+  "parent":"slopdims:jumble/enter",
+  "criteria":{"found_sheldon_village":{"trigger":"minecraft:tick"}},
+  "rewards":{"experience":250}
+}
