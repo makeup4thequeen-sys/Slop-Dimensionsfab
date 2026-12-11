@@ -37,6 +37,7 @@
   "entity.slopdims.fracture_brute": "Fracture Brute",
   "entity.slopdims.error_wraith": "Error Wraith",
   "entity.slopdims.spine_floater": "Spine Floater",
+  "entity.slopdims.sheldon": "Sheldon",
   "item.slopdims.petal_stalker_spawn_egg": "Petal Stalker Spawn Egg",
   "item.slopdims.thornback_spawn_egg": "Thornback Spawn Egg",
   "item.slopdims.nectar_wisp_spawn_egg": "Nectar Wisp Spawn Egg",
@@ -47,5 +48,6 @@
   "item.slopdims.null_walker_spawn_egg": "Null Walker Spawn Egg",
   "item.slopdims.fracture_brute_spawn_egg": "Fracture Brute Spawn Egg",
   "item.slopdims.error_wraith_spawn_egg": "Error Wraith Spawn Egg",
-  "item.slopdims.spine_floater_spawn_egg": "Spine Floater Spawn Egg"
+  "item.slopdims.spine_floater_spawn_egg": "Spine Floater Spawn Egg",
+  "item.slopdims.sheldon_spawn_egg": "Sheldon Spawn Egg"
 }
