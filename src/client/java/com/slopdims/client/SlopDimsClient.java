@@ -1,7 +1,7 @@
 package com.slopdims.client;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import com.slopdims.SlopCreatures;
 
@@ -10,7 +10,7 @@ public final class SlopDimsClient implements ClientModInitializer {
     public void onInitializeClient() {
         for (int style = 0; style <= 10; style++) {
             final int selectedStyle = style;
-            EntityModelLayerRegistry.registerModelLayer(SlopCreatureModel.layer(style),
+            ModelLayerRegistry.registerModelLayer(SlopCreatureModel.layer(style),
                 () -> SlopCreatureModel.createLayer(selectedStyle));
         }
         EntityRenderers.register(SlopCreatures.PETAL_STALKER, c -> new SlopCreatureRenderer(c, 0));
