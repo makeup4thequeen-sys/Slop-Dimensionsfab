@@ -49,7 +49,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
  * The dimensions, biomes, ore generation, loot, recipes and advancements are
  * data files under src/main/resources/data/slopdims.
  */
-public final class SpopDims implements ModInitializer {
+public final class SlopDims implements ModInitializer {
     public static final String MOD_ID = "slopdims";
 
     public static Identifier id(final String path) {
@@ -86,7 +86,7 @@ public final class SpopDims implements ModInitializer {
             .sound(SoundType.GLASS));
 
     public static final Block JUMBLE_PORTAL = registerBlockWithoutItem("jumble_portal",
-        SpopPortalBlock::new,
+        SlopPortalBlock::new,
         BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_CYAN)
             .noCollision()
@@ -154,19 +154,19 @@ public final class SpopDims implements ModInitializer {
     // ----------------------------------------------------------------- tools
     // The first argument of SpopMaterials.damage is netherite's own attack damage argument.
     public static final Item SLOPSTEEL_SWORD = registerItem("slopsteel_sword", Item::new,
-        new Item.Properties().sword(SlopMaterials.TOOL, SpopMaterials.damage(3.0F), -2.4F).fireResistant());
+        new Item.Properties().sword(SlopMaterials.TOOL, SlopMaterials.damage(3.0F), -2.4F).fireResistant());
 
     public static final Item SLOPSTEEL_PICKAXE = registerItem("slopsteel_pickaxe", Item::new,
-        new Item.Properties().pickaxe(SlopMaterials.TOOL, SpopMaterials.damage(1.0F), -2.8F).fireResistant());
+        new Item.Properties().pickaxe(SlopMaterials.TOOL, SlopMaterials.damage(1.0F), -2.8F).fireResistant());
 
     public static final Item SLOPSTEEL_AXE = registerItem("slopsteel_axe", Item::new,
-        new Item.Properties().axe(SlopMaterials.TOOL, SpopMaterials.damage(5.0F), -3.0F).fireResistant());
+        new Item.Properties().axe(SlopMaterials.TOOL, SlopMaterials.damage(5.0F), -3.0F).fireResistant());
 
     public static final Item SLOPSTEEL_SHOVEL = registerItem("slopsteel_shovel", Item::new,
-        new Item.Properties().shovel(SlopMaterials.TOOL, SpopMaterials.damage(1.5F), -3.0F).fireResistant());
+        new Item.Properties().shovel(SlopMaterials.TOOL, SlopMaterials.damage(1.5F), -3.0F).fireResistant());
 
     public static final Item SLOPSTEEL_HOE = registerItem("slopsteel_hoe", Item::new,
-        new Item.Properties().hoe(SlopMaterials.TOOL, SpopMaterials.damage(-4.0F), 0.0F).fireResistant());
+        new Item.Properties().hoe(SlopMaterials.TOOL, SlopMaterials.damage(-4.0F), 0.0F).fireResistant());
 
     // ----------------------------------------------------------------- armor
     public static final Item SLOPSTEEL_HELMET = registerItem("slopsteel_helmet", Item::new,
