@@ -44,7 +44,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
- * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, the Fire item,
+ * Spop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, the Fire item,
  * and a custom music disc.
  * The dimensions, biomes, ore generation, loot, recipes and advancements are
  * data files under src/main/resources/data/slopdims.
@@ -152,7 +152,7 @@ public final class SlopDims implements ModInitializer {
         props -> new PortalKeyItem(props, JUMBLE_PORTAL), new Item.Properties().stacksTo(1));
 
     // ----------------------------------------------------------------- tools
-    // The first argument of SpopMaterials.damage is netherite's own attack damage argument.
+    // The first argument of SlopMaterials.damage is netherite's own attack damage argument.
     public static final Item SLOPSTEEL_SWORD = registerItem("slopsteel_sword", Item::new,
         new Item.Properties().sword(SlopMaterials.TOOL, SlopMaterials.damage(3.0F), -2.4F).fireResistant());
 
