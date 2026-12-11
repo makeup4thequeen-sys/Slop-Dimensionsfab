@@ -33,6 +33,7 @@ public final class SlopCreatureModel extends EntityModel<LivingEntityRenderState
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         if (style == 11) {
+            // Sheldon is a camera-facing sprite with a human-sized, non-stretched silhouette.
             root.addOrReplaceChild("sheldon_sprite", CubeListBuilder.create().texOffs(64, 16)
                 .addBox(-42.0F, -218.0F, -0.5F, 84.0F, 218.0F, 1.0F), PartPose.ZERO);
             return LayerDefinition.create(mesh, 512, 256);
