@@ -37,7 +37,7 @@ public final class SlopCreatureRenderer extends MobRenderer<SlopCreature, Living
     @Override
     protected void setupRotations(LivingEntityRenderState state, PoseStack poseStack, float bodyRot, float entityScale) {
         float facingYaw = style == 11
-            ? Minecraft.getInstance().gameRenderer.getMainCamera().yRot()
+            ? Minecraft.getInstance().gameRenderer.mainCamera().yRot()
             : bodyRot;
         super.setupRotations(state, poseStack, facingYaw, entityScale);
     }
