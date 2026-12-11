@@ -87,7 +87,7 @@ public final class SlopDungeons {
         BlockState trim = jumble ? Blocks.POLISHED_DEEPSLATE.defaultBlockState()
             : Blocks.CHERRY_PLANKS.defaultBlockState();
         BlockState ceiling = jumble ? Blocks.DEEPSLATE_TILES.defaultBlockState()
-            : Blocks.PINK_TERRACOTTA.defaultBlockState();
+            : Blocks.CHERRY_PLANKS.defaultBlockState();
 
         // Clear the room volume first. Underground variants become a sealed chamber;
         // surface variants become a squat, roofed ruin with an open entrance.
