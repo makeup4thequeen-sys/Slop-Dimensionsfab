@@ -77,6 +77,31 @@
               "type": "minecraft:witch",
               "count": 1,
               "weight": 5
+            },
+            {
+              "type": "minecraft:husk",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:stray",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:cave_spider",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:phantom",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:pillager",
+              "count": 2,
+              "weight": 18
             }
           ]
         }
