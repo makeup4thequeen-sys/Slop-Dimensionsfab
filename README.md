@@ -13,11 +13,17 @@ To test without installing: `./gradlew runClient`.
 
 ## What's in it
 - **Blossomlands**: pink sky, grass and water. Two biomes (Blossom Meadow, Rosewood Grove) with **Rosite Ore**.
-  Enter: sneak on Crying Obsidian in the Overworld.
+  Enter: craft a **Blossom Key** and right-click the ground.
 - **The Jumble**: amplified terrain, three wild biomes (Chaos Fields purple, Static Wastes orange, Glitch Marsh green) with **Chaosium Ore**.
-  Enter: sneak on a Lodestone in the Overworld.
-- Come back by sneaking on the same block inside the dimension.
-  Commands: `/function slopdims:enter_blossomlands`, `enter_jumble`, `go_home`.
+  Enter: craft a **Jumble Key** and right-click the ground.
+- **Portal keys** (no frame, no blocks needed): right-click the ground or a wall and a 3x3 portal appears.
+  Walk into it to travel. Walking into a portal inside the dimension sends you back home. Keys are not used up.
+  - Blossom Key: ender pearl + pink petals + cherry sapling (shapeless).
+  - Jumble Key: ender pearl + amethyst shard + redstone (shapeless).
+  - Commands also work: `/function slopdims:enter_blossomlands`, `enter_jumble`, `go_home`.
+- **Fire**: an animated, very rare item found in dungeon chests in The Jumble (about 10% of them, 2 to 5 pieces).
+  It brings back the old chainmail recipe: use Fire in the same shapes as iron armor to craft
+  chainmail helmet, chestplate, leggings and boots. Tune `FIRE_CHANCE` in `SlopDims.java`.
 - Rosite Gem + Chaosium Gem (shapeless) = Slopsteel Ingot, then craft sword, pickaxe, axe, shovel, hoe,
   helmet, chestplate, leggings, boots from ingots and sticks like netherite-tier gear.
 - Advancements under the "Slop Dimensions" tab.

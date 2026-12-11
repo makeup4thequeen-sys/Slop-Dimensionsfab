@@ -7,7 +7,7 @@
       "text": "Chaos Theory"
     },
     "description": {
-      "text": "Enter The Jumble by sneaking on a Lodestone."
+      "text": "Use a Jumble Key to open a portal, then step through."
     },
     "frame": "task",
     "show_toast": true,

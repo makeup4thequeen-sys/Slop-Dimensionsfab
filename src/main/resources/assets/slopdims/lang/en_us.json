@@ -15,5 +15,10 @@
   "item.slopdims.slopsteel_helmet": "Slopsteel Helmet",
   "item.slopdims.slopsteel_chestplate": "Slopsteel Chestplate",
   "item.slopdims.slopsteel_leggings": "Slopsteel Leggings",
-  "item.slopdims.slopsteel_boots": "Slopsteel Boots"
+  "item.slopdims.slopsteel_boots": "Slopsteel Boots",
+  "item.slopdims.fire": "Fire",
+  "item.slopdims.blossom_key": "Blossom Key",
+  "item.slopdims.jumble_key": "Jumble Key",
+  "block.slopdims.blossom_portal": "Blossomlands Portal",
+  "block.slopdims.jumble_portal": "Jumble Portal"
 }

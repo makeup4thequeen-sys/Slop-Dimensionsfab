@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:fire"
+    },
+    "title": {
+      "text": "Back In My Day"
+    },
+    "description": {
+      "text": "Find Fire in a dungeon chest in The Jumble. It crafts into chainmail armor."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:jumble/enter",
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:fire",
+            "count": {
+              "min": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

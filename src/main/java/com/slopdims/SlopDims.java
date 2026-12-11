@@ -9,6 +9,8 @@ import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -16,22 +18,25 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
- * Slop Dimensions (Fabric): custom ores, Slopsteel gear and creative tab.
+ * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, and the Fire item.
  * The dimensions, biomes, ore generation, loot, recipes and advancements are
  * data files under src/main/resources/data/slopdims.
  */
@@ -59,10 +64,41 @@ public final class SlopDims implements ModInitializer {
             .requiresCorrectToolForDrops()
             .sound(SoundType.STONE));
 
+    // ---------------------------------------------------------------- portals
+    // Portal blocks have no item. They are summoned by the keys below.
+    public static final Block BLOSSOM_PORTAL = registerBlockWithoutItem("blossom_portal",
+        SlopPortalBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_PINK)
+            .noCollision()
+            .noOcclusion()
+            .instabreak()
+            .lightLevel(state -> 11)
+            .sound(SoundType.GLASS));
+
+    public static final Block JUMBLE_PORTAL = registerBlockWithoutItem("jumble_portal",
+        SlopPortalBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_CYAN)
+            .noCollision()
+            .noOcclusion()
+            .instabreak()
+            .lightLevel(state -> 11)
+            .sound(SoundType.GLASS));
+
     // ------------------------------------------------------------- materials
     public static final Item ROSITE_GEM = registerItem("rosite_gem", Item::new, new Item.Properties());
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
     public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties());
+
+    /** The classic ingredient for chainmail armor. Only found in dungeon chests in The Jumble. */
+    public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
+
+    // ------------------------------------------------------------------ keys
+    public static final Item BLOSSOM_KEY = registerItem("blossom_key",
+        props -> new PortalKeyItem(props, BLOSSOM_PORTAL), new Item.Properties().stacksTo(1));
+    public static final Item JUMBLE_KEY = registerItem("jumble_key",
+        props -> new PortalKeyItem(props, JUMBLE_PORTAL), new Item.Properties().stacksTo(1));
 
     // ----------------------------------------------------------------- tools
     // The first argument of SlopMaterials.damage is netherite's own attack damage argument.
@@ -103,8 +139,9 @@ public final class SlopDims implements ModInitializer {
             .icon(() -> SLOPSTEEL_SWORD.getDefaultInstance())
             .displayItems((params, output) -> {
                 for (final Item item : List.of(
+                    BLOSSOM_KEY, JUMBLE_KEY,
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
-                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT,
+                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS
                 )) {
@@ -116,46 +153,63 @@ public final class SlopDims implements ModInitializer {
     // ---------------------------------------------------------------- travel
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
     private static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
-    private static final int TRAVEL_COOLDOWN_TICKS = 40;
+    private static final int TRAVEL_COOLDOWN_TICKS = 100;
     private static final Map<UUID, Integer> TRAVEL_COOLDOWN = new HashMap<>();
+
+    // ------------------------------------------------------------------ fire
+    /** Chance that a dungeon chest in The Jumble contains Fire. Lower it to make Fire rarer. */
+    private static final float FIRE_CHANCE = 0.10F;
+    private static final int FIRE_MIN = 2;
+    private static final int FIRE_MAX = 5;
 
     @Override
     public void onInitialize() {
         // Registration happens in the static initializers above, which run when
-        // Fabric loads this class. Here we only hook up dimension travel:
-        // sneak on Crying Obsidian (Blossomlands) or a Lodestone (The Jumble).
+        // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
+
+        LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
+            if (!holder.is(BuiltInLootTables.SIMPLE_DUNGEON)) {
+                return;
+            }
+            final ServerLevel level = context.getLevel();
+            if (level.dimension() != JUMBLE) {
+                return;
+            }
+            if (context.getRandom().nextFloat() < FIRE_CHANCE) {
+                drops.add(new ItemStack(FIRE, FIRE_MIN + context.getRandom().nextInt(FIRE_MAX - FIRE_MIN + 1)));
+            }
+        });
     }
 
     private static void tickTravel(final MinecraftServer server) {
         final int now = server.getTickCount();
         for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (!player.isShiftKeyDown()) {
-                continue;
-            }
             final Integer readyAt = TRAVEL_COOLDOWN.get(player.getUUID());
             if (readyAt != null && now < readyAt) {
                 continue;
             }
 
-            final Block below = player.level().getBlockState(player.blockPosition().below()).getBlock();
-            final ResourceKey<Level> here = player.level().dimension();
-            String function = null;
-            if (below == Blocks.CRYING_OBSIDIAN) {
-                if (here == Level.OVERWORLD) {
-                    function = "enter_blossomlands";
-                } else if (here == BLOSSOMLANDS) {
-                    function = "go_home";
-                }
-            } else if (below == Blocks.LODESTONE) {
-                if (here == Level.OVERWORLD) {
-                    function = "enter_jumble";
-                } else if (here == JUMBLE) {
-                    function = "go_home";
-                }
-            }
-            if (function == null) {
+            final Level level = player.level();
+            final BlockPos feet = player.blockPosition();
+            final BlockState atFeet = level.getBlockState(feet);
+            final BlockState atHead = level.getBlockState(feet.above());
+
+            final ResourceKey<Level> target;
+            if (atFeet.is(BLOSSOM_PORTAL) || atHead.is(BLOSSOM_PORTAL)) {
+                target = BLOSSOMLANDS;
+            } else if (atFeet.is(JUMBLE_PORTAL) || atHead.is(JUMBLE_PORTAL)) {
+                target = JUMBLE;
+            } else {
                 continue;
+            }
+
+            // Standing in the destination dimension's portal sends you back home.
+            final String function;
+            if (level.dimension() == target) {
+                function = "go_home";
+            } else {
+                function = target == BLOSSOMLANDS ? "enter_blossomlands" : "enter_jumble";
             }
 
             TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);
@@ -171,10 +225,15 @@ public final class SlopDims implements ModInitializer {
         return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
     }
 
+    private static Block registerBlockWithoutItem(final String name, final Function<BlockBehaviour.Properties, Block> factory,
+                                                  final BlockBehaviour.Properties properties) {
+        final ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(name));
+        return Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(properties.setId(blockKey)));
+    }
+
     private static Block registerBlock(final String name, final Function<BlockBehaviour.Properties, Block> factory,
                                        final BlockBehaviour.Properties properties) {
-        final ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(name));
-        final Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(properties.setId(blockKey)));
+        final Block block = registerBlockWithoutItem(name, factory, properties);
 
         final ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(name));
         Registry.register(BuiltInRegistries.ITEM, itemKey,
