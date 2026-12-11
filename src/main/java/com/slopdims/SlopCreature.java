@@ -1,6 +1,11 @@
 package com.slopdims;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
@@ -30,6 +35,30 @@ public final class SlopCreature extends Monster {
         if (creatureStyle == 11) {
             setPersistenceRequired();
         }
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (creatureStyle != 11) return super.mobInteract(player, hand);
+        if (level().isClientSide()) return InteractionResult.SUCCESS;
+        final int price = 8;
+        if (player.getInventory().countItem(Items.EMERALD) < price) {
+            player.sendSystemMessage(Component.literal("Sheldon: Eight emeralds. I do not negotiate with inferior currency."));
+            return InteractionResult.SUCCESS;
+        }
+        int remaining = price;
+        for (int slot = 0; slot < player.getInventory().getContainerSize() && remaining > 0; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (!stack.is(Items.EMERALD)) continue;
+            int taken = Math.min(remaining, stack.getCount());
+            stack.shrink(taken);
+            remaining -= taken;
+        }
+        ItemStack train = new ItemStack(SlopDims.MODEL_TRAIN);
+        if (!player.getInventory().add(train)) player.drop(train, false);
+        level().playSound(null, blockPosition(), SlopDims.BAZINGA_SOUND, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        player.sendSystemMessage(Component.literal("Sheldon: A precision-engineered model train. Bazinga!"));
+        return InteractionResult.SUCCESS;
     }
 
     public int getCreatureStyle() {
