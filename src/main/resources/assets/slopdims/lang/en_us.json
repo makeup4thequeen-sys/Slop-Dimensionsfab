@@ -50,5 +50,15 @@
   "item.slopdims.fracture_brute_spawn_egg": "Fracture Brute Spawn Egg",
   "item.slopdims.error_wraith_spawn_egg": "Error Wraith Spawn Egg",
   "item.slopdims.spine_floater_spawn_egg": "Spine Floater Spawn Egg",
-  "item.slopdims.sheldon_spawn_egg": "Sheldon Spawn Egg"
+  "item.slopdims.sheldon_spawn_egg": "Sheldon Spawn Egg",
+  "block.slopdims.alpha_grass": "Alpha Grass",
+  "item.slopdims.alpha_grass": "Alpha Grass",
+  "block.slopdims.alpha_dirt": "Alpha Dirt",
+  "item.slopdims.alpha_dirt": "Alpha Dirt",
+  "block.slopdims.alpha_wood": "Alpha Wood",
+  "item.slopdims.alpha_wood": "Alpha Wood",
+  "block.slopdims.alpha_leaf": "Alpha Leaf",
+  "item.slopdims.alpha_leaf": "Alpha Leaf",
+  "block.slopdims.alpha_cobblestone": "Alpha Cobblestone",
+  "item.slopdims.alpha_cobblestone": "Alpha Cobblestone"
 }

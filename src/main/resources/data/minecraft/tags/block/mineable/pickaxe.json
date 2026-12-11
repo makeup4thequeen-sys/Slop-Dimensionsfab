@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "slopdims:rosite_ore",
-    "slopdims:chaosium_ore"
+    "slopdims:chaosium_ore",
+    "slopdims:alpha_cobblestone"
   ]
 }

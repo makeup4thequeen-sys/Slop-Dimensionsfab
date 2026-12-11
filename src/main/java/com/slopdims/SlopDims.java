@@ -73,6 +73,25 @@ public final class SlopDims implements ModInitializer {
             .requiresCorrectToolForDrops()
             .sound(SoundType.STONE));
 
+    // ----------------------------------------------------------- alpha blocks
+    // Built from textures from the old Alpha era. They make up the Alpha island in The Jumble.
+    public static final Block ALPHA_GRASS = registerBlock("alpha_grass", Block::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS));
+
+    public static final Block ALPHA_DIRT = registerBlock("alpha_dirt", Block::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.5F).sound(SoundType.GRAVEL));
+
+    public static final Block ALPHA_WOOD = registerBlock("alpha_wood", RotatedPillarBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD));
+
+    /** Solid, opaque leaves like Alpha on Fast graphics. They do not decay. */
+    public static final Block ALPHA_LEAF = registerBlock("alpha_leaf", Block::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).sound(SoundType.GRASS));
+
+    public static final Block ALPHA_COBBLESTONE = registerBlock("alpha_cobblestone", Block::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F)
+            .requiresCorrectToolForDrops().sound(SoundType.STONE));
+
     // ---------------------------------------------------------------- portals
     // Portal blocks have no item. They are summoned by the keys below.
     public static final Block BLOSSOM_PORTAL = registerBlockWithoutItem("blossom_portal",
@@ -221,6 +240,8 @@ public final class SlopDims implements ModInitializer {
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
                     MUSIC_DISC_ADMIRING_YOU, MODEL_TRAIN,
+                    ALPHA_GRASS.asItem(), ALPHA_DIRT.asItem(), ALPHA_WOOD.asItem(),
+                    ALPHA_LEAF.asItem(), ALPHA_COBBLESTONE.asItem(),
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
@@ -235,7 +256,7 @@ public final class SlopDims implements ModInitializer {
 
     // ---------------------------------------------------------------- travel
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
-    private static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
+    static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
     private static final int TRAVEL_COOLDOWN_TICKS = 100;
     private static final Map<UUID, Integer> TRAVEL_COOLDOWN = new HashMap<>();
 
@@ -253,6 +274,7 @@ public final class SlopDims implements ModInitializer {
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
+        ServerTickEvents.END_SERVER_TICK.register(AlphaIsland::tick);
 
         LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
             if (!holder.is(BuiltInLootTables.SIMPLE_DUNGEON)) {

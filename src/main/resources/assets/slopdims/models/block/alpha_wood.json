@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "slopdims:block/alpha_wood_top",
+    "side": "slopdims:block/alpha_wood_side"
+  }
+}
