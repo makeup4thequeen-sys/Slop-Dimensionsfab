@@ -21,7 +21,7 @@ public final class SlopCreatureRenderer extends MobRenderer<SlopCreature, Living
             case 5 -> Identifier.withDefaultNamespace("textures/entity/wolf/wolf.png");
             case 6 -> Identifier.withDefaultNamespace("textures/entity/spider/spider.png");
             case 7 -> Identifier.withDefaultNamespace("textures/entity/enderman/enderman.png");
-            case 8 -> Identifier.withDefaultNamespace("textures/entity/ravager/ravager.png");
+            case 8 -> Identifier.withDefaultNamespace("textures/entity/illager/ravager.png");
             case 9 -> Identifier.withDefaultNamespace("textures/entity/phantom.png");
             default -> Identifier.withDefaultNamespace("textures/entity/wither/wither.png");
         };
