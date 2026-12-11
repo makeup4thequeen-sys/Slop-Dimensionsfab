@@ -20,5 +20,8 @@
   "item.slopdims.blossom_key": "Blossom Key",
   "item.slopdims.jumble_key": "Jumble Key",
   "block.slopdims.blossom_portal": "Blossomlands Portal",
-  "block.slopdims.jumble_portal": "Jumble Portal"
+  "block.slopdims.jumble_portal": "Jumble Portal",
+  "block.slopdims.jumblewood_log": "Jumblewood Log",
+  "block.slopdims.stripped_jumblewood_log": "Stripped Jumblewood Log",
+  "block.slopdims.jumblewood_planks": "Jumblewood Planks"
 }
