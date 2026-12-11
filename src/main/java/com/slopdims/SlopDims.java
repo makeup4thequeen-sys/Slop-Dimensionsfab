@@ -203,6 +203,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item FRACTURE_BRUTE_SPAWN_EGG = registerItem("fracture_brute_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.FRACTURE_BRUTE));
     public static final Item ERROR_WRAITH_SPAWN_EGG = registerItem("error_wraith_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.ERROR_WRAITH));
     public static final Item SPINE_FLOATER_SPAWN_EGG = registerItem("spine_floater_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SPINE_FLOATER));
+    public static final Item SHELDON_SPAWN_EGG = registerItem("sheldon_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SHELDON));
 
     // ------------------------------------------------------------------- tab
     public static final CreativeModeTab SLOP_TAB = Registry.register(
@@ -223,7 +224,7 @@ public final class SlopDims implements ModInitializer {
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
                     BRIARLING_SPAWN_EGG, ROSEGUARD_SPAWN_EGG, STATIC_HOUND_SPAWN_EGG,
                     GLITCH_MITE_SPAWN_EGG, NULL_WALKER_SPAWN_EGG, FRACTURE_BRUTE_SPAWN_EGG,
-                    ERROR_WRAITH_SPAWN_EGG, SPINE_FLOATER_SPAWN_EGG
+                    ERROR_WRAITH_SPAWN_EGG, SPINE_FLOATER_SPAWN_EGG, SHELDON_SPAWN_EGG
                 )) {
                     output.accept(item);
                 }
@@ -237,7 +238,7 @@ public final class SlopDims implements ModInitializer {
     private static final Map<UUID, Integer> TRAVEL_COOLDOWN = new HashMap<>();
 
     // ------------------------------------------------------------------ fire
-    /** Chance that a dungeon chest in The Jumble contains Fire. Lower it to make Fire rarer. */
+    /** Chance that a Jumble or Bloom dungeon chest contains Fire. */
     private static final float FIRE_CHANCE = 0.10F;
     private static final int FIRE_MIN = 2;
     private static final int FIRE_MAX = 5;
@@ -246,6 +247,7 @@ public final class SlopDims implements ModInitializer {
     public void onInitialize() {
         SlopCreatures.initialize();
         SheldonVillage.initialize();
+        SlopDungeons.initialize();
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
@@ -255,7 +257,7 @@ public final class SlopDims implements ModInitializer {
                 return;
             }
             final ServerLevel level = context.getLevel();
-            if (level.dimension() != JUMBLE) {
+            if (level.dimension() != JUMBLE && level.dimension() != BLOSSOMLANDS) {
                 return;
             }
             if (context.getRandom().nextFloat() < FIRE_CHANCE) {
