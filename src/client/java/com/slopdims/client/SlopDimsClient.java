@@ -25,5 +25,6 @@ public final class SlopDimsClient implements ClientModInitializer {
         EntityRenderers.register(SlopCreatures.ERROR_WRAITH, c -> new SlopCreatureRenderer(c, 9));
         EntityRenderers.register(SlopCreatures.SPINE_FLOATER, c -> new SlopCreatureRenderer(c, 10));
         EntityRenderers.register(SlopCreatures.SHELDON, c -> new SlopCreatureRenderer(c, 11));
+        EntityRenderers.register(SlopCreatures.NETHERRACK_CREEPER, NetherrackCreeperRenderer::new);
     }
 }

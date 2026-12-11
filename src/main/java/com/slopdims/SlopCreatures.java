@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.MinecraftServer;
@@ -35,6 +36,16 @@ public final class SlopCreatures {
 
     public static final EntityType<SlopCreature> SPINE_FLOATER = register("spine_floater", 2.0F, 3.4F, 10, 260, 0.26, 16, 12);
     public static final EntityType<SlopCreature> SHELDON = register("sheldon", 1.1F, 1.8F, 11, 20, 0.18, 0, 0, MobCategory.CREATURE);
+    public static final EntityType<Creeper> NETHERRACK_CREEPER = registerNetherrackCreeper();
+
+    private static EntityType<Creeper> registerNetherrackCreeper() {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, SlopDims.id("netherrack_creeper"));
+        EntityType<Creeper> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+            EntityType.Builder.<Creeper>of(Creeper::new, MobCategory.MONSTER)
+                .sized(0.6F, 1.7F).clientTrackingRange(8).notInPeaceful().build(key));
+        FabricDefaultAttributeRegistry.register(type, Creeper.createAttributes());
+        return type;
+    }
 
     private static EntityType<SlopCreature> register(String name, float width, float height, int style,
                                                        double health, double speed, double damage, double armor) {
@@ -71,6 +82,10 @@ public final class SlopCreatures {
 
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!(player.level() instanceof ServerLevel level)) continue;
+            if (level.dimension() == Level.NETHER && level.getRandom().nextInt(4) == 0
+                && level.getEntitiesOfClass(Creeper.class, player.getBoundingBox().inflate(40), mob -> mob.getType() == NETHERRACK_CREEPER).size() < 5) {
+                spawnNetherrackCreeper(level, player);
+            }
             boolean blossom = level.dimension() == BLOSSOMLANDS;
             boolean jumble = level.dimension() == JUMBLE;
             if (!blossom && !jumble) continue;
@@ -91,6 +106,18 @@ public final class SlopCreatures {
                 spawnNearPlayer(level, player, SPINE_FLOATER, 10);
             }
         }
+    }
+
+    private static void spawnNetherrackCreeper(ServerLevel level, ServerPlayer player) {
+        int x = player.blockPosition().getX() + level.getRandom().nextInt(25) - 12;
+        int z = player.blockPosition().getZ() + level.getRandom().nextInt(25) - 12;
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        BlockPos pos = new BlockPos(x, y, z);
+        if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) return;
+        Creeper creeper = NETHERRACK_CREEPER.create(level);
+        if (creeper == null) return;
+        creeper.snapTo(x + 0.5, y, z + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
+        level.addFreshEntity(creeper);
     }
 
     private static void spawnNearPlayer(ServerLevel level, ServerPlayer player,

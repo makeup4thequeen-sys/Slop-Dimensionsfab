@@ -8,6 +8,8 @@ import java.util.function.Function;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.BlockPos;
@@ -34,6 +36,8 @@ import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -72,6 +76,11 @@ public final class SlopDims implements ModInitializer {
             .strength(5.0F, 5.0F)
             .requiresCorrectToolForDrops()
             .sound(SoundType.STONE));
+
+    public static final Block HELL_SLOP_ORE = registerBlock("hell_slop_ore",
+        props -> new DropExperienceBlock(UniformInt.of(3, 7), props),
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 5.0F)
+            .requiresCorrectToolForDrops().sound(SoundType.NETHER_GOLD_ORE));
 
     // ----------------------------------------------------------- alpha blocks
     // Built from textures from the old Alpha era. They make up the Alpha island in The Jumble.
@@ -129,6 +138,8 @@ public final class SlopDims implements ModInitializer {
     public static final Item ROSITE_GEM = registerItem("rosite_gem", Item::new, new Item.Properties());
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
     public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties());
+    public static final Item HELL_SLOP = registerItem("hell_slop", Item::new, new Item.Properties());
+    public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", Item::new, new Item.Properties().fireResistant());
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
@@ -201,6 +212,16 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
+    public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", Item::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
+    public static final Item HELLSTEEL_PICKAXE = registerItem("hellsteel_pickaxe", Item::new, new Item.Properties().pickaxe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.8F).fireResistant());
+    public static final Item HELLSTEEL_AXE = registerItem("hellsteel_axe", Item::new, new Item.Properties().axe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(5.0F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
+    public static final Item HELLSTEEL_SHOVEL = registerItem("hellsteel_shovel", Item::new, new Item.Properties().shovel(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.5F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
+    public static final Item HELLSTEEL_HOE = registerItem("hellsteel_hoe", Item::new, new Item.Properties().hoe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(-4.0F, SlopMaterials.HELLSTEEL_FACTOR), 0.0F).fireResistant());
+    public static final Item HELLSTEEL_HELMET = registerItem("hellsteel_helmet", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.HELMET).fireResistant());
+    public static final Item HELLSTEEL_CHESTPLATE = registerItem("hellsteel_chestplate", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.CHESTPLATE).fireResistant());
+    public static final Item HELLSTEEL_LEGGINGS = registerItem("hellsteel_leggings", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.LEGGINGS).fireResistant());
+    public static final Item HELLSTEEL_BOOTS = registerItem("hellsteel_boots", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.BOOTS).fireResistant());
+
     // ------------------------------------------------------------ music disc
     public static final SoundEvent MUSIC_DISC_ADMIRING_YOU_SOUND = registerSoundEvent("music_disc.admiring_you");
     public static final SoundEvent BAZINGA_SOUND = registerSoundEvent("bazinga");
@@ -225,6 +246,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item ERROR_WRAITH_SPAWN_EGG = registerItem("error_wraith_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.ERROR_WRAITH));
     public static final Item SPINE_FLOATER_SPAWN_EGG = registerItem("spine_floater_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SPINE_FLOATER));
     public static final Item SHELDON_SPAWN_EGG = registerItem("sheldon_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SHELDON));
+    public static final Item NETHERRACK_CREEPER_SPAWN_EGG = registerItem("netherrack_creeper_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.NETHERRACK_CREEPER));
 
     // ------------------------------------------------------------------- tab
     public static final CreativeModeTab SLOP_TAB = Registry.register(
@@ -238,12 +260,14 @@ public final class SlopDims implements ModInitializer {
                     BLOSSOM_KEY, JUMBLE_KEY,
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
-                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
+                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, FIRE,
                     MUSIC_DISC_ADMIRING_YOU, MODEL_TRAIN,
                     ALPHA_GRASS.asItem(), ALPHA_DIRT.asItem(), ALPHA_WOOD.asItem(),
                     ALPHA_LEAF.asItem(), ALPHA_COBBLESTONE.asItem(),
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
+                    HELLSTEEL_SWORD, HELLSTEEL_PICKAXE, HELLSTEEL_AXE, HELLSTEEL_SHOVEL, HELLSTEEL_HOE,
+                    HELLSTEEL_HELMET, HELLSTEEL_CHESTPLATE, HELLSTEEL_LEGGINGS, HELLSTEEL_BOOTS, NETHERRACK_CREEPER_SPAWN_EGG,
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
                     BRIARLING_SPAWN_EGG, ROSEGUARD_SPAWN_EGG, STATIC_HOUND_SPAWN_EGG,
                     GLITCH_MITE_SPAWN_EGG, NULL_WALKER_SPAWN_EGG, FRACTURE_BRUTE_SPAWN_EGG,
@@ -255,6 +279,7 @@ public final class SlopDims implements ModInitializer {
             .build());
 
     // ---------------------------------------------------------------- travel
+    private static final ResourceKey<PlacedFeature> HELL_SLOP_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("hell_slop_ore"));
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
     static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
     private static final int TRAVEL_COOLDOWN_TICKS = 100;
@@ -268,6 +293,7 @@ public final class SlopDims implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.UNDERGROUND_ORES, HELL_SLOP_PLACED_FEATURE);
         SlopCreatures.initialize();
         SheldonVillage.initialize();
         SlopDungeons.initialize();
