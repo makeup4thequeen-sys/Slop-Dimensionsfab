@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slopdims:block/stripped_jumblewood_log"
+    },
+    "axis=x": {
+      "model": "slopdims:block/stripped_jumblewood_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "slopdims:block/stripped_jumblewood_log",
+      "x": 90
+    }
+  }
+}
