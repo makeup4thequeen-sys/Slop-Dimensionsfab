@@ -55,7 +55,7 @@ public final class SlopCreature extends Monster {
             remaining -= taken;
         }
         ItemStack train = new ItemStack(SlopDims.MODEL_TRAIN);
-        if (!player.getInventory().add(train)) player.drop(train, false);
+        player.getInventory().placeItemBackInInventory(train);
         level().playSound(null, blockPosition(), SlopDims.BAZINGA_SOUND, SoundSource.NEUTRAL, 1.0F, 1.0F);
         player.sendSystemMessage(Component.literal("Sheldon: A precision-engineered model train. Bazinga!"));
         return InteractionResult.SUCCESS;
