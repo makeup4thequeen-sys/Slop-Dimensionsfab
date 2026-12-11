@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 /** Shared AI base for Slop Dimensions' original, separately registered creatures. */
 public final class SlopCreature extends Monster {
     private final int creatureStyle;
-    private final ServerBossEvent bossBar = new ServerBossEvent(Component.literal("Spine Floater"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+    private final ServerBossEvent bossBar = new ServerBossEvent(java.util.UUID.randomUUID(), Component.literal("Spine Floater"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
 
     public SlopCreature(EntityType<? extends SlopCreature> type, Level level, int creatureStyle) {
         super(type, level);
