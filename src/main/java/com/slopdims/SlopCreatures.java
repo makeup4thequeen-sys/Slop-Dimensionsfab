@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
@@ -114,7 +115,7 @@ public final class SlopCreatures {
         int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         BlockPos pos = new BlockPos(x, y, z);
         if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) return;
-        Creeper creeper = NETHERRACK_CREEPER.create(level);
+        Creeper creeper = NETHERRACK_CREEPER.create(level, EntitySpawnReason.NATURAL);
         if (creeper == null) return;
         creeper.snapTo(x + 0.5, y, z + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
         level.addFreshEntity(creeper);
