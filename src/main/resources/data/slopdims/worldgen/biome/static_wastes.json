@@ -77,6 +77,31 @@
               "type": "minecraft:witch",
               "count": 1,
               "weight": 5
+            },
+            {
+              "type": "minecraft:breeze",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:bogged",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:silverfish",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:drowned",
+              "count": 2,
+              "weight": 18
+            },
+            {
+              "type": "minecraft:guardian",
+              "count": 2,
+              "weight": 18
             }
           ]
         }
@@ -90,7 +115,7 @@
     "minecraft:cave_extra_underground",
     "minecraft:canyon"
   ],
-  "downfall": 0.0,
+  "downfall": 0,
   "effects": {
     "water_color": "#00e5ff",
     "grass_color": "#ffb020",
