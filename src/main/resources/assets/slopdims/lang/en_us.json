@@ -23,5 +23,7 @@
   "block.slopdims.jumble_portal": "Jumble Portal",
   "block.slopdims.jumblewood_log": "Jumblewood Log",
   "block.slopdims.stripped_jumblewood_log": "Stripped Jumblewood Log",
-  "block.slopdims.jumblewood_planks": "Jumblewood Planks"
+  "block.slopdims.jumblewood_planks": "Jumblewood Planks",
+  "effect.slopdims.spinal_surge": "Spinal Surge",
+  "effect.slopdims.nerve_rot": "Nerve Rot"
 }
