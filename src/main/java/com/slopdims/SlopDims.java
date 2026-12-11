@@ -213,6 +213,7 @@ public final class SlopDims implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        SlopCreatures.initialize();
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
