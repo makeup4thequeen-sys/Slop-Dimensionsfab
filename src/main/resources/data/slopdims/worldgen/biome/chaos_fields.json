@@ -155,7 +155,8 @@
       "minecraft:patch_grass_plain"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "slopdims:jumblewood_trees"
     ]
   ],
   "has_precipitation": true,
