@@ -20,11 +20,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -36,7 +38,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
- * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, and the Fire item.
+ * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, the Fire item,
+ * and a custom music disc.
  * The dimensions, biomes, ore generation, loot, recipes and advancements are
  * data files under src/main/resources/data/slopdims.
  */
@@ -130,6 +133,16 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
+    // ------------------------------------------------------------ music disc
+    public static final SoundEvent MUSIC_DISC_ADMIRING_YOU_SOUND = registerSoundEvent("music_disc.admiring_you");
+
+    public static final ResourceKey<JukeboxSong> ADMIRING_YOU_SONG =
+        ResourceKey.create(Registries.JUKEBOX_SONG, id("admiring_you"));
+
+    public static final Item MUSIC_DISC_ADMIRING_YOU = registerItem("music_disc_admiring_you",
+        Item::new,
+        new Item.Properties().stacksTo(1).jukeboxPlayable(ADMIRING_YOU_SONG));
+
     // ------------------------------------------------------------------- tab
     public static final CreativeModeTab SLOP_TAB = Registry.register(
         BuiltInRegistries.CREATIVE_MODE_TAB,
@@ -142,6 +155,7 @@ public final class SlopDims implements ModInitializer {
                     BLOSSOM_KEY, JUMBLE_KEY,
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, FIRE,
+                    MUSIC_DISC_ADMIRING_YOU,
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS
                 )) {
@@ -219,6 +233,11 @@ public final class SlopDims implements ModInitializer {
     }
 
     // --------------------------------------------------------------- helpers
+    private static SoundEvent registerSoundEvent(final String name) {
+        final Identifier id = id(name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.of(id));
+    }
+
     private static Item registerItem(final String name, final Function<Item.Properties, Item> factory,
                                      final Item.Properties properties) {
         final ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name));
