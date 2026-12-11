@@ -111,7 +111,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
     public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties());
 
-    /** The classic ingredient for chainmail armor. Only found in dungeon chests in The Jumble. */
+    /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
 
     // ----------------------------------------------------------- status effects
