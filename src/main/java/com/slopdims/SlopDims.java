@@ -44,7 +44,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
- * Spop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, the Fire item,
+ * Slop Dimensions (Fabric): custom ores, Slopsteel gear, portal keys, the Fire item,
  * and a custom music disc.
  * The dimensions, biomes, ore generation, loot, recipes and advancements are
  * data files under src/main/resources/data/slopdims.
