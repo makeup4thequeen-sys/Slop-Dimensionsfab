@@ -6,5 +6,12 @@
         "stream": true
       }
     ]
+  },
+  "bazinga": {
+    "sounds": [
+      {
+        "name": "slopdims:bazinga"
+      }
+    ]
   }
 }
