@@ -1,0 +1,44 @@
+# Slop Dimensions 2.0.0 (Fabric, Minecraft 26.3)
+
+Two custom dimensions, two custom ores, and Slopsteel armor and tools at 5.2x netherite.
+Needs Fabric Loader 0.20.1+, Fabric API 0.169.0+26.3 and Java 25.
+
+## Build
+1. Install a JDK 25 (Temurin 25 works).
+2. In this folder run `./gradlew build` (Windows: `gradlew.bat build`).
+3. Your mod is `build/libs/slopdims-2.0.0.jar` (ignore the `-sources` jar). Put it in your `mods` folder next to Fabric API.
+4. Remove any older slopdims jar first. Same mod id, they conflict.
+
+To test without installing: `./gradlew runClient`.
+
+## What's in it
+- **Blossomlands**: pink sky, grass and water. Two biomes (Blossom Meadow, Rosewood Grove) with **Rosite Ore**.
+  Enter: sneak on Crying Obsidian in the Overworld.
+- **The Jumble**: amplified terrain, three wild biomes (Chaos Fields purple, Static Wastes orange, Glitch Marsh green) with **Chaosium Ore**.
+  Enter: sneak on a Lodestone in the Overworld.
+- Come back by sneaking on the same block inside the dimension.
+  Commands: `/function slopdims:enter_blossomlands`, `enter_jumble`, `go_home`.
+- Rosite Gem + Chaosium Gem (shapeless) = Slopsteel Ingot, then craft sword, pickaxe, axe, shovel, hoe,
+  helmet, chestplate, leggings, boots from ingots and sticks like netherite-tier gear.
+- Advancements under the "Slop Dimensions" tab.
+
+## 5.2x netherite
+Durability, mining speed, attack damage (total), enchantability, armor points, toughness and
+knockback resistance are all netherite x 5.2. Vanilla hard caps still apply: armor stops at 30,
+toughness at 20, knockback resistance at 1.0. Attack speed is unchanged.
+Change `FACTOR` in `SlopMaterials.java` to rebalance.
+
+## If something fails (written without being able to compile or run it)
+- **Compile errors**: most likely in `SlopMaterials.java` (the `ToolMaterial` constructor is the one call
+  I couldn't check against 26.3 sources). Send me the error text.
+- **World won't load / dimension missing**: the error in `logs/latest.log` names the exact JSON field.
+  Worldgen files are in `src/main/resources/data/slopdims/worldgen` and `dimension`.
+
+## Build without installing anything (GitHub)
+1. Make a free GitHub account and create a new empty repository.
+2. Upload every file in this folder to it (drag and drop in the web page works, keep the `.github` folder).
+3. Open the **Actions** tab, pick the **build** workflow, and wait for the green check (a few minutes).
+   If it didn't start on its own, click **Run workflow**.
+4. Open the finished run, scroll to **Artifacts**, and download **slopdims-mod-jar**.
+   Unzip it once to get `slopdims-2.0.0.jar`, then drop that in your `mods` folder.
+5. If the run is red, open it, copy the error text from the failed **build** step, and send it to me.

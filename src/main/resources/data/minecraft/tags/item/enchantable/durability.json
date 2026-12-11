@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "slopdims:slopsteel_sword",
+    "slopdims:slopsteel_pickaxe",
+    "slopdims:slopsteel_axe",
+    "slopdims:slopsteel_shovel",
+    "slopdims:slopsteel_hoe",
+    "slopdims:slopsteel_helmet",
+    "slopdims:slopsteel_chestplate",
+    "slopdims:slopsteel_leggings",
+    "slopdims:slopsteel_boots"
+  ]
+}

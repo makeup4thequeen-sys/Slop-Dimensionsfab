@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "text": "Dimension Hopper"
+    },
+    "description": {
+      "text": "Visit both the Blossomlands and The Jumble."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "blossomlands": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "slopdims:blossomlands"
+      }
+    },
+    "jumble": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "slopdims:jumble"
+      }
+    }
+  },
+  "parent": "slopdims:root",
+  "requirements": [
+    [
+      "blossomlands"
+    ],
+    [
+      "jumble"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

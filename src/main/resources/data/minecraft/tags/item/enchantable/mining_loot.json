@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "slopdims:slopsteel_pickaxe",
+    "slopdims:slopsteel_axe",
+    "slopdims:slopsteel_shovel",
+    "slopdims:slopsteel_hoe"
+  ]
+}

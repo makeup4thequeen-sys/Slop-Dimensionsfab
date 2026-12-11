@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "X": "slopdims:slopsteel_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "slopdims:slopsteel_pickaxe",
+    "count": 1
+  }
+}

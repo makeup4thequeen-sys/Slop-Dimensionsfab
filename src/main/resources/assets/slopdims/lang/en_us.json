@@ -1,0 +1,19 @@
+{
+  "itemGroup.slopdims": "Slop Dimensions",
+  "item.slopdims.rosite_ore": "Rosite Ore",
+  "block.slopdims.rosite_ore": "Rosite Ore",
+  "item.slopdims.chaosium_ore": "Chaosium Ore",
+  "block.slopdims.chaosium_ore": "Chaosium Ore",
+  "item.slopdims.rosite_gem": "Rosite Gem",
+  "item.slopdims.chaosium_gem": "Chaosium Gem",
+  "item.slopdims.slopsteel_ingot": "Slopsteel Ingot",
+  "item.slopdims.slopsteel_sword": "Slopsteel Sword",
+  "item.slopdims.slopsteel_pickaxe": "Slopsteel Pickaxe",
+  "item.slopdims.slopsteel_axe": "Slopsteel Axe",
+  "item.slopdims.slopsteel_shovel": "Slopsteel Shovel",
+  "item.slopdims.slopsteel_hoe": "Slopsteel Hoe",
+  "item.slopdims.slopsteel_helmet": "Slopsteel Helmet",
+  "item.slopdims.slopsteel_chestplate": "Slopsteel Chestplate",
+  "item.slopdims.slopsteel_leggings": "Slopsteel Leggings",
+  "item.slopdims.slopsteel_boots": "Slopsteel Boots"
+}

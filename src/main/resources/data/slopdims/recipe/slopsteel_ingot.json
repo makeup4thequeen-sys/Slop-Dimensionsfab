@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "slopdims:rosite_gem",
+    "slopdims:chaosium_gem"
+  ],
+  "result": {
+    "id": "slopdims:slopsteel_ingot",
+    "count": 1
+  }
+}

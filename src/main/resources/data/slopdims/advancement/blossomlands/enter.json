@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_sapling"
+    },
+    "title": {
+      "text": "Reality Is Pink"
+    },
+    "description": {
+      "text": "Enter the Blossomlands by sneaking on Crying Obsidian."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "slopdims:blossomlands"
+      }
+    }
+  },
+  "parent": "slopdims:root",
+  "rewards": {
+    "experience": 25
+  }
+}

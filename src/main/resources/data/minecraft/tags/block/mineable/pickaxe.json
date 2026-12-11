@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "slopdims:rosite_ore",
+    "slopdims:chaosium_ore"
+  ]
+}

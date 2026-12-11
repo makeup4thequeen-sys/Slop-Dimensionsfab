@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:rosite_gem"
+    },
+    "title": {
+      "text": "Rosite Rush"
+    },
+    "description": {
+      "text": "Mine a Rosite Ore in the Blossomlands."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gem": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:rosite_gem"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "slopdims:blossomlands/enter",
+  "rewards": {
+    "experience": 40
+  }
+}

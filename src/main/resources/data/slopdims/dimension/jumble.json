@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:amplified",
+    "biome_source": {
+      "type": "minecraft:checkerboard",
+      "scale": 3,
+      "biomes": [
+        "slopdims:chaos_fields",
+        "slopdims:static_wastes",
+        "slopdims:glitch_marsh"
+      ]
+    }
+  }
+}

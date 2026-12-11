@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": {
+      "text": "Biome Roulette"
+    },
+    "description": {
+      "text": "Visit all 3 biomes of The Jumble."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chaos_fields": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "slopdims:jumble",
+              "biomes": "slopdims:chaos_fields"
+            }
+          }
+        ]
+      }
+    },
+    "static_wastes": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "slopdims:jumble",
+              "biomes": "slopdims:static_wastes"
+            }
+          }
+        ]
+      }
+    },
+    "glitch_marsh": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "slopdims:jumble",
+              "biomes": "slopdims:glitch_marsh"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "slopdims:jumble/enter",
+  "requirements": [
+    [
+      "chaos_fields"
+    ],
+    [
+      "static_wastes"
+    ],
+    [
+      "glitch_marsh"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}
