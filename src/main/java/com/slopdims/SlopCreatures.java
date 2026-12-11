@@ -68,17 +68,17 @@ public final class SlopCreatures {
             boolean jumble = level.dimension() == JUMBLE;
             if (!blossom && !jumble) continue;
 
-            if (level.random.nextInt(4) == 0) {
+            if (level.getRandom().nextInt(4) == 0) {
                 List<EntityType<SlopCreature>> pool = blossom ? BLOSSOM_MOBS : JUMBLE_MOBS;
                 if (level.getEntitiesOfClass(SlopCreature.class, player.getBoundingBox().inflate(40),
                     mob -> mob.getCreatureStyle() != 10).size() < 8) {
-                    EntityType<SlopCreature> chosen = pool.get(level.random.nextInt(pool.size()));
+                    EntityType<SlopCreature> chosen = pool.get(level.getRandom().nextInt(pool.size()));
                     spawnNearPlayer(level, player, chosen, pool.indexOf(chosen) + (blossom ? 0 : 5));
                 }
             }
 
             // The Spine Floater is a rare boss encounter, and can only appear in The Jumble.
-            if (jumble && tick % 1200 == 0 && level.random.nextInt(5) == 0
+            if (jumble && tick % 1200 == 0 && level.getRandom().nextInt(5) == 0
                 && level.getEntitiesOfClass(SlopCreature.class, player.getBoundingBox().inflate(96),
                     mob -> mob.getCreatureStyle() == 10).isEmpty()) {
                 spawnNearPlayer(level, player, SPINE_FLOATER, 10);
@@ -88,13 +88,13 @@ public final class SlopCreatures {
 
     private static void spawnNearPlayer(ServerLevel level, ServerPlayer player,
                                         EntityType<SlopCreature> type, int style) {
-        int x = player.blockPosition().getX() + level.random.nextInt(25) - 12;
-        int z = player.blockPosition().getZ() + level.random.nextInt(25) - 12;
+        int x = player.blockPosition().getX() + level.getRandom().nextInt(25) - 12;
+        int z = player.blockPosition().getZ() + level.getRandom().nextInt(25) - 12;
         int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         BlockPos pos = new BlockPos(x, y, z);
         if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) return;
         SlopCreature creature = new SlopCreature(type, level, style);
-        creature.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
+        creature.snapTo(x + 0.5, y, z + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
         level.addFreshEntity(creature);
     }
 }
