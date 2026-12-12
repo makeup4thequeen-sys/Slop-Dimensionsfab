@@ -32,9 +32,18 @@ final class AlphaIsland {
     }
 
     static void tick(final MinecraftServer server) {
-        if (checkedFor == server || server.getTickCount() % 20 != 0) {
-            return;
+        if (server.getTickCount() % 20 != 0) return;
+        ServerLevel jumbleLevel = server.getLevel(SlopDims.JUMBLE);
+        if (jumbleLevel != null) {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                if (player.level() == jumbleLevel
+                    && player.blockPosition().distSqr(new BlockPos(CENTER_X, SURFACE_Y, CENTER_Z)) <= 18 * 18) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                        "execute as " + player.getStringUUID() + " run advancement grant @s only slopdims:jumble/this_is_very_familiar");
+                }
+            }
         }
+        if (checkedFor == server) return;
         boolean someoneInJumble = false;
         for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (player.level().dimension() == SlopDims.JUMBLE) {

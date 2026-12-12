@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:alpha_grass"
+    },
+    "title": {
+      "text": "This Is Very Familiar"
+    },
+    "description": {
+      "text": "Discover the floating Alpha island in The Jumble."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:jumble/enter",
+  "criteria": {
+    "discovered": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

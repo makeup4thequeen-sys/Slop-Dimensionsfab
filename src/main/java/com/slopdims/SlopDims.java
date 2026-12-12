@@ -29,6 +29,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -123,6 +125,16 @@ public final class SlopDims implements ModInitializer {
             .lightLevel(state -> 11)
             .sound(SoundType.GLASS));
 
+    public static final Block WONDERLAND_PORTAL = registerBlockWithoutItem("wonderland_portal",
+        SlopPortalBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+            .noCollision()
+            .noOcclusion()
+            .instabreak()
+            .lightLevel(state -> 11)
+            .sound(SoundType.GLASS));
+
     // ----------------------------------------------------------- Jumblewood
     public static final Block JUMBLEWOOD_LOG = registerBlock("jumblewood_log",
         RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
@@ -144,6 +156,8 @@ public final class SlopDims implements ModInitializer {
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
+    public static final Item ALPHA_LAVA_BUCKET = registerItem("alpha_lava_bucket",
+        props -> new BucketItem(Fluids.LAVA, props), new Item.Properties().stacksTo(1));
 
     // ----------------------------------------------------------- status effects
     public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
@@ -181,6 +195,8 @@ public final class SlopDims implements ModInitializer {
         props -> new PortalKeyItem(props, BLOSSOM_PORTAL), new Item.Properties().stacksTo(1));
     public static final Item JUMBLE_KEY = registerItem("jumble_key",
         props -> new PortalKeyItem(props, JUMBLE_PORTAL), new Item.Properties().stacksTo(1));
+    public static final Item WONDERLAND_KEY = registerItem("wonderland_key",
+        props -> new PortalKeyItem(props, WONDERLAND_PORTAL), new Item.Properties().stacksTo(1));
 
     // ----------------------------------------------------------------- tools
     // The first argument of SlopMaterials.damage is netherite's own attack damage argument.
@@ -257,7 +273,7 @@ public final class SlopDims implements ModInitializer {
             .icon(() -> SLOPSTEEL_SWORD.getDefaultInstance())
             .displayItems((params, output) -> {
                 for (final Item item : List.of(
-                    BLOSSOM_KEY, JUMBLE_KEY,
+                    BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, ALPHA_LAVA_BUCKET,
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, FIRE,
@@ -282,6 +298,7 @@ public final class SlopDims implements ModInitializer {
     private static final ResourceKey<PlacedFeature> HELL_SLOP_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("hell_slop_ore"));
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
     static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
+    static final ResourceKey<Level> WONDERLAND = ResourceKey.create(Registries.DIMENSION, id("wonderland"));
     private static final int TRAVEL_COOLDOWN_TICKS = 100;
     private static final Map<UUID, Integer> TRAVEL_COOLDOWN = new HashMap<>();
 
@@ -334,6 +351,8 @@ public final class SlopDims implements ModInitializer {
                 target = BLOSSOMLANDS;
             } else if (atFeet.is(JUMBLE_PORTAL) || atHead.is(JUMBLE_PORTAL)) {
                 target = JUMBLE;
+            } else if (atFeet.is(WONDERLAND_PORTAL) || atHead.is(WONDERLAND_PORTAL)) {
+                target = WONDERLAND;
             } else {
                 continue;
             }
@@ -343,7 +362,8 @@ public final class SlopDims implements ModInitializer {
             if (level.dimension() == target) {
                 function = "go_home";
             } else {
-                function = target == BLOSSOMLANDS ? "enter_blossomlands" : "enter_jumble";
+                function = target == BLOSSOMLANDS ? "enter_blossomlands"
+                    : target == JUMBLE ? "enter_jumble" : "enter_wonderland";
             }
 
             TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);

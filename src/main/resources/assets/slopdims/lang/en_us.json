@@ -75,5 +75,9 @@
   "block.slopdims.alpha_leaf": "Alpha Leaf",
   "item.slopdims.alpha_leaf": "Alpha Leaf",
   "block.slopdims.alpha_cobblestone": "Alpha Cobblestone",
-  "item.slopdims.alpha_cobblestone": "Alpha Cobblestone"
+  "item.slopdims.alpha_cobblestone": "Alpha Cobblestone",
+  "item.slopdims.alpha_lava_bucket": "Alpha Lava Bucket",
+  "item.slopdims.wonderland_key": "Wonderland Key",
+  "block.slopdims.wonderland_portal": "Wonderland Portal",
+  "item.slopdims.wonderland_portal": "Wonderland Portal"
 }

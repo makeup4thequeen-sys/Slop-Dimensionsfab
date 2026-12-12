@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:alpha_wood"
+    },
+    "title": {
+      "text": "A Very Memorable Place"
+    },
+    "description": {
+      "text": "Discover Wonderland."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:root",
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "slopdims:wonderland"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}
