@@ -32,7 +32,11 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -159,8 +163,14 @@ public final class SlopDims implements ModInitializer {
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GREEN_LANTERN_RING = registerItem("green_lantern_ring", Item::new, new Item.Properties().stacksTo(1));
+    public static final FlowingFluid ALPHA_LAVA_FLOWING = Registry.register(BuiltInRegistries.FLUID,
+        ResourceKey.create(Registries.FLUID, id("flowing_alpha_lava")), new AlphaLavaFluid.Flowing());
+    public static final FlowingFluid ALPHA_LAVA_STILL = Registry.register(BuiltInRegistries.FLUID,
+        ResourceKey.create(Registries.FLUID, id("alpha_lava")), new AlphaLavaFluid.Source());
+    public static final Block ALPHA_LAVA = registerBlockWithoutItem("alpha_lava",
+        props -> new LiquidBlock(ALPHA_LAVA_STILL, props), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA));
     public static final Item ALPHA_LAVA_BUCKET = registerItem("alpha_lava_bucket",
-        props -> new BucketItem(Fluids.LAVA, props), new Item.Properties().stacksTo(1));
+        props -> new BucketItem(ALPHA_LAVA_STILL, props), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
     // ----------------------------------------------------------- status effects
     public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
