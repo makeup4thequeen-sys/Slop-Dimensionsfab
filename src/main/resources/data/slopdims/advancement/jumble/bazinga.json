@@ -2,7 +2,7 @@
   "display": {
     "icon": {"id":"minecraft:emerald"},
     "title": {"text":"Bazinga"},
-    "description": {"text":"Find Sheldon Village in The Jumble."},
+    "description": {"text":"Interact with Sheldon."},
     "frame":"goal",
     "show_toast":true,
     "announce_to_chat":true,
