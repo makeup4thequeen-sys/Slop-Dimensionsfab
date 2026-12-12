@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "slopdims:item/slopsteel_leggings"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"slopdims:item/hellsteel_leggings"}}
