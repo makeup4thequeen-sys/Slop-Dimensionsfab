@@ -36,7 +36,7 @@ public final class SlopCreatures {
     public static final EntityType<SlopCreature> ERROR_WRAITH = register("error_wraith", 0.85F, 1.9F, 9, 26, 0.32, 6, 2);
 
     public static final EntityType<SlopCreature> SPINE_FLOATER = register("spine_floater", 2.0F, 3.4F, 10, 260, 0.26, 16, 12);
-    public static final EntityType<SlopCreature> SHELDON = register("sheldon", 1.1F, 1.8F, 11, 20, 0.18, 0, 0, MobCategory.CREATURE);
+    public static final EntityType<SlopCreature> SHELDON = register("sheldon", 0.6F, 2.0F, 11, 20, 0.18, 0, 0, MobCategory.CREATURE);
     public static final EntityType<Creeper> NETHERRACK_CREEPER = registerNetherrackCreeper();
 
     private static EntityType<Creeper> registerNetherrackCreeper() {
