@@ -49,6 +49,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -290,19 +291,19 @@ public final class SlopDims implements ModInitializer {
         new Item.Properties().stacksTo(1).jukeboxPlayable(ADMIRING_YOU_SONG));
 
     // ---------------------------------------------------------- creature eggs
-    public static final Item PETAL_STALKER_SPAWN_EGG = registerItem("petal_stalker_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.PETAL_STALKER));
-    public static final Item THORNBACK_SPAWN_EGG = registerItem("thornback_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.THORNBACK));
-    public static final Item NECTAR_WISP_SPAWN_EGG = registerItem("nectar_wisp_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.NECTAR_WISP));
-    public static final Item BRIARLING_SPAWN_EGG = registerItem("briarling_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.BRIARLING));
-    public static final Item ROSEGUARD_SPAWN_EGG = registerItem("roseguard_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.ROSEGUARD));
-    public static final Item STATIC_HOUND_SPAWN_EGG = registerItem("static_hound_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.STATIC_HOUND));
-    public static final Item GLITCH_MITE_SPAWN_EGG = registerItem("glitch_mite_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.GLITCH_MITE));
-    public static final Item NULL_WALKER_SPAWN_EGG = registerItem("null_walker_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.NULL_WALKER));
-    public static final Item FRACTURE_BRUTE_SPAWN_EGG = registerItem("fracture_brute_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.FRACTURE_BRUTE));
-    public static final Item ERROR_WRAITH_SPAWN_EGG = registerItem("error_wraith_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.ERROR_WRAITH));
-    public static final Item SPINE_FLOATER_SPAWN_EGG = registerItem("spine_floater_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SPINE_FLOATER));
-    public static final Item SHELDON_SPAWN_EGG = registerItem("sheldon_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.SHELDON));
-    public static final Item NETHERRACK_CREEPER_SPAWN_EGG = registerItem("netherrack_creeper_spawn_egg", Item::new, new Item.Properties().spawnEgg(SlopCreatures.NETHERRACK_CREEPER));
+    public static final Item PETAL_STALKER_SPAWN_EGG = registerItem("petal_stalker_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.PETAL_STALKER));
+    public static final Item THORNBACK_SPAWN_EGG = registerItem("thornback_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.THORNBACK));
+    public static final Item NECTAR_WISP_SPAWN_EGG = registerItem("nectar_wisp_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.NECTAR_WISP));
+    public static final Item BRIARLING_SPAWN_EGG = registerItem("briarling_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.BRIARLING));
+    public static final Item ROSEGUARD_SPAWN_EGG = registerItem("roseguard_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.ROSEGUARD));
+    public static final Item STATIC_HOUND_SPAWN_EGG = registerItem("static_hound_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.STATIC_HOUND));
+    public static final Item GLITCH_MITE_SPAWN_EGG = registerItem("glitch_mite_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.GLITCH_MITE));
+    public static final Item NULL_WALKER_SPAWN_EGG = registerItem("null_walker_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.NULL_WALKER));
+    public static final Item FRACTURE_BRUTE_SPAWN_EGG = registerItem("fracture_brute_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.FRACTURE_BRUTE));
+    public static final Item ERROR_WRAITH_SPAWN_EGG = registerItem("error_wraith_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.ERROR_WRAITH));
+    public static final Item SPINE_FLOATER_SPAWN_EGG = registerItem("spine_floater_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.SPINE_FLOATER));
+    public static final Item SHELDON_SPAWN_EGG = registerItem("sheldon_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.SHELDON));
+    public static final Item NETHERRACK_CREEPER_SPAWN_EGG = registerItem("netherrack_creeper_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SlopCreatures.NETHERRACK_CREEPER));
 
     // ------------------------------------------------------------------- tab
     public static final CreativeModeTab SLOP_TAB = Registry.register(
