@@ -387,9 +387,8 @@ public final class SlopDims implements ModInitializer {
         });
 
         LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
-            final String lootPath = holder.unwrapKey().map(key -> key.location().getPath()).orElse("");
             final boolean simpleDungeon = holder.is(BuiltInLootTables.SIMPLE_DUNGEON);
-            if (!simpleDungeon && !lootPath.startsWith("chests/")) return;
+            if (!simpleDungeon) return;
             final ServerLevel level = context.getLevel();
             if (level.dimension() == JUMBLE || level.dimension() == LIMBO || level.dimension() == LUST
                     || level.dimension() == GLUTTONY || level.dimension() == GREED || level.dimension() == WRATH
@@ -479,8 +478,19 @@ public final class SlopDims implements ModInitializer {
 
             // Standing in the destination dimension's portal sends you back home.
             TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);
+            final String targetDimension = target == BLOSSOMLANDS ? "slopdims:blossomlands"
+                : target == JUMBLE ? "slopdims:jumble"
+                : target == WONDERLAND ? "slopdims:wonderland"
+                : target == LIMBO ? "slopdims:limbo"
+                : target == LUST ? "slopdims:lust"
+                : target == GLUTTONY ? "slopdims:gluttony"
+                : target == GREED ? "slopdims:greed"
+                : target == WRATH ? "slopdims:wrath"
+                : target == HERESY ? "slopdims:heresy"
+                : target == VIOLENCE ? "slopdims:violence"
+                : target == FRAUD ? "slopdims:fraud" : "slopdims:treachery";
             server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
-                "execute as " + player.getStringUUID() + " at @s in " + target.location()
+                "execute as " + player.getStringUUID() + " at @s in " + targetDimension
                     + " run spreadplayers 0 0 0 128 false @s");
         }
     }
