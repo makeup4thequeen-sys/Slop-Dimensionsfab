@@ -132,6 +132,12 @@ public final class SlopDims implements ModInitializer {
             .lightLevel(state -> 11)
             .sound(SoundType.GLASS));
 
+    public static final Block HELL_GATE_PORTAL = registerBlockWithoutItem("hell_gate_portal",
+        SlopPortalBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_RED)
+            .noCollision().noOcclusion().instabreak().lightLevel(state -> 13).sound(SoundType.GLASS));
+
     public static final Block JUMBLE_PORTAL = registerBlockWithoutItem("jumble_portal",
         SlopPortalBlock::new,
         BlockBehaviour.Properties.of()
@@ -182,7 +188,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", Item::new, new Item.Properties().fireResistant());
     public static final Item HELLSTEEL_UPGRADE_SMITHING_TEMPLATE = registerItem("hellsteel_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant());
     public static final Item RANK_UP_TOKEN = registerItem("rank_up_token", RankUpTokenItem::new, new Item.Properties().stacksTo(1));
-    public static final Item HELL_GATE_KEY = registerItem("hell_gate_key", props -> new PortalKeyItem(props, JUMBLE_PORTAL), new Item.Properties().stacksTo(1));
+    public static final Item HELL_GATE_KEY = registerItem("hell_gate_key", props -> new PortalKeyItem(props, HELL_GATE_PORTAL), new Item.Properties().stacksTo(1));
     public static final Item PIRATE_SHOP_TOKEN_2026 = registerItem("pirate_shop_token_2026", Item::new, new Item.Properties().stacksTo(2));
     public static final Item PIRATE_SHOP_TOKEN_2027 = registerItem("pirate_shop_token_2027", Item::new, new Item.Properties().stacksTo(2));
 
@@ -458,7 +464,7 @@ public final class SlopDims implements ModInitializer {
             final ResourceKey<Level> target;
             if (atFeet.is(BLOSSOM_PORTAL) || atHead.is(BLOSSOM_PORTAL)) {
                 target = BLOSSOMLANDS;
-            } else if (atFeet.is(JUMBLE_PORTAL) || atHead.is(JUMBLE_PORTAL)) {
+            } else if (atFeet.is(HELL_GATE_PORTAL) || atHead.is(HELL_GATE_PORTAL)) {
                 final ResourceKey<Level> current = level.dimension();
                 if (current == Level.OVERWORLD) target = JUMBLE;
                 else if (current == JUMBLE) target = LIMBO;
@@ -471,6 +477,9 @@ public final class SlopDims implements ModInitializer {
                 else if (current == VIOLENCE) target = FRAUD;
                 else if (current == FRAUD) target = TREACHERY;
                 else continue;
+            } else if (atFeet.is(JUMBLE_PORTAL) || atHead.is(JUMBLE_PORTAL)) {
+                if (level.dimension() != Level.OVERWORLD) continue;
+                target = JUMBLE;
             } else if (atFeet.is(WONDERLAND_PORTAL) || atHead.is(WONDERLAND_PORTAL)) {
                 target = WONDERLAND;
             } else {

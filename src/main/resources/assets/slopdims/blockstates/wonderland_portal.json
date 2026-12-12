@@ -1,10 +1,10 @@
 {
   "variants": {
     "axis=x": {
-      "model": "slopdims:block/jumble_portal"
+      "model": "slopdims:block/wonderland_portal"
     },
     "axis=z": {
-      "model": "slopdims:block/jumble_portal",
+      "model": "slopdims:block/wonderland_portal",
       "y": 90
     }
   }
