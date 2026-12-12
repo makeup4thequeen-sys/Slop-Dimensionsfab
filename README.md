@@ -31,6 +31,8 @@ To test without installing: `./gradlew runClient`.
   (Alpha Grass, Alpha Dirt, Alpha Wood, Alpha Leaf, Alpha Cobblestone). It builds itself the first time anyone
   is in The Jumble. Visit it with `/execute in slopdims:jumble run tp @s 128 272 128`. The textures are supplied
   by the mod's author from their own copy of the game. All five blocks are in the creative tab.
+- **Wally West cutscene**: a 5 second fullscreen speedster cutscene made from a GIF. It plays when you arrive in
+  The Jumble, and any time with the client command `/wally`.
 
 ## 5.2x netherite
 Durability, mining speed, attack damage (total), enchantability, armor points, toughness and
