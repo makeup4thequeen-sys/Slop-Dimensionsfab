@@ -38,10 +38,6 @@ tasks.register("generateWanderingTravelerTitles", Exec) {
 	environment "OUTPUT_DIR", wanderingTravelerGeneratedResources.get().asFile.absolutePath
 }
 
-tasks.named("sourcesJar") {
-	dependsOn tasks.named("generateWanderingTravelerTitles")
-}
-
 processResources {
 	dependsOn tasks.named("generateWanderingTravelerTitles")
 	def version = project.version
@@ -61,4 +57,8 @@ java {
 
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.named("sourcesJar") {
+	dependsOn tasks.named("generateWanderingTravelerTitles")
 }
