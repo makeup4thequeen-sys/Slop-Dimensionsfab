@@ -29,18 +29,18 @@ public final class GeigerCounterClient {
                 return;
             }
             ticks++;
-            if (ticks % 10 == 0) signal = measure(client.level, client.player.blockPosition(), client.player.getInventory().items);
+            if (ticks % 10 == 0) signal = measure(client.level, client.player.blockPosition(), client.player.getInventory());
             if (signal <= 0) return;
             final int interval = Math.max(2, 18 - Math.min(signal, 8) * 2);
             if (ticks % interval == 0) {
                 final float pitch = 0.75F + Math.min(signal, 10) * 0.075F;
-                client.player.playSound(SoundEvents.LEVER_CLICK.value(), 0.38F, pitch);
+                client.player.playSound(SoundEvents.LEVER_CLICK, 0.38F, pitch);
             }
         });
     }
 
     private static int measure(final net.minecraft.client.multiplayer.ClientLevel level,
-                               final BlockPos origin, final Iterable<ItemStack> inventory) {
+                               final BlockPos origin, final net.minecraft.world.entity.player.Inventory inventory) {
         int reading = 0;
         if (level.getBiome(origin).is(BASALT_DELTAS)) reading += 4;
         for (int x = -RADIUS; x <= RADIUS; x++) {
@@ -57,7 +57,8 @@ public final class GeigerCounterClient {
             }
         }
         int carriedSources = 0;
-        for (final ItemStack stack : inventory) {
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            final ItemStack stack = inventory.getItem(slot);
             if (!stack.isEmpty() && isRadioactiveItem(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath())) {
                 carriedSources += Math.min(3, stack.getCount());
                 if (carriedSources >= 3) break;
