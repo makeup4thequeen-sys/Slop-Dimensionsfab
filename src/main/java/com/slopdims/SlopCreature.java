@@ -8,6 +8,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -42,9 +43,11 @@ public final class SlopCreature extends Monster {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (creatureStyle != 11) return super.mobInteract(player, hand);
         if (level().isClientSide()) return InteractionResult.SUCCESS;
-        player.getServer().getCommands().performPrefixedCommand(
-            player.getServer().createCommandSourceStack(),
-            "execute as " + player.getStringUUID() + " run advancement grant @s only slopdims:jumble/bazinga");
+        if (level() instanceof ServerLevel serverLevel) {
+            serverLevel.getServer().getCommands().performPrefixedCommand(
+                serverLevel.getServer().createCommandSourceStack(),
+                "execute as " + player.getStringUUID() + " run advancement grant @s only slopdims:jumble/bazinga");
+        }
         final int price = 8;
         if (player.getInventory().countItem(Items.EMERALD) < price) {
             player.sendSystemMessage(Component.literal("Sheldon: Eight emeralds. I do not negotiate with inferior currency."));
