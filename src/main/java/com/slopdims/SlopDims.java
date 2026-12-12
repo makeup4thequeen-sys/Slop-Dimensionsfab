@@ -156,6 +156,7 @@ public final class SlopDims implements ModInitializer {
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
+    public static final Item GREEN_LANTERN_RING = registerItem("green_lantern_ring", Item::new, new Item.Properties().stacksTo(1));
     public static final Item ALPHA_LAVA_BUCKET = registerItem("alpha_lava_bucket",
         props -> new BucketItem(Fluids.LAVA, props), new Item.Properties().stacksTo(1));
 
@@ -273,7 +274,7 @@ public final class SlopDims implements ModInitializer {
             .icon(() -> SLOPSTEEL_SWORD.getDefaultInstance())
             .displayItems((params, output) -> {
                 for (final Item item : List.of(
-                    BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, ALPHA_LAVA_BUCKET,
+                    BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, ALPHA_LAVA_BUCKET, GREEN_LANTERN_RING,
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, FIRE,
