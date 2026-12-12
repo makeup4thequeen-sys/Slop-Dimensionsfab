@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:ender_pearl",
+    "minecraft:echo_shard",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "slopdims:wonderland_key",
+    "count": 1
+  }
+}
