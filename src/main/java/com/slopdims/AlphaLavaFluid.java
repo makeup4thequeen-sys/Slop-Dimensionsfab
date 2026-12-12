@@ -21,6 +21,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.server.level.ServerLevel;
 
 /** Independent animated Alpha-era lava. It never aliases or replaces vanilla lava. */
+// Source and flowing states each explicitly implement FlowingFluid's required cleanup hook.
 public abstract class AlphaLavaFluid extends FlowingFluid {
     @Override public Fluid getFlowing() { return SlopDims.ALPHA_LAVA_FLOWING; }
     @Override public Fluid getSource() { return SlopDims.ALPHA_LAVA_STILL; }
