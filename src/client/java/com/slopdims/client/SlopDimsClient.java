@@ -65,6 +65,7 @@ public final class SlopDimsClient implements ClientModInitializer {
                     }).bounds(left + 106 + page * 23, top + 4, 21, 17).build());
             }
         });
+        GeigerCounterClient.initialize();
         WallyCutscene.init();
         EntityRenderers.register(SlopCreatures.NETHERRACK_CREEPER, NetherrackCreeperRenderer::new);
     }

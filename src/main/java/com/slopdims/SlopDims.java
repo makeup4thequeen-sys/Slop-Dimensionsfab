@@ -189,6 +189,7 @@ public final class SlopDims implements ModInitializer {
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
+    public static final Item GEIGER_COUNTER = registerItem("geiger_counter", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GREEN_LANTERN_RING = registerItem("green_lantern_ring", Item::new, new Item.Properties().stacksTo(1));
     public static final FlowingFluid ALPHA_LAVA_FLOWING = Registry.register(BuiltInRegistries.FLUID,
         ResourceKey.create(Registries.FLUID, id("flowing_alpha_lava")), new AlphaLavaFluid.Flowing());
@@ -315,7 +316,7 @@ public final class SlopDims implements ModInitializer {
             .icon(() -> SLOPSTEEL_SWORD.getDefaultInstance())
             .displayItems((params, output) -> {
                 for (final Item item : List.of(
-                    BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, HELL_GATE_KEY, ALPHA_LAVA_BUCKET, GREEN_LANTERN_RING,
+                    BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, HELL_GATE_KEY, ALPHA_LAVA_BUCKET, GREEN_LANTERN_RING, GEIGER_COUNTER,
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(), TRIPLE_CHEST.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
                     ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, HELLSTEEL_UPGRADE_SMITHING_TEMPLATE, RANK_UP_TOKEN, PIRATE_SHOP_TOKEN_2026, PIRATE_SHOP_TOKEN_2027, FIRE,
@@ -421,7 +422,7 @@ public final class SlopDims implements ModInitializer {
             entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
             entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY); entries.accept(HELL_GATE_KEY);
-            entries.accept(GREEN_LANTERN_RING); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
+            entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
             entries.accept(SLOPSTEEL_PICKAXE); entries.accept(SLOPSTEEL_AXE); entries.accept(SLOPSTEEL_SHOVEL); entries.accept(SLOPSTEEL_HOE);
