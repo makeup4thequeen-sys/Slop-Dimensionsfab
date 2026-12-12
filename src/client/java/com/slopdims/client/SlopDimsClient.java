@@ -3,11 +3,27 @@ package com.slopdims.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.util.ARGB;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
+import com.slopdims.SlopDims;
 import com.slopdims.SlopCreatures;
 
 public final class SlopDimsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        FluidRenderingRegistry.register(
+            SlopDims.ALPHA_LAVA_STILL,
+            SlopDims.ALPHA_LAVA_FLOWING,
+            new FluidModel.Unbaked(
+                new Material(SlopDims.id("block/alpha_lava")),
+                new Material(SlopDims.id("block/alpha_lava")),
+                new Material(SlopDims.id("block/alpha_lava")),
+                BlockTintSources.constant(ARGB.opaque(0xFFFFFF))
+            )
+        );
         for (int style = 0; style <= 11; style++) {
             final int selectedStyle = style;
             ModelLayerRegistry.registerModelLayer(SlopCreatureModel.layer(style),
