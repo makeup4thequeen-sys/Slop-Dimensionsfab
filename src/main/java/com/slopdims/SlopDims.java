@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -350,35 +350,35 @@ public final class SlopDims implements ModInitializer {
 
     /** Expose mod content in the vanilla creative inventory as well as the mod tab. */
     private static void registerVanillaCreativeTabs() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
-            entries.add(JUMBLEWOOD_LOG); entries.add(STRIPPED_JUMBLEWOOD_LOG); entries.add(JUMBLEWOOD_PLANKS);
-            entries.add(ALPHA_WOOD); entries.add(ALPHA_COBBLESTONE);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
+            entries.accept(JUMBLEWOOD_LOG); entries.accept(STRIPPED_JUMBLEWOOD_LOG); entries.accept(JUMBLEWOOD_PLANKS);
+            entries.accept(ALPHA_WOOD); entries.accept(ALPHA_COBBLESTONE);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
-            entries.add(ROSITE_ORE); entries.add(CHAOSIUM_ORE); entries.add(HELL_SLOP_ORE);
-            entries.add(ALPHA_GRASS); entries.add(ALPHA_DIRT); entries.add(ALPHA_LEAF);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+            entries.accept(ROSITE_ORE); entries.accept(CHAOSIUM_ORE); entries.accept(HELL_SLOP_ORE);
+            entries.accept(ALPHA_GRASS); entries.accept(ALPHA_DIRT); entries.accept(ALPHA_LEAF);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.add(ROSITE_GEM); entries.add(CHAOSIUM_GEM); entries.add(SLOPSTEEL_INGOT);
-            entries.add(HELL_SLOP); entries.add(HELL_SLOP_INGOT); entries.add(FIRE);
-            entries.add(BLOSSOM_KEY); entries.add(JUMBLE_KEY); entries.add(WONDERLAND_KEY);
-            entries.add(GREEN_LANTERN_RING); entries.add(MODEL_TRAIN); entries.add(ALPHA_LAVA_BUCKET);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+            entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
+            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(FIRE);
+            entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY);
+            entries.accept(GREEN_LANTERN_RING); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
-            entries.add(SLOPSTEEL_PICKAXE); entries.add(SLOPSTEEL_AXE); entries.add(SLOPSTEEL_SHOVEL); entries.add(SLOPSTEEL_HOE);
-            entries.add(HELLSTEEL_PICKAXE); entries.add(HELLSTEEL_AXE); entries.add(HELLSTEEL_SHOVEL); entries.add(HELLSTEEL_HOE);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.accept(SLOPSTEEL_PICKAXE); entries.accept(SLOPSTEEL_AXE); entries.accept(SLOPSTEEL_SHOVEL); entries.accept(SLOPSTEEL_HOE);
+            entries.accept(HELLSTEEL_PICKAXE); entries.accept(HELLSTEEL_AXE); entries.accept(HELLSTEEL_SHOVEL); entries.accept(HELLSTEEL_HOE);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.add(SLOPSTEEL_SWORD); entries.add(HELLSTEEL_SWORD);
-            entries.add(SLOPSTEEL_HELMET); entries.add(SLOPSTEEL_CHESTPLATE); entries.add(SLOPSTEEL_LEGGINGS); entries.add(SLOPSTEEL_BOOTS);
-            entries.add(HELLSTEEL_HELMET); entries.add(HELLSTEEL_CHESTPLATE); entries.add(HELLSTEEL_LEGGINGS); entries.add(HELLSTEEL_BOOTS);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
+            entries.accept(SLOPSTEEL_SWORD); entries.accept(HELLSTEEL_SWORD);
+            entries.accept(SLOPSTEEL_HELMET); entries.accept(SLOPSTEEL_CHESTPLATE); entries.accept(SLOPSTEEL_LEGGINGS); entries.accept(SLOPSTEEL_BOOTS);
+            entries.accept(HELLSTEEL_HELMET); entries.accept(HELLSTEEL_CHESTPLATE); entries.accept(HELLSTEEL_LEGGINGS); entries.accept(HELLSTEEL_BOOTS);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
-            entries.add(PETAL_STALKER_SPAWN_EGG); entries.add(THORNBACK_SPAWN_EGG); entries.add(NECTAR_WISP_SPAWN_EGG);
-            entries.add(BRIARLING_SPAWN_EGG); entries.add(ROSEGUARD_SPAWN_EGG); entries.add(STATIC_HOUND_SPAWN_EGG);
-            entries.add(GLITCH_MITE_SPAWN_EGG); entries.add(NULL_WALKER_SPAWN_EGG); entries.add(FRACTURE_BRUTE_SPAWN_EGG);
-            entries.add(ERROR_WRAITH_SPAWN_EGG); entries.add(SPINE_FLOATER_SPAWN_EGG); entries.add(SHELDON_SPAWN_EGG);
-            entries.add(NETHERRACK_CREEPER_SPAWN_EGG);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
+            entries.accept(PETAL_STALKER_SPAWN_EGG); entries.accept(THORNBACK_SPAWN_EGG); entries.accept(NECTAR_WISP_SPAWN_EGG);
+            entries.accept(BRIARLING_SPAWN_EGG); entries.accept(ROSEGUARD_SPAWN_EGG); entries.accept(STATIC_HOUND_SPAWN_EGG);
+            entries.accept(GLITCH_MITE_SPAWN_EGG); entries.accept(NULL_WALKER_SPAWN_EGG); entries.accept(FRACTURE_BRUTE_SPAWN_EGG);
+            entries.accept(ERROR_WRAITH_SPAWN_EGG); entries.accept(SPINE_FLOATER_SPAWN_EGG); entries.accept(SHELDON_SPAWN_EGG);
+            entries.accept(NETHERRACK_CREEPER_SPAWN_EGG);
         });
     }
 
