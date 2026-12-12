@@ -28,10 +28,6 @@ public abstract class AlphaLavaFluid extends FlowingFluid {
         return fluid == SlopDims.ALPHA_LAVA_STILL || fluid == SlopDims.ALPHA_LAVA_FLOWING;
     }
     @Override public Item getBucket() { return SlopDims.ALPHA_LAVA_BUCKET; }
-    @Override protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
-        BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
-        Block.dropResources(state, level, pos, blockEntity);
-    }
     @Override protected int getSlopeFindDistance(LevelReader level) { return 2; }
     @Override public int getDropOff(LevelReader level) { return 2; }
     @Override public int getTickDelay(LevelReader level) { return 30; }
@@ -46,6 +42,10 @@ public abstract class AlphaLavaFluid extends FlowingFluid {
     @Override public Optional<SoundEvent> getPickupSound() { return Optional.of(SoundEvents.BUCKET_FILL_LAVA); }
 
     public static final class Flowing extends AlphaLavaFluid {
+    @Override public void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+        BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        Block.dropResources(state, level, pos, blockEntity);
+    }
         @Override protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
             super.createFluidStateDefinition(builder);
             builder.add(LEVEL);
@@ -55,6 +55,10 @@ public abstract class AlphaLavaFluid extends FlowingFluid {
     }
 
     public static final class Source extends AlphaLavaFluid {
+    @Override public void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+        BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        Block.dropResources(state, level, pos, blockEntity);
+    }
         @Override public int getAmount(FluidState state) { return 8; }
         @Override public boolean isSource(FluidState state) { return true; }
     }
