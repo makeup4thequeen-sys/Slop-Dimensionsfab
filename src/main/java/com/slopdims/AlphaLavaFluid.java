@@ -10,6 +10,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -25,6 +28,10 @@ public abstract class AlphaLavaFluid extends FlowingFluid {
         return fluid == SlopDims.ALPHA_LAVA_STILL || fluid == SlopDims.ALPHA_LAVA_FLOWING;
     }
     @Override public Item getBucket() { return SlopDims.ALPHA_LAVA_BUCKET; }
+    @Override protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+        BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        Block.dropResources(state, level, pos, blockEntity);
+    }
     @Override protected int getSlopeFindDistance(LevelReader level) { return 2; }
     @Override public int getDropOff(LevelReader level) { return 2; }
     @Override public int getTickDelay(LevelReader level) { return 30; }
