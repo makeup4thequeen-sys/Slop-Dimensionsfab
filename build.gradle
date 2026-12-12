@@ -28,7 +28,18 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+def wanderingTravelerGeneratedResources = layout.buildDirectory.dir("generated/wanderingtraveler")
+sourceSets.main.resources.srcDir(wanderingTravelerGeneratedResources)
+
+tasks.register("generateWanderingTravelerTitles", Exec) {
+	inputs.file("scripts/generate_wandering_titles.py")
+	outputs.dir(wanderingTravelerGeneratedResources)
+	commandLine "python3", "scripts/generate_wandering_titles.py"
+	environment "OUTPUT_DIR", wanderingTravelerGeneratedResources.get().asFile.absolutePath
+}
+
 processResources {
+	dependsOn tasks.named("generateWanderingTravelerTitles")
 	def version = project.version
 	inputs.property "version", version
 
