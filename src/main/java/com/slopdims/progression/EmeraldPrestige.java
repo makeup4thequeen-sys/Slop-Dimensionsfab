@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.slopdims.SlopDims;
+import com.slopdims.storage.TripleChestBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -161,8 +162,9 @@ public final class EmeraldPrestige {
                     BlockPos pos = center.offset(x, y, z);
                     if (!level.isLoaded(pos)) continue;
                     BlockEntity blockEntity = level.getBlockEntity(pos);
-                    if (blockEntity instanceof ChestBlockEntity chest) {
-                        result.add(chest);
+                    if (blockEntity instanceof ChestBlockEntity
+                            || blockEntity instanceof TripleChestBlockEntity) {
+                        result.add((Container) blockEntity);
                     }
                 }
             }
