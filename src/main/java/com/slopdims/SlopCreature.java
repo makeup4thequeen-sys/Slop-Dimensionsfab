@@ -48,18 +48,16 @@ public final class SlopCreature extends Monster {
                 serverLevel.getServer().createCommandSourceStack(),
                 "execute as " + player.getStringUUID() + " run advancement grant @s only slopdims:jumble/bazinga");
         }
-        final int price = 8;
-        if (player.getInventory().countItem(Items.EMERALD) < price) {
-            player.sendSystemMessage(Component.literal("Sheldon: Eight emeralds. I do not negotiate with inferior currency."));
+        final int price = 1;
+        if (player.getInventory().countItem(SlopDims.GREEN_LANTERN_RING) < price) {
+            player.sendSystemMessage(Component.literal("Sheldon: I accept Green Lantern Rings as payment. Bring me one."));
             return InteractionResult.SUCCESS;
         }
-        int remaining = price;
-        for (int slot = 0; slot < player.getInventory().getContainerSize() && remaining > 0; slot++) {
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
-            if (!stack.is(Items.EMERALD)) continue;
-            int taken = Math.min(remaining, stack.getCount());
-            stack.shrink(taken);
-            remaining -= taken;
+            if (!stack.is(SlopDims.GREEN_LANTERN_RING)) continue;
+            stack.shrink(price);
+            break;
         }
         ItemStack train = new ItemStack(SlopDims.MODEL_TRAIN);
         player.getInventory().placeItemBackInInventory(train, Prediction.SERVER_ONLY);
