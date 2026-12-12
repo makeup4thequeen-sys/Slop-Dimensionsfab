@@ -387,15 +387,16 @@ public final class SlopDims implements ModInitializer {
         });
 
         LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
-            if (!holder.is(BuiltInLootTables.SIMPLE_DUNGEON)) {
-                return;
-            }
+            final String lootPath = holder.unwrapKey().map(key -> key.location().getPath()).orElse("");
+            final boolean simpleDungeon = holder.is(BuiltInLootTables.SIMPLE_DUNGEON);
+            if (!simpleDungeon && !lootPath.startsWith("chests/")) return;
             final ServerLevel level = context.getLevel();
             if (level.dimension() == JUMBLE || level.dimension() == LIMBO || level.dimension() == LUST
                     || level.dimension() == GLUTTONY || level.dimension() == GREED || level.dimension() == WRATH
                     || level.dimension() == HERESY || level.dimension() == VIOLENCE || level.dimension() == FRAUD) {
                 if (context.getRandom().nextFloat() < 0.25F) drops.add(new ItemStack(HELL_GATE_KEY));
             }
+            if (!simpleDungeon) return;
             if (level.dimension() != JUMBLE && level.dimension() != BLOSSOMLANDS) return;
             if (context.getRandom().nextFloat() < PIRATE_TOKEN_CHANCE) {
                 drops.add(new ItemStack(PIRATE_SHOP_TOKEN_2026));
