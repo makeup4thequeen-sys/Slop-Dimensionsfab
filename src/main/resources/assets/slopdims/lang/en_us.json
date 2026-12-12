@@ -127,5 +127,7 @@
   "travelerstitles.biome.slopdims.static_wastes": "Static Wastes",
   "travelerstitles.biome.slopdims.static_wastes.color": "3399FF",
   "travelerstitles.biome.slopdims.wonderland": "Wonderland",
-  "travelerstitles.biome.slopdims.wonderland.color": "55DD66"
+  "travelerstitles.biome.slopdims.wonderland.color": "55DD66",
+  "travelerstitles.biome.slopdims.petal_fields": "Petal Fields",
+  "travelerstitles.biome.slopdims.petal_fields.color": "FFB0D9"
 }
