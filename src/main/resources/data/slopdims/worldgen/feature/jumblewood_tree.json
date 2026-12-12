@@ -1,24 +1,16 @@
 {
   "type": "minecraft:tree",
+  "below_trunk_provider": {
+    "type": "minecraft:simple",
+    "state": "minecraft:dirt"
+  },
   "trunk_provider": {
     "type": "minecraft:simple",
-    "state": {
-      "Name": "slopdims:jumblewood_log",
-      "Properties": {
-        "axis": "y"
-      }
-    }
+    "state": "slopdims:jumblewood_log"
   },
   "foliage_provider": {
     "type": "minecraft:simple",
-    "state": {
-      "Name": "minecraft:azalea_leaves",
-      "Properties": {
-        "distance": "7",
-        "persistent": "false",
-        "waterlogged": "false"
-      }
-    }
+    "state": "minecraft:azalea_leaves"
   },
   "minimum_size": {
     "type": "minecraft:two_layers_feature_size",
