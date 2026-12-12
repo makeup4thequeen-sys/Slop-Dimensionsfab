@@ -45,6 +45,15 @@ public class PortalKeyItem extends Item {
                 }
             }
         }
+        if (placed && !level.isClientSide() && context.getPlayer() != null
+                && portal == SlopDims.JUMBLE_PORTAL) {
+            final String dimension = level.dimension().location().getPath();
+            if (dimension.equals("jumble") || dimension.equals("limbo") || dimension.equals("lust")
+                    || dimension.equals("gluttony") || dimension.equals("greed") || dimension.equals("wrath")
+                    || dimension.equals("heresy") || dimension.equals("violence") || dimension.equals("fraud")) {
+                context.getItemInHand().shrink(1);
+            }
+        }
         return placed ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 }
