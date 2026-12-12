@@ -83,5 +83,8 @@
   "item.slopdims.green_lantern_ring": "Green Lantern Ring",
   "block.slopdims.alpha_lava": "Alpha Lava",
   "fluid.slopdims.alpha_lava": "Alpha Lava",
-  "item.slopdims.hellsteel_upgrade_smithing_template": "Hellsteel Upgrade Smithing Template"
+  "item.slopdims.hellsteel_upgrade_smithing_template": "Hellsteel Upgrade Smithing Template",
+  "item.slopdims.rank_up_token": "Rank Up Token",
+  "block.slopdims.triple_chest": "Triple Chest",
+  "container.slopdims.triple_chest": "Triple Chest"
 }

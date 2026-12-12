@@ -1,6 +1,10 @@
 package com.slopdims.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.block.FluidModel;
@@ -41,6 +45,26 @@ public final class SlopDimsClient implements ClientModInitializer {
         EntityRenderers.register(SlopCreatures.ERROR_WRAITH, c -> new SlopCreatureRenderer(c, 9));
         EntityRenderers.register(SlopCreatures.SPINE_FLOATER, c -> new SlopCreatureRenderer(c, 10));
         EntityRenderers.register(SlopCreatures.SHELDON, c -> new SlopCreatureRenderer(c, 11));
+        // Three page controls are added only to the Triple Chest's vanilla chest screen.
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (!(screen instanceof ContainerScreen containerScreen)
+                    || !"Triple Chest".equals(screen.getTitle().getString())) {
+                return;
+            }
+            int left = (scaledWidth - 176) / 2;
+            int top = (scaledHeight - 222) / 2;
+            for (int page = 0; page < 3; page++) {
+                final int selectedPage = page;
+                Screens.getWidgets(screen).add(Button.builder(
+                    net.minecraft.network.chat.Component.literal(Integer.toString(page + 1)),
+                    button -> {
+                        if (client.gameMode != null) {
+                            client.gameMode.handleInventoryButtonClick(
+                                containerScreen.getMenu().containerId, selectedPage);
+                        }
+                    }).bounds(left + 106 + page * 23, top + 4, 21, 17).build());
+            }
+        });
         WallyCutscene.init();
         EntityRenderers.register(SlopCreatures.NETHERRACK_CREEPER, NetherrackCreeperRenderer::new);
     }

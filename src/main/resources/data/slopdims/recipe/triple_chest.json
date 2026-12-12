@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "slopdims:triple_chest",
+    "count": 1
+  }
+}

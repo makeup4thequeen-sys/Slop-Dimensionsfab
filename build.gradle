@@ -14,7 +14,15 @@ loom {
 	}
 }
 
+repositories {
+	maven {
+		name = 'Nucleoid'
+		url = 'https://maven.nucleoid.xyz/releases'
+	}
+}
+
 dependencies {
+	implementation "eu.pb4:trinkets:${project.trinkets_version}"
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"

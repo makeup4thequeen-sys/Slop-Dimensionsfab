@@ -4,6 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Set;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import com.slopdims.storage.TripleChestBlock;
+import com.slopdims.storage.TripleChestBlockEntity;
 import java.util.function.Function;
 
 import net.fabricmc.api.ModInitializer;
@@ -11,6 +15,12 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import com.slopdims.progression.EmeraldPrestige;
+import com.slopdims.progression.RankUpTokenItem;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -152,6 +162,17 @@ public final class SlopDims implements ModInitializer {
         Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
             .strength(2.0F).sound(SoundType.WOOD));
 
+    // A single storage block with three full double-chest pages (162 slots).
+    public static final Block TRIPLE_CHEST = registerBlock("triple_chest",
+        TripleChestBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+            .strength(2.5F, 2.5F).sound(SoundType.WOOD));
+    public static final BlockEntityType<TripleChestBlockEntity> TRIPLE_CHEST_ENTITY =
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, id("triple_chest")),
+            new BlockEntityType<>(TripleChestBlockEntity::new, Set.of(TRIPLE_CHEST)));
+
+
     // ------------------------------------------------------------- materials
     public static final Item ROSITE_GEM = registerItem("rosite_gem", Item::new, new Item.Properties());
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
@@ -159,6 +180,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item HELL_SLOP = registerItem("hell_slop", Item::new, new Item.Properties());
     public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", Item::new, new Item.Properties().fireResistant());
     public static final Item HELLSTEEL_UPGRADE_SMITHING_TEMPLATE = registerItem("hellsteel_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant());
+    public static final Item RANK_UP_TOKEN = registerItem("rank_up_token", RankUpTokenItem::new, new Item.Properties().stacksTo(1));
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
@@ -288,9 +310,9 @@ public final class SlopDims implements ModInitializer {
             .displayItems((params, output) -> {
                 for (final Item item : List.of(
                     BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, ALPHA_LAVA_BUCKET, GREEN_LANTERN_RING,
-                    JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
+                    JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(), TRIPLE_CHEST.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
-                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, HELLSTEEL_UPGRADE_SMITHING_TEMPLATE, FIRE,
+                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, HELLSTEEL_UPGRADE_SMITHING_TEMPLATE, RANK_UP_TOKEN, FIRE,
                     MUSIC_DISC_ADMIRING_YOU, MODEL_TRAIN,
                     ALPHA_GRASS.asItem(), ALPHA_DIRT.asItem(), ALPHA_WOOD.asItem(),
                     ALPHA_LEAF.asItem(), ALPHA_COBBLESTONE.asItem(),
@@ -333,6 +355,20 @@ public final class SlopDims implements ModInitializer {
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
         ServerTickEvents.END_SERVER_TICK.register(AlphaIsland::tick);
+        ServerTickEvents.END_SERVER_TICK.register(EmeraldPrestige::tick);
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+                int rank = EmeraldPrestige.getRank(serverPlayer);
+                String entityId = EntityType.getKey(entity.getType()).getPath();
+                if (rank >= 2 && (entityId.equals("villager")
+                        || entityId.equals("wandering_trader"))) {
+                    int amplifier = rank >= 5 ? 2 : rank >= 3 ? 1 : 0;
+                    serverPlayer.addEffect(new MobEffectInstance(
+                        MobEffects.HERO_OF_THE_VILLAGE, 200, amplifier));
+                }
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        });
 
         LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
             if (!holder.is(BuiltInLootTables.SIMPLE_DUNGEON)) {
@@ -352,7 +388,7 @@ public final class SlopDims implements ModInitializer {
     /** Expose mod content in the vanilla creative inventory as well as the mod tab. */
     private static void registerVanillaCreativeTabs() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
-            entries.accept(JUMBLEWOOD_LOG); entries.accept(STRIPPED_JUMBLEWOOD_LOG); entries.accept(JUMBLEWOOD_PLANKS);
+            entries.accept(JUMBLEWOOD_LOG); entries.accept(STRIPPED_JUMBLEWOOD_LOG); entries.accept(JUMBLEWOOD_PLANKS); entries.accept(TRIPLE_CHEST);
             entries.accept(ALPHA_WOOD); entries.accept(ALPHA_COBBLESTONE);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
@@ -361,7 +397,7 @@ public final class SlopDims implements ModInitializer {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
-            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(FIRE);
+            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY);
             entries.accept(GREEN_LANTERN_RING); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });
