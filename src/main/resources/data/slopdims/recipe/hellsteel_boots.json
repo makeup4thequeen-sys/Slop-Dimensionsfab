@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "slopdims:slopsteel_boots"
-  },
-  "addition": {
-    "item": "slopdims:hell_slop_ingot"
-  },
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "slopdims:slopsteel_boots",
+  "addition": "slopdims:hell_slop_ingot",
   "result": {
     "id": "slopdims:hellsteel_boots"
   }
