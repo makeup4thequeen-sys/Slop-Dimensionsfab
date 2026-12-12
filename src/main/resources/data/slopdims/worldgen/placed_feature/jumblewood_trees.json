@@ -13,6 +13,24 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:rooted_dirt",
+          "minecraft:mycelium",
+          "minecraft:moss_block",
+          "slopdims:alpha_grass",
+          "slopdims:alpha_dirt"
+        ],
+        "offset": [0, -1, 0]
+      }
+    },
+    {
       "type": "minecraft:biome"
     }
   ]
