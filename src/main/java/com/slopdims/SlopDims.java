@@ -158,6 +158,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties());
     public static final Item HELL_SLOP = registerItem("hell_slop", Item::new, new Item.Properties());
     public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", Item::new, new Item.Properties().fireResistant());
+    public static final Item HELLSTEEL_UPGRADE_SMITHING_TEMPLATE = registerItem("hellsteel_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant());
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
@@ -289,7 +290,7 @@ public final class SlopDims implements ModInitializer {
                     BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, ALPHA_LAVA_BUCKET, GREEN_LANTERN_RING,
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
-                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, FIRE,
+                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, HELLSTEEL_UPGRADE_SMITHING_TEMPLATE, FIRE,
                     MUSIC_DISC_ADMIRING_YOU, MODEL_TRAIN,
                     ALPHA_GRASS.asItem(), ALPHA_DIRT.asItem(), ALPHA_WOOD.asItem(),
                     ALPHA_LEAF.asItem(), ALPHA_COBBLESTONE.asItem(),
@@ -360,7 +361,7 @@ public final class SlopDims implements ModInitializer {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
-            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(FIRE);
+            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY);
             entries.accept(GREEN_LANTERN_RING); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });

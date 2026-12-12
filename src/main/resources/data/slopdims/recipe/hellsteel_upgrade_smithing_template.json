@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HSH",
+    "HNH",
+    "HHH"
+  ],
+  "key": {
+    "H": "slopdims:hell_slop_ingot",
+    "S": "slopdims:slopsteel_ingot",
+    "N": "minecraft:netherrack"
+  },
+  "result": {
+    "id": "slopdims:hellsteel_upgrade_smithing_template",
+    "count": 1
+  }
+}

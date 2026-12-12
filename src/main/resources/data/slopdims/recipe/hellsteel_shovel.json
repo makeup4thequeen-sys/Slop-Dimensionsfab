@@ -1,6 +1,6 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": "minecraft:netherite_upgrade_smithing_template",
+  "template": "slopdims:hellsteel_upgrade_smithing_template",
   "base": "slopdims:slopsteel_shovel",
   "addition": "slopdims:hell_slop_ingot",
   "result": {

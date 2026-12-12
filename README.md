@@ -54,3 +54,5 @@ Change `FACTOR` in `SlopMaterials.java` to rebalance.
 4. Open the finished run, scroll to **Artifacts**, and download **slopdims-mod-jar**.
    Unzip it once to get `slopdims-2.0.0.jar`, then drop that in your `mods` folder.
 5. If the run is red, open it, copy the error text from the failed **build** step, and send it to me.
+- **Hellsteel upgrade**: craft a Hellsteel Upgrade Smithing Template (7 Hell Slop Ingots, 1 Slopsteel Ingot, 1 Netherrack,
+  shaped `HSH / HNH / HHH`). At a smithing table, template + Slopsteel tool or armor + Hell Slop Ingot gives the Hellsteel version.

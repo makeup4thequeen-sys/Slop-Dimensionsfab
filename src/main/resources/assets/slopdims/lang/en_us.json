@@ -82,5 +82,6 @@
   "item.slopdims.wonderland_portal": "Wonderland Portal",
   "item.slopdims.green_lantern_ring": "Green Lantern Ring",
   "block.slopdims.alpha_lava": "Alpha Lava",
-  "fluid.slopdims.alpha_lava": "Alpha Lava"
+  "fluid.slopdims.alpha_lava": "Alpha Lava",
+  "item.slopdims.hellsteel_upgrade_smithing_template": "Hellsteel Upgrade Smithing Template"
 }
