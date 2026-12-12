@@ -340,6 +340,15 @@ public final class SlopDims implements ModInitializer {
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
     static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
     static final ResourceKey<Level> WONDERLAND = ResourceKey.create(Registries.DIMENSION, id("wonderland"));
+    private static final ResourceKey<Level> LIMBO = ResourceKey.create(Registries.DIMENSION, id("limbo"));
+    private static final ResourceKey<Level> LUST = ResourceKey.create(Registries.DIMENSION, id("lust"));
+    private static final ResourceKey<Level> GLUTTONY = ResourceKey.create(Registries.DIMENSION, id("gluttony"));
+    private static final ResourceKey<Level> GREED = ResourceKey.create(Registries.DIMENSION, id("greed"));
+    private static final ResourceKey<Level> WRATH = ResourceKey.create(Registries.DIMENSION, id("wrath"));
+    private static final ResourceKey<Level> HERESY = ResourceKey.create(Registries.DIMENSION, id("heresy"));
+    private static final ResourceKey<Level> VIOLENCE = ResourceKey.create(Registries.DIMENSION, id("violence"));
+    private static final ResourceKey<Level> FRAUD = ResourceKey.create(Registries.DIMENSION, id("fraud"));
+    private static final ResourceKey<Level> TREACHERY = ResourceKey.create(Registries.DIMENSION, id("treachery"));
     private static final int TRAVEL_COOLDOWN_TICKS = 100;
     private static final Map<UUID, Integer> TRAVEL_COOLDOWN = new HashMap<>();
 
@@ -381,9 +390,12 @@ public final class SlopDims implements ModInitializer {
                 return;
             }
             final ServerLevel level = context.getLevel();
-            if (level.dimension() != JUMBLE && level.dimension() != BLOSSOMLANDS) {
-                return;
+            if (level.dimension() == JUMBLE || level.dimension() == LIMBO || level.dimension() == LUST
+                    || level.dimension() == GLUTTONY || level.dimension() == GREED || level.dimension() == WRATH
+                    || level.dimension() == HERESY || level.dimension() == VIOLENCE || level.dimension() == FRAUD) {
+                if (context.getRandom().nextFloat() < 0.25F) drops.add(new ItemStack(JUMBLE_KEY));
             }
+            if (level.dimension() != JUMBLE && level.dimension() != BLOSSOMLANDS) return;
             if (context.getRandom().nextFloat() < PIRATE_TOKEN_CHANCE) {
                 drops.add(new ItemStack(PIRATE_SHOP_TOKEN_2026));
             }
@@ -445,7 +457,18 @@ public final class SlopDims implements ModInitializer {
             if (atFeet.is(BLOSSOM_PORTAL) || atHead.is(BLOSSOM_PORTAL)) {
                 target = BLOSSOMLANDS;
             } else if (atFeet.is(JUMBLE_PORTAL) || atHead.is(JUMBLE_PORTAL)) {
-                target = JUMBLE;
+                final ResourceKey<Level> current = level.dimension();
+                if (current == Level.OVERWORLD) target = JUMBLE;
+                else if (current == JUMBLE) target = LIMBO;
+                else if (current == LIMBO) target = LUST;
+                else if (current == LUST) target = GLUTTONY;
+                else if (current == GLUTTONY) target = GREED;
+                else if (current == GREED) target = WRATH;
+                else if (current == WRATH) target = HERESY;
+                else if (current == HERESY) target = VIOLENCE;
+                else if (current == VIOLENCE) target = FRAUD;
+                else if (current == FRAUD) target = TREACHERY;
+                else continue;
             } else if (atFeet.is(WONDERLAND_PORTAL) || atHead.is(WONDERLAND_PORTAL)) {
                 target = WONDERLAND;
             } else {
@@ -453,17 +476,10 @@ public final class SlopDims implements ModInitializer {
             }
 
             // Standing in the destination dimension's portal sends you back home.
-            final String function;
-            if (level.dimension() == target) {
-                function = "go_home";
-            } else {
-                function = target == BLOSSOMLANDS ? "enter_blossomlands"
-                    : target == JUMBLE ? "enter_jumble" : "enter_wonderland";
-            }
-
             TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);
             server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
-                "execute as " + player.getStringUUID() + " at @s run function " + MOD_ID + ":" + function);
+                "execute as " + player.getStringUUID() + " at @s in " + target.location()
+                    + " run spreadplayers 0 0 0 128 false @s");
         }
     }
 
