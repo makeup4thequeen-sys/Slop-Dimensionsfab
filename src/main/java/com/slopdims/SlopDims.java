@@ -128,7 +128,7 @@ public final class SlopDims implements ModInitializer {
     public static final Block WONDERLAND_PORTAL = registerBlockWithoutItem("wonderland_portal",
         SlopPortalBlock::new,
         BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+            .mapColor(MapColor.COLOR_GREEN)
             .noCollision()
             .noOcclusion()
             .instabreak()

@@ -1,1 +1,6 @@
-{"parent":"slopdims:block/jumble_portal"}
+{
+  "textures": {
+    "portal": "minecraft:block/slime_block",
+    "particle": "minecraft:block/slime_block"
+  }
+}
