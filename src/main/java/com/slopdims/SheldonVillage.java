@@ -25,7 +25,6 @@ public final class SheldonVillage {
     private static final int CELL_SIZE = 768;
     private static final int GENERATE_RADIUS = 120;
     private static final int DISCOVER_RADIUS = 24;
-    private static final String DISCOVERY_TAG = "slopdims_bazinga_discovered";
 
     private SheldonVillage() {}
 
@@ -66,13 +65,6 @@ public final class SheldonVillage {
 
                     ensureSheldon(level, village.x, village.z, floorY + 1);
 
-                    if (distanceSquared <= DISCOVER_RADIUS * DISCOVER_RADIUS
-                        && player.addTag(DISCOVERY_TAG)) {
-                        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
-                            "execute as " + player.getStringUUID()
-                                + " at @s run advancement grant @s only slopdims:jumble/bazinga");
-                        player.sendSystemMessage(Component.literal("Discovered Sheldon Village! Bazinga!"));
-                    }
                 }
             }
         }
