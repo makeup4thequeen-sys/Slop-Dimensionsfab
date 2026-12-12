@@ -38,6 +38,10 @@ tasks.register("generateWanderingTravelerTitles", Exec) {
 	environment "OUTPUT_DIR", wanderingTravelerGeneratedResources.get().asFile.absolutePath
 }
 
+tasks.named("sourcesJar") {
+	dependsOn tasks.named("generateWanderingTravelerTitles")
+}
+
 processResources {
 	dependsOn tasks.named("generateWanderingTravelerTitles")
 	def version = project.version
