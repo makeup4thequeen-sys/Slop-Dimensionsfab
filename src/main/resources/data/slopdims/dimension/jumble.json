@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:overworld",
+  "type": "slopdims:jumble",
   "generator": {
     "type": "minecraft:noise",
     "settings": "minecraft:amplified",
