@@ -86,5 +86,8 @@
   "item.slopdims.hellsteel_upgrade_smithing_template": "Hellsteel Upgrade Smithing Template",
   "item.slopdims.rank_up_token": "Rank Up Token",
   "block.slopdims.triple_chest": "Triple Chest",
-  "container.slopdims.triple_chest": "Triple Chest"
+  "container.slopdims.triple_chest": "Triple Chest",
+  "item.slopdims.pirate_shop_token_2026": "Pirate Shop Access Token (2026)",
+  "item.slopdims.pirate_shop_token_2027": "Pirate Shop Access Token (2027)",
+  "item.slopdims.sword_of_rupture_ea": "Sword of Rupture (Ea)"
 }

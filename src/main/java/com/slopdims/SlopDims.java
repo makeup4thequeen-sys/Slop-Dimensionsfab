@@ -181,6 +181,8 @@ public final class SlopDims implements ModInitializer {
     public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", Item::new, new Item.Properties().fireResistant());
     public static final Item HELLSTEEL_UPGRADE_SMITHING_TEMPLATE = registerItem("hellsteel_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant());
     public static final Item RANK_UP_TOKEN = registerItem("rank_up_token", RankUpTokenItem::new, new Item.Properties().stacksTo(1));
+    public static final Item PIRATE_SHOP_TOKEN_2026 = registerItem("pirate_shop_token_2026", Item::new, new Item.Properties().stacksTo(2));
+    public static final Item PIRATE_SHOP_TOKEN_2027 = registerItem("pirate_shop_token_2027", Item::new, new Item.Properties().stacksTo(2));
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
@@ -264,6 +266,8 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
+    public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", Item::new,
+        new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
     public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", Item::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
     public static final Item HELLSTEEL_PICKAXE = registerItem("hellsteel_pickaxe", Item::new, new Item.Properties().pickaxe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.8F).fireResistant());
     public static final Item HELLSTEEL_AXE = registerItem("hellsteel_axe", Item::new, new Item.Properties().axe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(5.0F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
@@ -312,13 +316,13 @@ public final class SlopDims implements ModInitializer {
                     BLOSSOM_KEY, JUMBLE_KEY, WONDERLAND_KEY, ALPHA_LAVA_BUCKET, GREEN_LANTERN_RING,
                     JUMBLEWOOD_LOG.asItem(), STRIPPED_JUMBLEWOOD_LOG.asItem(), JUMBLEWOOD_PLANKS.asItem(), TRIPLE_CHEST.asItem(),
                     ROSITE_ORE.asItem(), CHAOSIUM_ORE.asItem(),
-                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, HELLSTEEL_UPGRADE_SMITHING_TEMPLATE, RANK_UP_TOKEN, FIRE,
+                    ROSITE_GEM, CHAOSIUM_GEM, SLOPSTEEL_INGOT, HELL_SLOP_ORE.asItem(), HELL_SLOP, HELL_SLOP_INGOT, HELLSTEEL_UPGRADE_SMITHING_TEMPLATE, RANK_UP_TOKEN, PIRATE_SHOP_TOKEN_2026, PIRATE_SHOP_TOKEN_2027, FIRE,
                     MUSIC_DISC_ADMIRING_YOU, MODEL_TRAIN,
                     ALPHA_GRASS.asItem(), ALPHA_DIRT.asItem(), ALPHA_WOOD.asItem(),
                     ALPHA_LEAF.asItem(), ALPHA_COBBLESTONE.asItem(),
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
-                    HELLSTEEL_SWORD, HELLSTEEL_PICKAXE, HELLSTEEL_AXE, HELLSTEEL_SHOVEL, HELLSTEEL_HOE,
+                    SWORD_OF_RUPTURE_EA, HELLSTEEL_SWORD, HELLSTEEL_PICKAXE, HELLSTEEL_AXE, HELLSTEEL_SHOVEL, HELLSTEEL_HOE,
                     HELLSTEEL_HELMET, HELLSTEEL_CHESTPLATE, HELLSTEEL_LEGGINGS, HELLSTEEL_BOOTS, NETHERRACK_CREEPER_SPAWN_EGG,
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
                     BRIARLING_SPAWN_EGG, ROSEGUARD_SPAWN_EGG, STATIC_HOUND_SPAWN_EGG,
@@ -341,6 +345,7 @@ public final class SlopDims implements ModInitializer {
     // ------------------------------------------------------------------ fire
     /** Chance that a Jumble or Bloom dungeon chest contains Fire. */
     private static final float FIRE_CHANCE = 0.10F;
+    private static final float PIRATE_TOKEN_CHANCE = 0.01F;
     private static final int FIRE_MIN = 2;
     private static final int FIRE_MAX = 5;
 
@@ -378,6 +383,9 @@ public final class SlopDims implements ModInitializer {
             if (level.dimension() != JUMBLE && level.dimension() != BLOSSOMLANDS) {
                 return;
             }
+            if (context.getRandom().nextFloat() < PIRATE_TOKEN_CHANCE) {
+                drops.add(new ItemStack(PIRATE_SHOP_TOKEN_2026));
+            }
             if (context.getRandom().nextFloat() < FIRE_CHANCE) {
                 drops.add(new ItemStack(FIRE, FIRE_MIN + context.getRandom().nextInt(FIRE_MAX - FIRE_MIN + 1)));
             }
@@ -397,7 +405,7 @@ public final class SlopDims implements ModInitializer {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
-            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(FIRE);
+            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY);
             entries.accept(GREEN_LANTERN_RING); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });
@@ -406,7 +414,7 @@ public final class SlopDims implements ModInitializer {
             entries.accept(HELLSTEEL_PICKAXE); entries.accept(HELLSTEEL_AXE); entries.accept(HELLSTEEL_SHOVEL); entries.accept(HELLSTEEL_HOE);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(SLOPSTEEL_SWORD); entries.accept(HELLSTEEL_SWORD);
+            entries.accept(SLOPSTEEL_SWORD); entries.accept(SWORD_OF_RUPTURE_EA); entries.accept(HELLSTEEL_SWORD);
             entries.accept(SLOPSTEEL_HELMET); entries.accept(SLOPSTEEL_CHESTPLATE); entries.accept(SLOPSTEEL_LEGGINGS); entries.accept(SLOPSTEEL_BOOTS);
             entries.accept(HELLSTEEL_HELMET); entries.accept(HELLSTEEL_CHESTPLATE); entries.accept(HELLSTEEL_LEGGINGS); entries.accept(HELLSTEEL_BOOTS);
         });
