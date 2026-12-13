@@ -3,6 +3,7 @@
   "values": [
     "slopdims:rosite_ore",
     "slopdims:chaosium_ore",
-    "slopdims:alpha_cobblestone"
+    "slopdims:alpha_cobblestone",
+    "slopdims:hell_slop_ore"
   ]
 }
