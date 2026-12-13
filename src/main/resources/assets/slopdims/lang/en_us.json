@@ -129,5 +129,7 @@
   "travelerstitles.biome.slopdims.wonderland": "Wonderland",
   "travelerstitles.biome.slopdims.wonderland.color": "55DD66",
   "travelerstitles.biome.slopdims.petal_fields": "Petal Fields",
-  "travelerstitles.biome.slopdims.petal_fields.color": "FFB0D9"
+  "travelerstitles.biome.slopdims.petal_fields.color": "FFB0D9",
+  "item.slopdims.popeyes_biscuit": "Popeyes Biscuit",
+  "effect.slopdims.dry_mouth": "Dry Mouth"
 }

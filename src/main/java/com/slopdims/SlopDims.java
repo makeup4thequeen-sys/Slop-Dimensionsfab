@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
@@ -203,6 +204,9 @@ public final class SlopDims implements ModInitializer {
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
+    public static final Item POPEYES_BISCUIT = registerItem("popeyes_biscuit", Item::new,
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F)
+            .effect(() -> new MobEffectInstance(DRY_MOUTH, 20 * 45, 0), 1.0F).build()));
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GEIGER_COUNTER = registerItem("geiger_counter", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GREEN_LANTERN_RING = registerItem("green_lantern_ring", Item::new, new Item.Properties().stacksTo(1));
@@ -216,6 +220,10 @@ public final class SlopDims implements ModInitializer {
         props -> new BucketItem(ALPHA_LAVA_STILL, props), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
     // ----------------------------------------------------------- status effects
+    public static final Holder<MobEffect> DRY_MOUTH = Registry.registerForHolder(
+        BuiltInRegistries.MOB_EFFECT, id("dry_mouth"),
+        new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A));
+
     public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT, id("spinal_surge"),
         new MobEffect(MobEffectCategory.BENEFICIAL, 0x8FD7E8) {
@@ -285,7 +293,7 @@ public final class SlopDims implements ModInitializer {
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
     public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", LegendaryItem::new,
-        new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
+        new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
     public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", LegendaryItem::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
     public static final Item HELLSTEEL_PICKAXE = registerItem("hellsteel_pickaxe", LegendaryItem::new, new Item.Properties().pickaxe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.8F).fireResistant());
     public static final Item HELLSTEEL_AXE = registerItem("hellsteel_axe", LegendaryItem::new, new Item.Properties().axe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(5.0F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
@@ -437,7 +445,7 @@ public final class SlopDims implements ModInitializer {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
-            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
+            entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(POPEYES_BISCUIT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY); entries.accept(HELL_GATE_KEY);
             entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });
