@@ -30,6 +30,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -185,7 +186,7 @@ public final class SlopDims implements ModInitializer {
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
     public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties());
     public static final Item HELL_SLOP = registerItem("hell_slop", Item::new, new Item.Properties());
-    public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", Item::new, new Item.Properties().fireResistant());
+    public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", LegendaryItem::new, new Item.Properties().fireResistant());
     public static final Item HELLSTEEL_UPGRADE_SMITHING_TEMPLATE = registerItem("hellsteel_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant());
     public static final Item RANK_UP_TOKEN = registerItem("rank_up_token", RankUpTokenItem::new, new Item.Properties().stacksTo(1));
     public static final Item HELL_GATE_KEY = registerItem("hell_gate_key", props -> new PortalKeyItem(props, HELL_GATE_PORTAL), new Item.Properties().stacksTo(1));
@@ -275,17 +276,17 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
 
-    public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", Item::new,
+    public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", LegendaryItem::new,
         new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
-    public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", Item::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
-    public static final Item HELLSTEEL_PICKAXE = registerItem("hellsteel_pickaxe", Item::new, new Item.Properties().pickaxe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.8F).fireResistant());
-    public static final Item HELLSTEEL_AXE = registerItem("hellsteel_axe", Item::new, new Item.Properties().axe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(5.0F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
-    public static final Item HELLSTEEL_SHOVEL = registerItem("hellsteel_shovel", Item::new, new Item.Properties().shovel(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.5F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
-    public static final Item HELLSTEEL_HOE = registerItem("hellsteel_hoe", Item::new, new Item.Properties().hoe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(-4.0F, SlopMaterials.HELLSTEEL_FACTOR), 0.0F).fireResistant());
-    public static final Item HELLSTEEL_HELMET = registerItem("hellsteel_helmet", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.HELMET).fireResistant());
-    public static final Item HELLSTEEL_CHESTPLATE = registerItem("hellsteel_chestplate", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.CHESTPLATE).fireResistant());
-    public static final Item HELLSTEEL_LEGGINGS = registerItem("hellsteel_leggings", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.LEGGINGS).fireResistant());
-    public static final Item HELLSTEEL_BOOTS = registerItem("hellsteel_boots", Item::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.BOOTS).fireResistant());
+    public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", LegendaryItem::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
+    public static final Item HELLSTEEL_PICKAXE = registerItem("hellsteel_pickaxe", LegendaryItem::new, new Item.Properties().pickaxe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.8F).fireResistant());
+    public static final Item HELLSTEEL_AXE = registerItem("hellsteel_axe", LegendaryItem::new, new Item.Properties().axe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(5.0F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
+    public static final Item HELLSTEEL_SHOVEL = registerItem("hellsteel_shovel", LegendaryItem::new, new Item.Properties().shovel(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(1.5F, SlopMaterials.HELLSTEEL_FACTOR), -3.0F).fireResistant());
+    public static final Item HELLSTEEL_HOE = registerItem("hellsteel_hoe", LegendaryItem::new, new Item.Properties().hoe(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(-4.0F, SlopMaterials.HELLSTEEL_FACTOR), 0.0F).fireResistant());
+    public static final Item HELLSTEEL_HELMET = registerItem("hellsteel_helmet", LegendaryItem::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.HELMET).fireResistant());
+    public static final Item HELLSTEEL_CHESTPLATE = registerItem("hellsteel_chestplate", LegendaryItem::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.CHESTPLATE).fireResistant());
+    public static final Item HELLSTEEL_LEGGINGS = registerItem("hellsteel_leggings", LegendaryItem::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.LEGGINGS).fireResistant());
+    public static final Item HELLSTEEL_BOOTS = registerItem("hellsteel_boots", LegendaryItem::new, new Item.Properties().humanoidArmor(SlopMaterials.HELLSTEEL_ARMOR, ArmorType.BOOTS).fireResistant());
 
     // ------------------------------------------------------------ music disc
     public static final SoundEvent MUSIC_DISC_ADMIRING_YOU_SOUND = registerSoundEvent("music_disc.admiring_you");
