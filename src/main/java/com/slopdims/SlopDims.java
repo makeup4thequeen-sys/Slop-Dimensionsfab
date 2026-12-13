@@ -204,8 +204,9 @@ public final class SlopDims implements ModInitializer {
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
-    public static final Item POPEYES_BISCUIT = registerItem("popeyes_biscuit", PopeyesBiscuitItem::new,
-        new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    public static final Item POPEYES_BISCUIT = registerItem("popeyes_biscuit", Item::new,
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F)
+            .effect(() -> new MobEffectInstance(DRY_MOUTH, 20 * 45, 0), 1.0F).build()));
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GEIGER_COUNTER = registerItem("geiger_counter", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GREEN_LANTERN_RING = registerItem("green_lantern_ring", Item::new, new Item.Properties().stacksTo(1));
@@ -221,7 +222,7 @@ public final class SlopDims implements ModInitializer {
     // ----------------------------------------------------------- status effects
     public static final Holder<MobEffect> DRY_MOUTH = Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT, id("dry_mouth"),
-        new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A) {});
+        new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A));
 
     public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT, id("spinal_surge"),

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "SSS",
+    "SWS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:sand",
+    "W": "minecraft:wheat"
+  },
+  "result": {
+    "id": "slopdims:popeyes_biscuit",
+    "count": 1
+  }
+}
