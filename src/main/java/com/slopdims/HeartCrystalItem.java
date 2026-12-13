@@ -4,7 +4,7 @@ import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
@@ -19,9 +19,10 @@ public final class HeartCrystalItem extends Item {
     public HeartCrystalItem(final Properties properties) { super(properties); }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(final Level level, final Player player, final InteractionHand hand) {
+    public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
         final ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide()) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        {
             final AttributeInstance maxHealth = player.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null) {
                 final Identifier modifierId = Identifier.fromNamespaceAndPath(
@@ -30,8 +31,9 @@ public final class HeartCrystalItem extends Item {
                 player.setHealth(player.getHealth() + 2.0F);
                 player.sendSystemMessage(Component.literal("Heart Crystal used! Maximum health increased by 1 heart."));
                 stack.shrink(1);
+                return InteractionResult.SUCCESS;
             }
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        return InteractionResult.PASS;
     }
 }
