@@ -99,7 +99,11 @@ public final class EmeraldPrestige {
 
         if (health != null) {
             health.removeModifier(HEALTH_MODIFIER);
-            double bonus = rank >= 10 ? 8.0 : rank >= 7 ? 6.0 : rank >= 5 ? 4.0 : rank >= 3 ? 2.0 : 0.0;
+            // Each prestige milestone adds its reward to all earlier milestones.
+            double bonus = (rank >= 3 ? 2.0 : 0.0)
+                + (rank >= 5 ? 4.0 : 0.0)
+                + (rank >= 7 ? 6.0 : 0.0)
+                + (rank >= 10 ? 8.0 : 0.0);
             if (bonus > 0) {
                 health.addPermanentModifier(new AttributeModifier(
                     HEALTH_MODIFIER, bonus, Operation.ADD_VALUE));
@@ -107,7 +111,11 @@ public final class EmeraldPrestige {
         }
         if (speed != null) {
             speed.removeModifier(SPEED_MODIFIER);
-            double bonus = rank >= 10 ? 0.12 : rank >= 8 ? 0.09 : rank >= 5 ? 0.06 : rank >= 4 ? 0.03 : 0.0;
+            // Movement-speed rewards from each milestone stack together.
+            double bonus = (rank >= 4 ? 0.03 : 0.0)
+                + (rank >= 5 ? 0.06 : 0.0)
+                + (rank >= 8 ? 0.09 : 0.0)
+                + (rank >= 10 ? 0.12 : 0.0);
             if (bonus > 0) {
                 speed.addPermanentModifier(new AttributeModifier(
                     SPEED_MODIFIER, bonus, Operation.ADD_MULTIPLIED_BASE));
