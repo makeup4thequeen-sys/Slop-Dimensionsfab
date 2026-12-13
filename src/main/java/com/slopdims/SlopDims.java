@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ItemStack;
@@ -193,7 +194,7 @@ public final class SlopDims implements ModInitializer {
     // ------------------------------------------------------------- materials
     public static final Item ROSITE_GEM = registerItem("rosite_gem", Item::new, new Item.Properties());
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
-    public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties());
+    public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties().rarity(Rarity.EPIC));
     public static final Item HELL_SLOP = registerItem("hell_slop", Item::new, new Item.Properties());
     public static final Item HELL_SLOP_INGOT = registerItem("hell_slop_ingot", LegendaryItem::new, new Item.Properties().fireResistant());
     public static final Item HELLSTEEL_UPGRADE_SMITHING_TEMPLATE = registerItem("hellsteel_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant());
@@ -264,32 +265,32 @@ public final class SlopDims implements ModInitializer {
     // ----------------------------------------------------------------- tools
     // The first argument of SlopMaterials.damage is netherite's own attack damage argument.
     public static final Item SLOPSTEEL_SWORD = registerItem("slopsteel_sword", Item::new,
-        new Item.Properties().sword(SlopMaterials.TOOL, SlopMaterials.damage(3.0F), -2.4F).fireResistant());
+        new Item.Properties().sword(SlopMaterials.TOOL, SlopMaterials.damage(3.0F), -2.4F).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_PICKAXE = registerItem("slopsteel_pickaxe", Item::new,
-        new Item.Properties().pickaxe(SlopMaterials.TOOL, SlopMaterials.damage(1.0F), -2.8F).fireResistant());
+        new Item.Properties().pickaxe(SlopMaterials.TOOL, SlopMaterials.damage(1.0F), -2.8F).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_AXE = registerItem("slopsteel_axe", Item::new,
-        new Item.Properties().axe(SlopMaterials.TOOL, SlopMaterials.damage(5.0F), -3.0F).fireResistant());
+        new Item.Properties().axe(SlopMaterials.TOOL, SlopMaterials.damage(5.0F), -3.0F).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_SHOVEL = registerItem("slopsteel_shovel", Item::new,
-        new Item.Properties().shovel(SlopMaterials.TOOL, SlopMaterials.damage(1.5F), -3.0F).fireResistant());
+        new Item.Properties().shovel(SlopMaterials.TOOL, SlopMaterials.damage(1.5F), -3.0F).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_HOE = registerItem("slopsteel_hoe", Item::new,
-        new Item.Properties().hoe(SlopMaterials.TOOL, SlopMaterials.damage(-4.0F), 0.0F).fireResistant());
+        new Item.Properties().hoe(SlopMaterials.TOOL, SlopMaterials.damage(-4.0F), 0.0F).fireResistant().rarity(Rarity.EPIC));
 
     // ----------------------------------------------------------------- armor
     public static final Item SLOPSTEEL_HELMET = registerItem("slopsteel_helmet", Item::new,
-        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.HELMET).fireResistant());
+        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.HELMET).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_CHESTPLATE = registerItem("slopsteel_chestplate", Item::new,
-        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.CHESTPLATE).fireResistant());
+        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.CHESTPLATE).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_LEGGINGS = registerItem("slopsteel_leggings", Item::new,
-        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.LEGGINGS).fireResistant());
+        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.LEGGINGS).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
-        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant());
+        new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", LegendaryItem::new,
         new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
@@ -413,6 +414,11 @@ public final class SlopDims implements ModInitializer {
         });
 
         LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
+            // Admiring You is an exceptionally rare find in End City treasure chests.
+            if (holder.is(BuiltInLootTables.END_CITY_TREASURE)
+                    && context.getRandom().nextFloat() < 0.05F) {
+                drops.add(new ItemStack(MUSIC_DISC_ADMIRING_YOU));
+            }
             final boolean simpleDungeon = holder.is(BuiltInLootTables.SIMPLE_DUNGEON);
             if (!simpleDungeon) return;
             final ServerLevel level = context.getLevel();
