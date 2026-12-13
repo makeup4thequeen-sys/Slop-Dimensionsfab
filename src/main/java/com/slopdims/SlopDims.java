@@ -497,12 +497,15 @@ public final class SlopDims implements ModInitializer {
             }
 
             TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);
-            final BlockPos spawn = destination.getSharedSpawnPos();
+            // Use a known X/Z anchor and the destination world's surface height.
+            // The 26.3 ServerLevel API no longer exposes getSharedSpawnPos().
+            final int spawnX = 0;
+            final int spawnZ = 0;
             final int safeY = destination.getHeight(
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                spawn.getX(), spawn.getZ());
-            player.teleportTo(destination, spawn.getX() + 0.5, Math.max(safeY, spawn.getY() + 1),
-                spawn.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot());
+                spawnX, spawnZ);
+            player.teleportTo(destination, spawnX + 0.5, safeY + 1.0, spawnZ + 0.5,
+                Set.of(), player.getYRot(), player.getXRot(), false);
         }
     }
 
