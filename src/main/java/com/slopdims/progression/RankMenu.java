@@ -39,7 +39,7 @@ public final class RankMenu extends ChestMenu {
 
     private void refresh(int currentRank) {
         for (int i = 0; i < RANK_SLOTS.length; i++) {
-            ItemStack stack = new ItemStack(i < currentRank ? Items.LIME_STAINED_GLASS_PANE : ICONS[i]);
+            ItemStack stack = new ItemStack(i < currentRank ? Items.GLASS_PANE : ICONS[i]);
             String name = i < currentRank
                 ? NAMES[i] + " — OWNED"
                 : NAMES[i] + " — " + EmeraldPrestige.getRankCost(i + 1) + " emeralds";
@@ -47,7 +47,7 @@ public final class RankMenu extends ChestMenu {
             rankItems.setItem(RANK_SLOTS[i], stack);
         }
         for (int i = 18; i < 26; i++) {
-            ItemStack filler = new ItemStack(Items.GRAY_STAINED_GLASS_PANE);
+            ItemStack filler = new ItemStack(Items.GLASS_PANE);
             filler.set(DataComponents.CUSTOM_NAME, Component.literal(" "));
             rankItems.setItem(i, filler);
         }

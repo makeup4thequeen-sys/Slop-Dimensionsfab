@@ -106,6 +106,11 @@ public final class SlopDims implements ModInitializer {
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 5.0F)
             .requiresCorrectToolForDrops().sound(SoundType.NETHER_GOLD_ORE));
 
+    public static final Block HEART_CRYSTAL_ORE = registerBlock("heart_crystal_ore",
+        props -> new DropExperienceBlock(UniformInt.of(1, 3), props),
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(4.0F, 4.0F)
+            .requiresCorrectToolForDrops().sound(SoundType.AMETHYST));
+
     // ----------------------------------------------------------- alpha blocks
     // Built from textures from the old Alpha era. They make up the Alpha island in The Jumble.
     public static final Block ALPHA_GRASS = registerBlock("alpha_grass", Block::new,
@@ -192,6 +197,8 @@ public final class SlopDims implements ModInitializer {
 
 
     // ------------------------------------------------------------- materials
+    public static final Item HEART_CRYSTAL = registerItem("heart_crystal", HeartCrystalItem::new,
+        new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final Item ROSITE_GEM = registerItem("rosite_gem", Item::new, new Item.Properties());
     public static final Item CHAOSIUM_GEM = registerItem("chaosium_gem", Item::new, new Item.Properties());
     public static final Item SLOPSTEEL_INGOT = registerItem("slopsteel_ingot", Item::new, new Item.Properties().rarity(Rarity.EPIC));
@@ -362,6 +369,7 @@ public final class SlopDims implements ModInitializer {
 
     // ---------------------------------------------------------------- travel
     private static final ResourceKey<PlacedFeature> HELL_SLOP_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("hell_slop_ore"));
+    private static final ResourceKey<PlacedFeature> HEART_CRYSTAL_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("heart_crystal_ore"));
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
     static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
     static final ResourceKey<Level> WONDERLAND = ResourceKey.create(Registries.DIMENSION, id("wonderland"));
@@ -387,6 +395,7 @@ public final class SlopDims implements ModInitializer {
     @Override
     public void onInitialize() {
         BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.UNDERGROUND_ORES, HELL_SLOP_PLACED_FEATURE);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, HEART_CRYSTAL_PLACED_FEATURE);
         SlopCreatures.initialize();
         SheldonVillage.initialize();
         SlopDungeons.initialize();
@@ -446,11 +455,11 @@ public final class SlopDims implements ModInitializer {
             entries.accept(ALPHA_WOOD); entries.accept(ALPHA_COBBLESTONE);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
-            entries.accept(ROSITE_ORE); entries.accept(CHAOSIUM_ORE); entries.accept(HELL_SLOP_ORE);
+            entries.accept(ROSITE_ORE); entries.accept(CHAOSIUM_ORE); entries.accept(HELL_SLOP_ORE); entries.accept(HEART_CRYSTAL_ORE);
             entries.accept(ALPHA_GRASS); entries.accept(ALPHA_DIRT); entries.accept(ALPHA_LEAF);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
+            entries.accept(HEART_CRYSTAL); entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
             entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(POPEYES_BISCUIT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY); entries.accept(HELL_GATE_KEY);
             entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);

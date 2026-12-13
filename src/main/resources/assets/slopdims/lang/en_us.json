@@ -1,5 +1,8 @@
 {
   "itemGroup.slopdims": "Slop Dimensions",
+  "item.slopdims.heart_crystal": "Heart Crystal",
+  "block.slopdims.heart_crystal_ore": "Heart Crystal Ore",
+  "item.slopdims.heart_crystal_ore": "Heart Crystal Ore",
   "item.slopdims.rosite_ore": "Rosite Ore",
   "block.slopdims.rosite_ore": "Rosite Ore",
   "item.slopdims.chaosium_ore": "Chaosium Ore",
