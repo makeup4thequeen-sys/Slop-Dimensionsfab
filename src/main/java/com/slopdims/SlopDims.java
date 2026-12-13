@@ -422,13 +422,13 @@ public final class SlopDims implements ModInitializer {
             final boolean simpleDungeon = holder.is(BuiltInLootTables.SIMPLE_DUNGEON);
             if (!simpleDungeon) return;
             final ServerLevel level = context.getLevel();
-            if (level.dimension() == JUMBLE || level.dimension() == LIMBO || level.dimension() == LUST
-                    || level.dimension() == GLUTTONY || level.dimension() == GREED || level.dimension() == WRATH
-                    || level.dimension() == HERESY || level.dimension() == VIOLENCE || level.dimension() == FRAUD) {
+            if (level.dimension().equals(JUMBLE) || level.dimension().equals(LIMBO) || level.dimension().equals(LUST)
+                    || level.dimension().equals(GLUTTONY) || level.dimension().equals(GREED) || level.dimension().equals(WRATH)
+                    || level.dimension().equals(HERESY) || level.dimension().equals(VIOLENCE) || level.dimension().equals(FRAUD)) {
                 if (context.getRandom().nextFloat() < 0.25F) drops.add(new ItemStack(HELL_GATE_KEY));
             }
             if (!simpleDungeon) return;
-            if (level.dimension() != JUMBLE && level.dimension() != BLOSSOMLANDS) return;
+            if (!level.dimension().equals(JUMBLE) && !level.dimension().equals(BLOSSOMLANDS)) return;
             if (context.getRandom().nextFloat() < PIRATE_TOKEN_CHANCE) {
                 drops.add(new ItemStack(PIRATE_SHOP_TOKEN_2026));
             }
@@ -491,19 +491,19 @@ public final class SlopDims implements ModInitializer {
                 target = BLOSSOMLANDS;
             } else if (atFeet.is(HELL_GATE_PORTAL) || atHead.is(HELL_GATE_PORTAL)) {
                 final ResourceKey<Level> current = level.dimension();
-                if (current == Level.OVERWORLD) target = JUMBLE;
-                else if (current == JUMBLE) target = LIMBO;
-                else if (current == LIMBO) target = LUST;
-                else if (current == LUST) target = GLUTTONY;
-                else if (current == GLUTTONY) target = GREED;
-                else if (current == GREED) target = WRATH;
-                else if (current == WRATH) target = HERESY;
-                else if (current == HERESY) target = VIOLENCE;
-                else if (current == VIOLENCE) target = FRAUD;
-                else if (current == FRAUD) target = TREACHERY;
+                if (current.equals(Level.OVERWORLD)) target = JUMBLE;
+                else if (current.equals(JUMBLE)) target = LIMBO;
+                else if (current.equals(LIMBO)) target = LUST;
+                else if (current.equals(LUST)) target = GLUTTONY;
+                else if (current.equals(GLUTTONY)) target = GREED;
+                else if (current.equals(GREED)) target = WRATH;
+                else if (current.equals(WRATH)) target = HERESY;
+                else if (current.equals(HERESY)) target = VIOLENCE;
+                else if (current.equals(VIOLENCE)) target = FRAUD;
+                else if (current.equals(FRAUD)) target = TREACHERY;
                 else continue;
             } else if (atFeet.is(JUMBLE_PORTAL) || atHead.is(JUMBLE_PORTAL)) {
-                if (level.dimension() != Level.OVERWORLD) continue;
+                if (!level.dimension().equals(Level.OVERWORLD)) continue;
                 target = JUMBLE;
             } else if (atFeet.is(WONDERLAND_PORTAL) || atHead.is(WONDERLAND_PORTAL)) {
                 target = WONDERLAND;
@@ -525,8 +525,12 @@ public final class SlopDims implements ModInitializer {
             // The 26.3 ServerLevel API no longer exposes getSharedSpawnPos().
             final int spawnX = 0;
             final int spawnZ = 0;
+            // Generate/load the destination chunk before querying its surface.
+            // Query WORLD_SURFACE so the arrival point is above the actual terrain,
+            // not an ungenerated/empty heightmap entry near the bottom of the world.
+            destination.getChunk(spawnX >> 4, spawnZ >> 4);
             final int safeY = destination.getHeight(
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
                 spawnX, spawnZ);
             player.teleportTo(destination, spawnX + 0.5, safeY + 1.0, spawnZ + 0.5,
                 Set.of(), player.getYRot(), player.getXRot(), false);
