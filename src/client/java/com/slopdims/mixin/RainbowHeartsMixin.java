@@ -1,6 +1,6 @@
 package com.slopdims.mixin;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
@@ -44,7 +44,7 @@ public abstract class RainbowHeartsMixin {
 
     @Redirect(method = "extractHeart",
         at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void slopdims$tintFilledHearts(GuiGraphicsExtractor graphics, RenderPipeline pipeline,
             Identifier sprite, int x, int y, int width, int height) {
         if (slopdims$tintThisHeart) {
