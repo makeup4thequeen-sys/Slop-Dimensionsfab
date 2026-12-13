@@ -486,22 +486,22 @@ public final class SlopDims implements ModInitializer {
                 continue;
             }
 
-            // Standing in the destination dimension's portal sends you back home.
+            // Teleport through the server's dimension API. Running spreadplayers
+            // inside an execute/in context can move the player to the Nether roof
+            // instead of changing the player's actual ServerLevel.
+            final ServerLevel destination = server.getLevel(target);
+            if (destination == null) {
+                player.sendSystemMessage(Component.literal("That dimension is not available."));
+                continue;
+            }
+
             TRAVEL_COOLDOWN.put(player.getUUID(), now + TRAVEL_COOLDOWN_TICKS);
-            final String targetDimension = target == BLOSSOMLANDS ? "slopdims:blossomlands"
-                : target == JUMBLE ? "slopdims:jumble"
-                : target == WONDERLAND ? "slopdims:wonderland"
-                : target == LIMBO ? "slopdims:limbo"
-                : target == LUST ? "slopdims:lust"
-                : target == GLUTTONY ? "slopdims:gluttony"
-                : target == GREED ? "slopdims:greed"
-                : target == WRATH ? "slopdims:wrath"
-                : target == HERESY ? "slopdims:heresy"
-                : target == VIOLENCE ? "slopdims:violence"
-                : target == FRAUD ? "slopdims:fraud" : "slopdims:treachery";
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
-                "execute as " + player.getStringUUID() + " at @s in " + targetDimension
-                    + " run spreadplayers 0 0 0 128 false @s");
+            final BlockPos spawn = destination.getSharedSpawnPos();
+            final int safeY = destination.getHeight(
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                spawn.getX(), spawn.getZ());
+            player.teleportTo(destination, spawn.getX() + 0.5, Math.max(safeY, spawn.getY() + 1),
+                spawn.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot());
         }
     }
 
