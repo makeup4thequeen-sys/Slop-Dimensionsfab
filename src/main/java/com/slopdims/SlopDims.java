@@ -16,6 +16,8 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -158,6 +160,12 @@ public final class SlopDims implements ModInitializer {
             .instabreak()
             .lightLevel(state -> 11)
             .sound(SoundType.GLASS));
+
+    /** Vanilla-traveling Nether portal that accepts non-rectangular frames. */
+    public static final Block FLEXIBLE_NETHER_PORTAL = registerBlockWithoutItem("flexible_nether_portal",
+        FlexibleNetherPortalBlock::new,
+        BlockBehaviour.Properties.of().noCollision().noOcclusion().noLootTable()
+            .lightLevel(state -> 11).sound(SoundType.GLASS));
 
     // ----------------------------------------------------------- Jumblewood
     public static final Block JUMBLEWOOD_LOG = registerBlock("jumblewood_log",
@@ -378,6 +386,8 @@ public final class SlopDims implements ModInitializer {
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
+        UseBlockCallback.EVENT.register(FlexibleNetherPortalIgniter::onUseBlock);
+
         ServerTickEvents.END_SERVER_TICK.register(AlphaIsland::tick);
         ServerTickEvents.END_SERVER_TICK.register(EmeraldPrestige::tick);
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
