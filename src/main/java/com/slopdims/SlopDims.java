@@ -389,6 +389,7 @@ public final class SlopDims implements ModInitializer {
         SlopCreatures.initialize();
         SheldonVillage.initialize();
         SlopDungeons.initialize();
+        PompelmoosePass.initialize();
         registerVanillaCreativeTabs();
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
