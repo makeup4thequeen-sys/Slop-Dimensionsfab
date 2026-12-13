@@ -51,12 +51,12 @@ public final class PompelmoosePass {
             int height=8+r.nextInt(7)+(12-Math.abs(dz))/2;
             for(int h=0;h<height;h++) for(int depth=0;depth<3;depth++)
                 level.setBlock(new BlockPos(rx+side*depth,gy+h,rz),
-                    h%4==0?Blocks.WHITE_TERRACOTTA.defaultBlockState():Blocks.RED_TERRACOTTA.defaultBlockState(),3);
+                    h%4==0?Blocks.CALCITE.defaultBlockState():Blocks.RED_SANDSTONE.defaultBlockState(),3);
             for(int cap=0;cap<3;cap++) level.setBlock(new BlockPos(rx+side*cap,gy+height,rz),Blocks.CALCITE.defaultBlockState(),3);
         }
         // Stone gateway marking the narrow pass.
         for(int side:new int[]{-3,3}) for(int h=0;h<6;h++)
-            level.setBlock(new BlockPos(x+side,y+h,z),Blocks.RED_SANDSTONE_BRICKS.defaultBlockState(),3);
+            level.setBlock(new BlockPos(x+side,y+h,z),Blocks.RED_SANDSTONE.defaultBlockState(),3);
         for(int dx=-3;dx<=3;dx++) level.setBlock(new BlockPos(x+dx,y+6,z),Blocks.SMOOTH_RED_SANDSTONE.defaultBlockState(),3);
         // A tiny abandoned camp beside the trail.
         level.setBlock(new BlockPos(x+7,y,z+7),Blocks.CAMPFIRE.defaultBlockState(),3);
