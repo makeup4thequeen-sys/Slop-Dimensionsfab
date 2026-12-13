@@ -1,8 +1,8 @@
 {
-  "type": "minecraft:the_nether",
+  "type": "minecraft:overworld",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:nether",
+    "settings": "minecraft:overworld",
     "biome_source": {
       "type": "minecraft:fixed",
       "biome": "minecraft:frozen_peaks"
