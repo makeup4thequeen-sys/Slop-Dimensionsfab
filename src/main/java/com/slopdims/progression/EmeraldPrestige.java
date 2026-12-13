@@ -30,9 +30,10 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 public final class EmeraldPrestige {
     private static final String OBJECTIVE_NAME = "slopdims_rank";
-    private static final int[] COSTS = {0, 100, 200, 350, 600, 1000};
+    private static final int[] COSTS = {0, 100, 200, 350, 600, 1000, 1750, 3000, 5000, 8000, 12000};
     private static final String[] NAMES = {
-        "Basic", "Copper", "Silver", "Gold", "Diamond", "Emerald Elite"
+        "Basic", "Copper", "Silver", "Gold", "Diamond", "Emerald Elite",
+        "Obsidian", "Netherite", "Celestial", "Ascendant", "Slop Legend"
     };
     private static final Identifier HEALTH_MODIFIER = Identifier.fromNamespaceAndPath(SlopDims.MOD_ID, "prestige_health");
     private static final Identifier SPEED_MODIFIER = Identifier.fromNamespaceAndPath(SlopDims.MOD_ID, "prestige_speed");
@@ -60,11 +61,15 @@ public final class EmeraldPrestige {
         Objective objective = objective(player.level().getServer());
         ScoreAccess score = player.level().getServer().getScoreboard()
             .getOrCreatePlayerScore(player, objective);
-        return Math.max(0, Math.min(5, score.get()));
+        return Math.max(0, Math.min(NAMES.length - 1, score.get()));
     }
 
     public static String getRankName(int rank) {
-        return NAMES[Math.max(0, Math.min(5, rank))];
+        return NAMES[Math.max(0, Math.min(NAMES.length - 1, rank))];
+    }
+
+    public static int getRankCost(int rank) {
+        return COSTS[Math.max(1, Math.min(COSTS.length - 1, rank))];
     }
 
     public static int boostExperience(ServerPlayer player, int amount) {
@@ -94,7 +99,7 @@ public final class EmeraldPrestige {
 
         if (health != null) {
             health.removeModifier(HEALTH_MODIFIER);
-            double bonus = rank >= 5 ? 4.0 : rank >= 3 ? 2.0 : 0.0;
+            double bonus = rank >= 10 ? 8.0 : rank >= 7 ? 6.0 : rank >= 5 ? 4.0 : rank >= 3 ? 2.0 : 0.0;
             if (bonus > 0) {
                 health.addPermanentModifier(new AttributeModifier(
                     HEALTH_MODIFIER, bonus, Operation.ADD_VALUE));
@@ -102,7 +107,7 @@ public final class EmeraldPrestige {
         }
         if (speed != null) {
             speed.removeModifier(SPEED_MODIFIER);
-            double bonus = rank >= 5 ? 0.06 : rank >= 4 ? 0.03 : 0.0;
+            double bonus = rank >= 10 ? 0.12 : rank >= 8 ? 0.09 : rank >= 5 ? 0.06 : rank >= 4 ? 0.03 : 0.0;
             if (bonus > 0) {
                 speed.addPermanentModifier(new AttributeModifier(
                     SPEED_MODIFIER, bonus, Operation.ADD_MULTIPLIED_BASE));
@@ -113,7 +118,7 @@ public final class EmeraldPrestige {
 
     public static boolean purchase(ServerPlayer player, int requestedRank) {
         int currentRank = getRank(player);
-        if (requestedRank != currentRank + 1 || requestedRank < 1 || requestedRank > 5) {
+        if (requestedRank != currentRank + 1 || requestedRank < 1 || requestedRank >= NAMES.length) {
             player.sendSystemMessage(Component.literal(
                 "You must purchase ranks in order. Your current rank is " + getRankName(currentRank) + "."));
             return false;
@@ -138,7 +143,6 @@ public final class EmeraldPrestige {
             remaining = removeEmeralds(chest, remaining);
         }
         if (remaining != 0) {
-            // The pre-check and removal run in the same server tick; this is a defensive safeguard.
             player.sendSystemMessage(Component.literal("The emerald payment could not be completed."));
             return false;
         }
