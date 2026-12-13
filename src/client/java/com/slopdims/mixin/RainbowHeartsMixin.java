@@ -1,6 +1,5 @@
 package com.slopdims.mixin;
 
-import com.mojang.renderpearl.api.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
@@ -45,12 +44,34 @@ public abstract class RainbowHeartsMixin {
     @Redirect(method = "extractHeart",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
-    private void slopdims$tintFilledHearts(GuiGraphicsExtractor graphics, RenderPipeline pipeline,
+    private void slopdims$tintFilledHearts(GuiGraphicsExtractor graphics, @Coerce Object pipeline,
             Identifier sprite, int x, int y, int width, int height) {
-        if (slopdims$tintThisHeart) {
-            graphics.blitSprite(pipeline, sprite, x, y, width, height, slopdims$heartColor);
-        } else {
-            graphics.blitSprite(pipeline, sprite, x, y, width, height);
+        try {
+            if (slopdims$tintThisHeart) {
+                for (java.lang.reflect.Method method : graphics.getClass().getMethods()) {
+                    Class<?>[] parameters = method.getParameterTypes();
+                    if (method.getName().equals("blitSprite") && parameters.length == 7
+                            && parameters[1] == Identifier.class
+                            && parameters[2] == int.class && parameters[3] == int.class
+                            && parameters[4] == int.class && parameters[5] == int.class
+                            && parameters[6] == int.class) {
+                        method.invoke(graphics, pipeline, sprite, x, y, width, height, slopdims$heartColor);
+                        return;
+                    }
+                }
+            }
+            for (java.lang.reflect.Method method : graphics.getClass().getMethods()) {
+                Class<?>[] parameters = method.getParameterTypes();
+                if (method.getName().equals("blitSprite") && parameters.length == 6
+                        && parameters[1] == Identifier.class
+                        && parameters[2] == int.class && parameters[3] == int.class
+                        && parameters[4] == int.class && parameters[5] == int.class) {
+                    method.invoke(graphics, pipeline, sprite, x, y, width, height);
+                    return;
+                }
+            }
+        } catch (ReflectiveOperationException exception) {
+            throw new RuntimeException("Unable to render tinted heart", exception);
         }
     }
 }
