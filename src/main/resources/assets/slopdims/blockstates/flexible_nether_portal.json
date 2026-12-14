@@ -1,6 +1,0 @@
-{
-  "variants": {
-    "axis=x": { "model": "minecraft:block/nether_portal", "y": 90 },
-    "axis=z": { "model": "minecraft:block/nether_portal" }
-  }
-}
