@@ -451,6 +451,7 @@ public final class SlopDims implements ModInitializer {
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
+        ServerTickEvents.END_SERVER_TICK.register(MaceBoost::tick);
         // Use a persistent scoreboard value so the grant survives relogs and
         // applies to existing worlds without granting another token each join.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
