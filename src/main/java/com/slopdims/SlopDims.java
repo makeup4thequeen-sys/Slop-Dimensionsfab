@@ -227,6 +227,7 @@ public final class SlopDims implements ModInitializer {
         props -> new BucketItem(ALPHA_LAVA_STILL, props), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
     // ----------------------------------------------------------- status effects
+    // Popeyes Biscuit achievements are split between crafting and surviving Dry Mouth.
     public static final Holder<MobEffect> DRY_MOUTH = Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT, id("dry_mouth"),
         new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A) {
