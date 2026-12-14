@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {"id": "slopdims:popeyes_biscuit"},
+    "title": {"text": "Half a Popeye's Biscuit with No Water"},
+    "description": {"text": "Craft a Popeyes Biscuit. Hope you brought something to drink."},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:root",
+  "criteria": {
+    "craft_biscuit": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {"recipe_id": "slopdims:popeyes_biscuit"}
+    }
+  },
+  "rewards": {"experience": 50}
+}
