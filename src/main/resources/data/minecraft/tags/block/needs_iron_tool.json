@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "slopdims:rosite_ore"
+    "slopdims:rosite_ore",
+    "slopdims:deepslate_rosite_ore"
   ]
 }

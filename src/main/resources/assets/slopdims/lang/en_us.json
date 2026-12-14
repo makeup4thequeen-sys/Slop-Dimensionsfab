@@ -137,5 +137,8 @@
   "effect.slopdims.dry_mouth": "Dry Mouth",
   "painting.slopdims.wide_eyed_cat": "Wide-Eyed Cat",
   "painting.slopdims.uma_girl": "Uma Girl",
-  "painting.slopdims.rabbit_and_baby": "Rabbit and Baby"
+  "painting.slopdims.rabbit_and_baby": "Rabbit and Baby",
+  "block.slopdims.deepslate_rosite_ore": "Deepslate Rosite Ore",
+  "block.slopdims.deepslate_chaosium_ore": "Deepslate Chaosium Ore",
+  "block.slopdims.deepslate_heart_crystal_ore": "Deepslate Heart Crystal Ore"
 }

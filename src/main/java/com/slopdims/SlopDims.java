@@ -111,6 +111,20 @@ public final class SlopDims implements ModInitializer {
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(4.0F, 4.0F)
             .requiresCorrectToolForDrops().sound(SoundType.AMETHYST));
 
+    // Deepslate counterparts for Overworld ores only. Hell Slop remains Nether-only.
+    public static final Block DEEPSLATE_ROSITE_ORE = registerBlock("deepslate_rosite_ore",
+        props -> new DropExperienceBlock(UniformInt.of(3, 7), props),
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4.5F, 4.5F)
+            .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+    public static final Block DEEPSLATE_CHAOSIUM_ORE = registerBlock("deepslate_chaosium_ore",
+        props -> new DropExperienceBlock(UniformInt.of(4, 9), props),
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(5.5F, 5.5F)
+            .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+    public static final Block DEEPSLATE_HEART_CRYSTAL_ORE = registerBlock("deepslate_heart_crystal_ore",
+        props -> new DropExperienceBlock(UniformInt.of(1, 3), props),
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4.5F, 4.5F)
+            .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+
     // ----------------------------------------------------------- alpha blocks
     // Built from textures from the old Alpha era. They make up the Alpha island in The Jumble.
     public static final Block ALPHA_GRASS = registerBlock("alpha_grass", Block::new,
@@ -394,6 +408,11 @@ public final class SlopDims implements ModInitializer {
     // ---------------------------------------------------------------- travel
     private static final ResourceKey<PlacedFeature> HELL_SLOP_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("hell_slop_ore"));
     private static final ResourceKey<PlacedFeature> HEART_CRYSTAL_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("heart_crystal_ore"));
+    private static final ResourceKey<PlacedFeature> ROSITE_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("rosite_ore"));
+    private static final ResourceKey<PlacedFeature> CHAOSIUM_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("chaosium_ore"));
+    private static final ResourceKey<PlacedFeature> DEEPSLATE_ROSITE_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("deepslate_rosite_ore"));
+    private static final ResourceKey<PlacedFeature> DEEPSLATE_CHAOSIUM_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("deepslate_chaosium_ore"));
+    private static final ResourceKey<PlacedFeature> DEEPSLATE_HEART_CRYSTAL_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, id("deepslate_heart_crystal_ore"));
     private static final ResourceKey<Level> BLOSSOMLANDS = ResourceKey.create(Registries.DIMENSION, id("blossomlands"));
     static final ResourceKey<Level> JUMBLE = ResourceKey.create(Registries.DIMENSION, id("jumble"));
     static final ResourceKey<Level> WONDERLAND = ResourceKey.create(Registries.DIMENSION, id("wonderland"));
@@ -420,6 +439,11 @@ public final class SlopDims implements ModInitializer {
     public void onInitialize() {
         BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.UNDERGROUND_ORES, HELL_SLOP_PLACED_FEATURE);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, HEART_CRYSTAL_PLACED_FEATURE);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, ROSITE_PLACED_FEATURE);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, CHAOSIUM_PLACED_FEATURE);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_ROSITE_PLACED_FEATURE);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_CHAOSIUM_PLACED_FEATURE);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_HEART_CRYSTAL_PLACED_FEATURE);
         SlopCreatures.initialize();
         registerVanillaCreativeTabs();
         // Registration happens in the static initializers above, which run when
