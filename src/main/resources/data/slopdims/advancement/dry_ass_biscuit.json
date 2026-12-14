@@ -19,7 +19,7 @@
     "craft_biscuit": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "slopdims:popeyes_biscuit"
+        "recipes": ["slopdims:popeyes_biscuit"]
       }
     }
   }
