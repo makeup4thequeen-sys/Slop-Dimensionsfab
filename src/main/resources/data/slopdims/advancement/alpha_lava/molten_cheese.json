@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:alpha_lava_bucket"
+    },
+    "title": {
+      "text": "Molten Cheese"
+    },
+    "description": {
+      "text": "Pick up Alpha Lava in a bucket."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:root",
+  "criteria": {
+    "picked_up_alpha_lava": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "slopdims:alpha_lava_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

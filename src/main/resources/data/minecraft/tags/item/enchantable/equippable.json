@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "slopdims:slopsteel_helmet",
+    "slopdims:slopsteel_chestplate",
+    "slopdims:slopsteel_leggings",
+    "slopdims:slopsteel_boots"
+  ]
+}

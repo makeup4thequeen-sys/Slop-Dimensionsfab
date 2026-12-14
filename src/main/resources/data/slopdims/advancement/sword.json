@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:slopsteel_sword"
+    },
+    "title": {
+      "text": "Five Point Two Times Sharper"
+    },
+    "description": {
+      "text": "Craft a Slopsteel Sword."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:slopsteel_sword"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "slopdims:smith",
+  "rewards": {
+    "experience": 50
+  }
+}

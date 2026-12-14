@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:ender_pearl",
+    "minecraft:pink_petals",
+    "minecraft:cherry_sapling"
+  ],
+  "result": {
+    "id": "slopdims:blossom_key",
+    "count": 1
+  }
+}

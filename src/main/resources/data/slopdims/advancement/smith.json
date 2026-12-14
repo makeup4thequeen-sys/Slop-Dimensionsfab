@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:slopsteel_ingot"
+    },
+    "title": {
+      "text": "Slopsteel Smith"
+    },
+    "description": {
+      "text": "Combine a Rosite Gem and a Chaosium Gem into a Slopsteel Ingot."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:slopsteel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "slopdims:hopper",
+  "rewards": {
+    "experience": 75
+  }
+}

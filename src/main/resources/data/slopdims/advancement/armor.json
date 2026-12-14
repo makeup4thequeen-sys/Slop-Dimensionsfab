@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:slopsteel_chestplate"
+    },
+    "title": {
+      "text": "Fully Slopped"
+    },
+    "description": {
+      "text": "Own a full set of Slopsteel armor."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:slopsteel_helmet"
+          },
+          {
+            "items": "slopdims:slopsteel_chestplate"
+          },
+          {
+            "items": "slopdims:slopsteel_leggings"
+          },
+          {
+            "items": "slopdims:slopsteel_boots"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "slopdims:smith",
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "ELE",
+    "EEE"
+  ],
+  "key": {
+    "E": "minecraft:emerald",
+    "L": "minecraft:lantern"
+  },
+  "result": {
+    "id": "slopdims:green_lantern_ring",
+    "count": 1
+  }
+}

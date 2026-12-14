@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:popeyes_biscuit"
+    },
+    "title": {
+      "text": "Half a Popeye's Biscuit with No Water"
+    },
+    "description": {
+      "text": "Endure the full Dry Mouth effect without drinking water."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:root",
+  "criteria": {
+    "survived_dry_mouth": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

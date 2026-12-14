@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [{"texture": "slopdims:hellsteel"}],
+    "humanoid_leggings": [{"texture": "slopdims:hellsteel"}]
+  }
+}

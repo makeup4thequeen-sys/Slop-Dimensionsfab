@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:chaosium_gem"
+    },
+    "title": {
+      "text": "Chaos Mining"
+    },
+    "description": {
+      "text": "Mine a Chaosium Ore in The Jumble."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gem": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slopdims:chaosium_gem"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "slopdims:jumble/enter",
+  "rewards": {
+    "experience": 40
+  }
+}

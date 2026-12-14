@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "slopdims:block/hell_gate_portal"
+    },
+    "axis=z": {
+      "model": "slopdims:block/hell_gate_portal",
+      "y": 90
+    }
+  }
+}

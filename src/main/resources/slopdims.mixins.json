@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.slopdims.mixin",
+  "mixins": [
+    "ServerPlayerExperienceMixin",
+    "TripleChestPageMixin",
+    "DryMouthWaterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": []
+}

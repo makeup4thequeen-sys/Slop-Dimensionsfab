@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "slopdims:block/alpha_grass_top",
+    "side": "slopdims:block/alpha_grass_side",
+    "bottom": "slopdims:block/alpha_dirt"
+  }
+}

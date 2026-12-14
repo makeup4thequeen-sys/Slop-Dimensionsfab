@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "slopdims:jumblewood_log"
+  ],
+  "result": {
+    "id": "slopdims:jumblewood_planks",
+    "count": 4
+  }
+}

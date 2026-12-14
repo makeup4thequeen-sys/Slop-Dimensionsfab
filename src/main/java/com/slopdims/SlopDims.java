@@ -421,8 +421,6 @@ public final class SlopDims implements ModInitializer {
         BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.UNDERGROUND_ORES, HELL_SLOP_PLACED_FEATURE);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, HEART_CRYSTAL_PLACED_FEATURE);
         SlopCreatures.initialize();
-        SheldonVillage.initialize();
-        SlopDungeons.initialize();
         registerVanillaCreativeTabs();
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.

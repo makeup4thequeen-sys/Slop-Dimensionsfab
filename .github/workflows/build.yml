@@ -1,0 +1,29 @@
+# Builds the mod on GitHub so you don't need Java installed.
+# Runs on every push, and you can also start it by hand from the Actions tab.
+
+name: build
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: upload the mod jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: slopdims-mod-jar
+          path: build/libs/slopdims-2.0.0.jar
+          if-no-files-found: error

@@ -1,0 +1,17 @@
+{
+  "music_disc.admiring_you": {
+    "sounds": [
+      {
+        "name": "slopdims:admiring_you",
+        "stream": true
+      }
+    ]
+  },
+  "bazinga": {
+    "sounds": [
+      {
+        "name": "slopdims:bazinga"
+      }
+    ]
+  }
+}
