@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "slopdims:chaosium_ore"
+    "slopdims:chaosium_ore",
+    "slopdims:heart_crystal_ore",
+    "slopdims:deepslate_chaosium_ore",
+    "slopdims:deepslate_heart_crystal_ore"
   ]
 }
