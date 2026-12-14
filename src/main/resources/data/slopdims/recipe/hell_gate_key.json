@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "CNC",
+    "GEP"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "C": "minecraft:crying_obsidian",
+    "N": "minecraft:nether_star",
+    "G": "minecraft:ghast_tear",
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:blaze_powder"
+  },
+  "result": {
+    "id": "slopdims:hell_gate_key",
+    "count": 1
+  }
+}

@@ -17,6 +17,9 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.PlayerItemBreakEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.effect.MobEffects;
@@ -449,6 +452,31 @@ public final class SlopDims implements ModInitializer {
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
+        // Give each player one Rank Up Token per world save, including players
+        // joining worlds created before this feature was added.
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayer player = handler.player;
+            final String receivedTag = "slopdims_received_rank_up_token";
+            if (!player.getTags().contains(receivedTag)) {
+                ItemStack token = new ItemStack(RANK_UP_TOKEN);
+                if (!player.getInventory().add(token)) {
+                    player.drop(token, false);
+                }
+                player.addTag(receivedTag);
+            }
+        });
+
+        // Any axe breaking from durability loss awards a Triple Chest.
+        PlayerItemBreakEvents.BROKEN.register((player, brokenStack) -> {
+            if (brokenStack.getItem() instanceof AxeItem) {
+                ItemStack reward = new ItemStack(TRIPLE_CHEST);
+                if (!player.getInventory().add(reward)) {
+                    player.drop(reward, false);
+                }
+                player.sendSystemMessage(Component.literal("Your axe broke! You received a Triple Chest."));
+            }
+        });
+
         UseBlockCallback.EVENT.register(FlexibleNetherPortalIgniter::onUseBlock);
 
         ServerTickEvents.END_SERVER_TICK.register(AlphaIsland::tick);
