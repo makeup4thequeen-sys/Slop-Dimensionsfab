@@ -7,10 +7,8 @@
     "TripleChestPageMixin",
     "DryMouthWaterMixin"
   ],
-  "client": [
-    "RainbowHeartsMixin"
-  ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "client": []
 }

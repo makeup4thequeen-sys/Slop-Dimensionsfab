@@ -1,6 +1,6 @@
 {
   "variants": {
-    "axis=x": { "model": "slopdims:block/hell_gate_portal", "y": 90 },
-    "axis=z": { "model": "slopdims:block/hell_gate_portal" }
+    "axis=x": { "model": "minecraft:block/nether_portal", "y": 90 },
+    "axis=z": { "model": "minecraft:block/nether_portal" }
   }
 }
