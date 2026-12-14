@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Colors filled player hearts according to the player's maximum health. */
+/** Tints filled health hearts according to the player's maximum-health row count. */
 @Mixin(Hud.class)
 public abstract class RainbowHeartsMixin {
     private static int slopdims$heartColor = 0xFFFF3030;
@@ -24,13 +24,13 @@ public abstract class RainbowHeartsMixin {
             boolean blink, CallbackInfo ci) {
         int rows = Math.max(1, (int) Math.ceil(maxHealth / 20.0F));
         slopdims$heartColor = switch (Math.min(rows, 7)) {
-            case 1 -> 0xFFFF3030; // red
-            case 2 -> 0xFFFF9500; // orange
-            case 3 -> 0xFFFFFF20; // yellow
-            case 4 -> 0xFF35D04A; // green
-            case 5 -> 0xFF258CFF; // blue
-            case 6 -> 0xFF4B0082; // indigo
-            default -> 0xFFB040E8; // violet
+            case 1 -> 0xFFFF3030;
+            case 2 -> 0xFFFF9500;
+            case 3 -> 0xFFFFFF20;
+            case 4 -> 0xFF35D04A;
+            case 5 -> 0xFF258CFF;
+            case 6 -> 0xFF4B0082;
+            default -> 0xFFB040E8;
         };
     }
 
@@ -70,6 +70,7 @@ public abstract class RainbowHeartsMixin {
                     return;
                 }
             }
+            throw new IllegalStateException("No compatible GuiGraphicsExtractor.blitSprite overload found");
         } catch (ReflectiveOperationException exception) {
             throw new RuntimeException("Unable to render tinted heart", exception);
         }
