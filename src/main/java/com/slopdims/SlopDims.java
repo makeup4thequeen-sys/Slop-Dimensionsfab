@@ -17,9 +17,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.fabric.api.event.player.PlayerItemBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.effect.MobEffects;
@@ -59,6 +57,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -452,28 +451,32 @@ public final class SlopDims implements ModInitializer {
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
-        // Give each player one Rank Up Token per world save, including players
-        // joining worlds created before this feature was added.
+        // Use a persistent scoreboard value so the grant survives relogs and
+        // applies to existing worlds without granting another token each join.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayer player = handler.player;
-            final String receivedTag = "slopdims_received_rank_up_token";
-            if (!player.getTags().contains(receivedTag)) {
+            net.minecraft.world.scores.Scoreboard scoreboard = server.getScoreboard();
+            net.minecraft.world.scores.Objective objective =
+                scoreboard.getObjective("slopdims_token_grant");
+            if (objective == null) {
+                objective = scoreboard.addObjective(
+                    "slopdims_token_grant",
+                    net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY,
+                    Component.literal("Slop Dimensions Token Grant"),
+                    net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER,
+                    false,
+                    null
+                );
+            }
+            net.minecraft.world.scores.ScoreAccess score =
+                scoreboard.getOrCreatePlayerScore(player, objective);
+            if (score.get() == 0) {
                 ItemStack token = new ItemStack(RANK_UP_TOKEN);
                 if (!player.getInventory().add(token)) {
-                    player.drop(token, false);
+                    player.level().addFreshEntity(new ItemEntity(
+                        player.level(), player.getX(), player.getY(), player.getZ(), token));
                 }
-                player.addTag(receivedTag);
-            }
-        });
-
-        // Any axe breaking from durability loss awards a Triple Chest.
-        PlayerItemBreakEvents.BROKEN.register((player, brokenStack) -> {
-            if (brokenStack.getItem() instanceof AxeItem) {
-                ItemStack reward = new ItemStack(TRIPLE_CHEST);
-                if (!player.getInventory().add(reward)) {
-                    player.drop(reward, false);
-                }
-                player.sendSystemMessage(Component.literal("Your axe broke! You received a Triple Chest."));
+                score.set(1);
             }
         });
 
