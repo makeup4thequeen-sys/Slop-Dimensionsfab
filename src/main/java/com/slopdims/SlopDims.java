@@ -232,11 +232,19 @@ public final class SlopDims implements ModInitializer {
         new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A) {
             @Override
             public boolean shouldApplyEffectTickThisTick(final int duration, final int amplifier) {
-                return duration % 40 == 0;
+                // Include the final tick so surviving the complete effect can award the challenge.
+                return duration <= 1 || duration % 40 == 0;
             }
 
             @Override
             public boolean applyEffectTick(final ServerLevel level, final LivingEntity entity, final int amplifier) {
+                // The final tick means the full 45-second effect elapsed without water.
+                if (entity instanceof ServerPlayer player && level.getServer() != null) {
+                    final var advancement = level.getServer().getAdvancements().get(id("popeyes_biscuit"));
+                    if (advancement != null) {
+                        player.getAdvancements().award(advancement, "survived_dry_mouth");
+                    }
+                }
                 // Dry Mouth removes half a heart every two seconds, but never
                 // reduces the affected entity below two hearts.
                 if (entity.getHealth() > 4.0F) {

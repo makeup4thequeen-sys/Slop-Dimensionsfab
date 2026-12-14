@@ -1,8 +1,14 @@
 {
   "display": {
-    "icon": {"id": "slopdims:popeyes_biscuit"},
-    "title": {"text": "Half a Popeye's Biscuit with No Water"},
-    "description": {"text": "Craft a Popeyes Biscuit. Hope you brought something to drink."},
+    "icon": {
+      "id": "slopdims:popeyes_biscuit"
+    },
+    "title": {
+      "text": "Half a Popeye's Biscuit with No Water"
+    },
+    "description": {
+      "text": "Endure the full Dry Mouth effect without drinking water."
+    },
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
@@ -10,10 +16,11 @@
   },
   "parent": "slopdims:root",
   "criteria": {
-    "craft_biscuit": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {"recipe_id": "slopdims:popeyes_biscuit"}
+    "survived_dry_mouth": {
+      "trigger": "minecraft:impossible"
     }
   },
-  "rewards": {"experience": 50}
+  "rewards": {
+    "experience": 50
+  }
 }

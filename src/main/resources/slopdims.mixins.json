@@ -4,7 +4,8 @@
   "package": "com.slopdims.mixin",
   "mixins": [
     "ServerPlayerExperienceMixin",
-    "TripleChestPageMixin"
+    "TripleChestPageMixin",
+    "DryMouthWaterMixin"
   ],
   "injectors": {
     "defaultRequire": 1
