@@ -229,7 +229,22 @@ public final class SlopDims implements ModInitializer {
     // ----------------------------------------------------------- status effects
     public static final Holder<MobEffect> DRY_MOUTH = Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT, id("dry_mouth"),
-        new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A) {});
+        new MobEffect(MobEffectCategory.HARMFUL, 0xD6B36A) {
+            @Override
+            public boolean shouldApplyEffectTickThisTick(final int duration, final int amplifier) {
+                return duration % 40 == 0;
+            }
+
+            @Override
+            public boolean applyEffectTick(final ServerLevel level, final LivingEntity entity, final int amplifier) {
+                // Dry Mouth removes half a heart every two seconds, but never
+                // reduces the affected entity below two hearts.
+                if (entity.getHealth() > 4.0F) {
+                    entity.setHealth(Math.max(4.0F, entity.getHealth() - 1.0F));
+                }
+                return true;
+            }
+        });
 
     public static final Holder<MobEffect> SPINAL_SURGE = Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT, id("spinal_surge"),
