@@ -53,7 +53,7 @@ public final class ShrineScrollControlify {
     }
 
     public static void tick(Minecraft minecraft) {
-        if (!(minecraft.screen instanceof ShrineScrollControlTarget target)) {
+        if (!(minecraft.gui.screen() instanceof ShrineScrollControlTarget target)) {
             return;
         }
 
