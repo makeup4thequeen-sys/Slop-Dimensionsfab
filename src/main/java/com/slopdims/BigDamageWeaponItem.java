@@ -59,7 +59,7 @@ public final class BigDamageWeaponItem extends Item {
             return;
         }
         if (!player.getAbilities().instabuild
-                || !player.getServer().getPlayerList().isOp(player.getGameProfile())) {
+                || !level.getServer().getPlayerList().isOp(player.getGameProfile())) {
             return;
         }
 
