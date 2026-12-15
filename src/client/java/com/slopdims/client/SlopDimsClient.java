@@ -14,10 +14,23 @@ import net.minecraft.util.ARGB;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import com.slopdims.SlopDims;
 import com.slopdims.SlopCreatures;
+import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.ItemStack;
 
 public final class SlopDimsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        // SCP-426 rewrites the carrier's own outgoing chat into the toaster's first-person voice.
+        ClientSendMessageEvents.MODIFY_CHAT.register(message -> {
+            final var player = Minecraft.getInstance().player;
+            if (player == null || !player.getInventory().contains(new ItemStack(SlopDims.SCP_426))) {
+                return message;
+            }
+            return message
+                .replaceAll("(?i)\\b(a|an|the|my)\\s+toasters?\\b", "me")
+                .replaceAll("(?i)\\btoasters?\\b", "me");
+        });
         FluidRenderingRegistry.register(
             SlopDims.ALPHA_LAVA_STILL,
             SlopDims.ALPHA_LAVA_FLOWING,

@@ -232,6 +232,8 @@ public final class SlopDims implements ModInitializer {
         new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
     public static final Item MODEL_TRAIN = registerItem("model_train", Item::new, new Item.Properties().stacksTo(1));
     public static final Item GEIGER_COUNTER = registerItem("geiger_counter", Item::new, new Item.Properties().stacksTo(1));
+    /** SCP-426: the toaster that makes its carrier speak as the toaster itself. */
+    public static final Item SCP_426 = registerItem("scp_426", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
     public static final Item GREEN_LANTERN_RING = registerItem("green_lantern_ring", Item::new, new Item.Properties().stacksTo(1));
     public static final FlowingFluid ALPHA_LAVA_FLOWING = Registry.register(BuiltInRegistries.FLUID,
         ResourceKey.create(Registries.FLUID, id("flowing_alpha_lava")), new AlphaLavaFluid.Flowing());
@@ -550,7 +552,7 @@ public final class SlopDims implements ModInitializer {
             entries.accept(HEART_CRYSTAL); entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
             entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(POPEYES_BISCUIT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY); entries.accept(HELL_GATE_KEY);
-            entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
+            entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(SCP_426); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
             entries.accept(SLOPSTEEL_PICKAXE); entries.accept(SLOPSTEEL_AXE); entries.accept(SLOPSTEEL_SHOVEL); entries.accept(SLOPSTEEL_HOE);

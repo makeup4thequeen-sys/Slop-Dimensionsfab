@@ -141,5 +141,6 @@
   "block.slopdims.deepslate_rosite_ore": "Deepslate Rosite Ore",
   "block.slopdims.deepslate_chaosium_ore": "Deepslate Chaosium Ore",
   "block.slopdims.deepslate_heart_crystal_ore": "Deepslate Heart Crystal Ore",
-  "slopdims.category.shrine_scroll": "Shrine Scroll Abilities"
+  "slopdims.category.shrine_scroll": "Shrine Scroll Abilities",
+  "item.slopdims.scp_426": "SCP-426"
 }
