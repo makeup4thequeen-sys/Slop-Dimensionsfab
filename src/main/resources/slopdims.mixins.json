@@ -5,7 +5,7 @@
   "mixins": [
     "ServerPlayerExperienceMixin",
     "TripleChestPageMixin",
-    "DryMouthWaterMixin",
+    "DryMouthWaterMixin"
   ],
   "injectors": {
     "defaultRequire": 1
