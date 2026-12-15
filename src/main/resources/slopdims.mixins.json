@@ -6,7 +6,6 @@
     "ServerPlayerExperienceMixin",
     "TripleChestPageMixin",
     "DryMouthWaterMixin",
-    "MaceItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
