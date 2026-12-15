@@ -27,7 +27,6 @@ public final class MaceBoost {
         Vec3 current = player.getDeltaMovement();
         player.setDeltaMovement(current.x, LAUNCH_VELOCITY, current.z);
         player.fallDistance = 0.0F;
-        player.hurtMarked = true;
         PENDING_LANDINGS.add(player.getUUID());
         HAS_BEEN_AIRBORNE.remove(player.getUUID());
     }
@@ -49,11 +48,10 @@ public final class MaceBoost {
     }
 
     private static void windBurst(ServerPlayer player) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = (ServerLevel) player.level();
         Vec3 motion = player.getDeltaMovement();
         player.setDeltaMovement(motion.x, LANDING_BURST_VELOCITY, motion.z);
         player.fallDistance = 0.0F;
-        player.hurtMarked = true;
 
         AABB area = player.getBoundingBox().inflate(6.0D, 3.0D, 6.0D);
         for (Entity entity : level.getEntities(player, area, Entity::isAlive)) {
@@ -62,12 +60,11 @@ public final class MaceBoost {
             if (horizontal.lengthSqr() < 0.0001D) horizontal = new Vec3(0.0D, 0.0D, 1.0D);
             horizontal = horizontal.normalize().scale(1.35D);
             entity.push(horizontal.x, 0.85D, horizontal.z);
-            entity.hurtMarked = true;
         }
 
         level.sendParticles(ParticleTypes.GUST_EMITTER_LARGE,
                 player.getX(), player.getY() + 0.15D, player.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        level.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST,
+        level.playSound(null, player, SoundEvents.WIND_CHARGE_BURST,
                 SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 }

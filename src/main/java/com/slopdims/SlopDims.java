@@ -447,6 +447,7 @@ public final class SlopDims implements ModInitializer {
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_CHAOSIUM_PLACED_FEATURE);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_HEART_CRYSTAL_PLACED_FEATURE);
         SlopCreatures.initialize();
+        PompelmoosePass.initialize();
         registerVanillaCreativeTabs();
         // Registration happens in the static initializers above, which run when
         // Fabric loads this class. Here we hook up portals and the Fire drop.
