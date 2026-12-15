@@ -241,7 +241,14 @@ for x in (26,28,30,34,36,38):
 fill(30,2,47,34,2,49,DEEPSLATE_BRICK)
 fill(31,3,48,33,4,48,POLISHED)
 put(32,5,48,SOUL_LANTERN)
-fill(28,2,53,36,6,53,DARK)
+fill(28,2,53,31,6,53,DARK)
+fill(34,2,53,36,6,53,DARK)
+fill(28,5,53,36,6,53,DARK)
+# Double door through the archive screen leads to the concealed floor hatch.
+put(32,2,53,door("lower","left"))
+put(32,3,53,door("upper","left"))
+put(33,2,53,door("lower","right"))
+put(33,3,53,door("upper","right"))
 for x in (29,35):
     fill(x,2,52,x,5,52,BOOKSHELF)
 put(34,2,54,BARREL)
