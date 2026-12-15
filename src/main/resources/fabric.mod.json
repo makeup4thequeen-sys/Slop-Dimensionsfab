@@ -15,6 +15,9 @@
     ],
     "client": [
       "com.slopdims.client.SlopDimsClient"
+    ],
+    "controlify": [
+      "com.slopdims.client.controlify.SlopDimsControlifyEntrypoint"
     ]
   },
   "depends": {
@@ -23,6 +26,12 @@
     "java": ">=25",
     "fabric-api": "*",
     "trinkets_updated": "*"
+  },
+  "breaks": {
+    "controlify": "<4.0.0-"
+  },
+  "suggests": {
+    "controlify": ">=4.0.0"
   },
   "mixins": [
     "slopdims.mixins.json"

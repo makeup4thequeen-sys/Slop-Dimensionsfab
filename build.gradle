@@ -19,6 +19,10 @@ repositories {
 		name = 'Nucleoid'
 		url = 'https://maven.nucleoid.xyz/releases'
 	}
+	maven {
+		name = 'Controlify'
+		url = 'https://maven.isxander.dev/releases'
+	}
 }
 
 dependencies {
@@ -26,6 +30,11 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Compile against Controlify's common API without bundling it. The integration
+	// is loaded only through Controlify's optional entrypoint.
+	compileOnly("dev.isxander:controlify:4.0.0+mc26.3") {
+		capabilities { requireCapability("dev.isxander:controlify-common") }
+	}
 }
 
 def wanderingTravelerGeneratedResources = layout.buildDirectory.dir("generated/wanderingtraveler")

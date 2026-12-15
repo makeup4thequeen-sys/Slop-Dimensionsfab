@@ -1,0 +1,8 @@
+{
+  "defaults": {
+    "slopdims:shrine_scroll_previous": ["controlify:button/dpad_up"],
+    "slopdims:shrine_scroll_next": ["controlify:button/dpad_down"],
+    "slopdims:shrine_scroll_confirm": ["controlify:button/south"],
+    "slopdims:shrine_scroll_cancel": ["controlify:button/east"]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "slopdims:shrine_scroll_previous": { "type": "pulse", "gesture": "tap" },
+  "slopdims:shrine_scroll_next": { "type": "pulse", "gesture": "tap" },
+  "slopdims:shrine_scroll_confirm": { "type": "pulse", "gesture": "tap" },
+  "slopdims:shrine_scroll_cancel": { "type": "pulse", "gesture": "tap" }
+}
