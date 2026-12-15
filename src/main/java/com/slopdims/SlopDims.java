@@ -339,6 +339,16 @@ public final class SlopDims implements ModInitializer {
     public static final Item SLOPSTEEL_BOOTS = registerItem("slopsteel_boots", Item::new,
         new Item.Properties().humanoidArmor(SlopMaterials.ARMOR, ArmorType.BOOTS).fireResistant().rarity(Rarity.EPIC));
 
+    // Jujutsu weapons use authored 3D item geometry; both are below Sword of Rupture (EA).
+    public static final Item PLAYFUL_CLOUD = registerItem("playful_cloud", Item::new,
+        new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL,
+            SlopMaterials.damage(12.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.8F)
+            .fireResistant().rarity(Rarity.EPIC));
+    public static final Item INVERTED_SPEAR_OF_HEAVEN = registerItem("inverted_spear_of_heaven", Item::new,
+        new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL,
+            SlopMaterials.damage(8.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F)
+            .fireResistant().rarity(Rarity.EPIC));
+
     public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", LegendaryItem::new,
         new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
     public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", LegendaryItem::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
@@ -395,7 +405,7 @@ public final class SlopDims implements ModInitializer {
                     ALPHA_LEAF.asItem(), ALPHA_COBBLESTONE.asItem(),
                     SLOPSTEEL_SWORD, SLOPSTEEL_PICKAXE, SLOPSTEEL_AXE, SLOPSTEEL_SHOVEL, SLOPSTEEL_HOE,
                     SLOPSTEEL_HELMET, SLOPSTEEL_CHESTPLATE, SLOPSTEEL_LEGGINGS, SLOPSTEEL_BOOTS,
-                    SWORD_OF_RUPTURE_EA, HELLSTEEL_SWORD, HELLSTEEL_PICKAXE, HELLSTEEL_AXE, HELLSTEEL_SHOVEL, HELLSTEEL_HOE,
+                    SWORD_OF_RUPTURE_EA, PLAYFUL_CLOUD, INVERTED_SPEAR_OF_HEAVEN, HELLSTEEL_SWORD, HELLSTEEL_PICKAXE, HELLSTEEL_AXE, HELLSTEEL_SHOVEL, HELLSTEEL_HOE,
                     HELLSTEEL_HELMET, HELLSTEEL_CHESTPLATE, HELLSTEEL_LEGGINGS, HELLSTEEL_BOOTS, NETHERRACK_CREEPER_SPAWN_EGG,
                     PETAL_STALKER_SPAWN_EGG, THORNBACK_SPAWN_EGG, NECTAR_WISP_SPAWN_EGG,
                     BRIARLING_SPAWN_EGG, ROSEGUARD_SPAWN_EGG, STATIC_HOUND_SPAWN_EGG,
@@ -547,7 +557,7 @@ public final class SlopDims implements ModInitializer {
             entries.accept(HELLSTEEL_PICKAXE); entries.accept(HELLSTEEL_AXE); entries.accept(HELLSTEEL_SHOVEL); entries.accept(HELLSTEEL_HOE);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(SLOPSTEEL_SWORD); entries.accept(SWORD_OF_RUPTURE_EA); entries.accept(HELLSTEEL_SWORD);
+            entries.accept(SLOPSTEEL_SWORD); entries.accept(SWORD_OF_RUPTURE_EA); entries.accept(PLAYFUL_CLOUD); entries.accept(INVERTED_SPEAR_OF_HEAVEN); entries.accept(HELLSTEEL_SWORD);
             entries.accept(SLOPSTEEL_HELMET); entries.accept(SLOPSTEEL_CHESTPLATE); entries.accept(SLOPSTEEL_LEGGINGS); entries.accept(SLOPSTEEL_BOOTS);
             entries.accept(HELLSTEEL_HELMET); entries.accept(HELLSTEEL_CHESTPLATE); entries.accept(HELLSTEEL_LEGGINGS); entries.accept(HELLSTEEL_BOOTS);
         });

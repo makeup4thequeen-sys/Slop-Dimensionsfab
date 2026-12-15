@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I ",
+    "PBP",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:prismarine_shard",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "slopdims:playful_cloud",
+    "count": 1
+  }
+}
