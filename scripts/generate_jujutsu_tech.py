@@ -80,11 +80,24 @@ def slab(block_id,typ="bottom"):
 def door(half,hinge):
     return state("minecraft:dark_oak_door",facing="north",half=half,hinge=hinge,open="false",powered="false")
 
-W,H,D=65,24,61
+def trapdoor(facing="north",half="top",opened="false"):
+    return state("minecraft:spruce_trapdoor",facing=facing,half=half,open=opened,powered="false",waterlogged="false")
+
+W,H,D=65,29,61
+Y_OFFSET=5
 blocks={}
-def put(x,y,z,s):
+def put_raw(x,y,z,s):
     if 0<=x<W and 0<=y<H and 0<=z<D:
         blocks[(x,y,z)]=s
+def put(x,y,z,s):
+    put_raw(x,y+Y_OFFSET,z,s)
+def fill_raw(x1,y1,z1,x2,y2,z2,s):
+    for x in range(x1,x2+1):
+        for y in range(y1,y2+1):
+            for z in range(z1,z2+1):
+                put_raw(x,y,z,s)
+def raw_air_box(x1,y1,z1,x2,y2,z2):
+    fill_raw(x1,y1,z1,x2,y2,z2,AIR)
 def fill(x1,y1,z1,x2,y2,z2,s):
     for x in range(x1,x2+1):
         for y in range(y1,y2+1):
@@ -231,7 +244,7 @@ put(32,5,48,SOUL_LANTERN)
 fill(28,2,53,36,6,53,DARK)
 for x in (29,35):
     fill(x,2,52,x,5,52,BOOKSHELF)
-put(32,2,54,BARREL)
+put(34,2,54,BARREL)
 put(32,3,54,CHAIN); put(32,4,54,SOUL_LANTERN)
 
 # Covered connecting walkways between the wings and the central yard.
@@ -263,6 +276,40 @@ fill(30,2,30,34,2,34,SPRUCE)
 put(32,3,32,SOUL_LANTERN)
 for x,z in ((29,29),(35,29),(29,35),(35,35)):
     put(x,2,z,RED)
+
+# Subterranean archive room, positioned below the surface-level main hall.
+# The structure anchor is offset five blocks below the heightmap; the academy
+# grounds are shifted up five blocks so this chamber is genuinely underground.
+fill_raw(25,0,45,41,0,56,DEEPSLATE_BRICK)
+raw_air_box(26,1,46,40,4,55)
+for y in range(1,5):
+    line_x(25,41,y,45,DEEPSLATE_BRICK)
+    line_x(25,41,y,56,DEEPSLATE_BRICK)
+    line_z(25,y,45,56,DEEPSLATE_BRICK)
+    line_z(41,y,45,56,DEEPSLATE_BRICK)
+fill_raw(25,5,45,41,5,56,DEEPSLATE)
+# The hidden floor hatch opens into a five-step stone stair.
+put_raw(32,6,54,trapdoor("north","top","false"))
+put_raw(32,5,54,stairs("minecraft:stone_brick_stairs","north"))
+put_raw(32,4,53,stairs("minecraft:stone_brick_stairs","north"))
+put_raw(32,3,52,stairs("minecraft:stone_brick_stairs","north"))
+put_raw(32,2,51,stairs("minecraft:stone_brick_stairs","north"))
+put_raw(32,1,50,stairs("minecraft:stone_brick_stairs","north"))
+# Clear the hatch opening through the main-hall floor and keep its approach free.
+put_raw(32,6,54,trapdoor("north","top","false"))
+put_raw(32,7,54,AIR)
+put_raw(32,8,54,AIR)
+# Ancient archive pedestal, lanterns, and storage waiting for the Shrine Scroll.
+fill_raw(31,1,48,33,1,50,DEEPSLATE_BRICK)
+fill_raw(31,2,49,33,2,49,STONE)
+put_raw(32,3,49,SOUL_LANTERN)
+put_raw(28,2,48,LANTERN)
+put_raw(38,2,48,LANTERN)
+put_raw(29,2,53,BOOKSHELF)
+put_raw(35,2,53,BOOKSHELF)
+put_raw(32,1,47,BARREL)
+put_raw(32,2,47,CHAIN)
+put_raw(32,3,47,SOUL_LANTERN)
 
 # Encode vanilla structure NBT.
 root=[
