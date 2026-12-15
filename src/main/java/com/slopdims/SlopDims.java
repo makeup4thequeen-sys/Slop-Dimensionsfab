@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.ItemEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -465,6 +466,17 @@ public final class SlopDims implements ModInitializer {
         // Fabric loads this class. Here we hook up portals and the Fire drop.
         ServerTickEvents.END_SERVER_TICK.register(SlopDims::tickTravel);
         ServerTickEvents.END_SERVER_TICK.register(MaceBoost::tick);
+        // Trigger the custom mace boost through Fabric's supported item-use event.
+        // Keep the client and server results aligned so the interaction reaches the server.
+        ItemEvents.USE.register((level, player, hand) -> {
+            if (player.getItemInHand(hand).is(Items.MACE)) {
+                if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+                    MaceBoost.launch(serverPlayer);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return null;
+        });
         // Use a persistent scoreboard value so the grant survives relogs and
         // applies to existing worlds without granting another token each join.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
