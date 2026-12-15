@@ -356,12 +356,10 @@ public final class SlopDims implements ModInitializer {
     // not converted through Minecraft's float-based attack damage attribute.
     public static final Item BIT_64_ERASER = registerItem("bit_64_eraser", props ->
         new BigDamageWeaponItem(props, BigDamageWeaponItem.MAX_SIGNED_LONG, false),
-        new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)
-            .sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F));
+        new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
     public static final Item TREY_VIGINTILLION_HEARTBUSTER = registerItem("trey_vigintillion_heartbuster", props ->
         new BigDamageWeaponItem(props, BigDamageWeaponItem.TREY_VIGINTILLION, true),
-        new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)
-            .sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F));
+        new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 
     public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", LegendaryItem::new,
         new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
