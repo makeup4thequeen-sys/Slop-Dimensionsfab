@@ -282,11 +282,10 @@ for x,z in ((29,29),(35,29),(29,35),(35,35)):
 # grounds are shifted up five blocks so this chamber is genuinely underground.
 fill_raw(25,0,45,41,0,56,DEEPSLATE_BRICK)
 raw_air_box(26,1,46,40,4,55)
-for y in range(1,5):
-    line_x(25,41,y,45,DEEPSLATE_BRICK)
-    line_x(25,41,y,56,DEEPSLATE_BRICK)
-    line_z(25,y,45,56,DEEPSLATE_BRICK)
-    line_z(41,y,45,56,DEEPSLATE_BRICK)
+fill_raw(25,1,45,41,4,45,DEEPSLATE_BRICK)
+fill_raw(25,1,56,41,4,56,DEEPSLATE_BRICK)
+fill_raw(25,1,45,25,4,56,DEEPSLATE_BRICK)
+fill_raw(41,1,45,41,4,56,DEEPSLATE_BRICK)
 fill_raw(25,5,45,41,5,56,DEEPSLATE)
 # The hidden floor hatch opens into a five-step stone stair.
 put_raw(32,6,54,trapdoor("north","top","false"))
