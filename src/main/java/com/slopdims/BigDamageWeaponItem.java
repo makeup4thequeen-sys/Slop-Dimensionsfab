@@ -6,6 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +60,7 @@ public final class BigDamageWeaponItem extends Item {
             return;
         }
         if (!player.getAbilities().instabuild
-                || !level.getServer().getPlayerList().isOp(player.getGameProfile())) {
+                || !level.getServer().getPlayerList().isOp(new NameAndId(player.getGameProfile()))) {
             return;
         }
 
