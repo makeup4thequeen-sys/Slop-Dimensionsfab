@@ -259,7 +259,9 @@ public final class SlopDims implements ModInitializer {
             @Override
             public boolean applyEffectTick(final ServerLevel level, final LivingEntity entity, final int amplifier) {
                 // The final tick means the full 45-second effect elapsed without water.
-                if (entity instanceof ServerPlayer player && level.getServer() != null) {
+                final var dryMouth = entity.getEffect(DRY_MOUTH);
+                if (dryMouth != null && dryMouth.getDuration() <= 1
+                        && entity instanceof ServerPlayer player && level.getServer() != null) {
                     final var advancement = level.getServer().getAdvancements().get(id("popeyes_biscuit"));
                     if (advancement != null) {
                         player.getAdvancements().award(advancement, "survived_dry_mouth");
