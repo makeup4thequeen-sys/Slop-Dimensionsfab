@@ -4,6 +4,7 @@ import java.math.BigInteger;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -47,24 +48,24 @@ public final class BigDamageWeaponItem extends Item {
     }
 
     /**
-     * Normal melee hit hook. Only an operator in Creative may unleash the
-     * configured value. Since both configured values exceed any representable
-     * vanilla mob/player health, a successful comparison resolves as a kill
-     * instead of passing an overflowing float through Minecraft's damage API.
+     * Server-authoritative melee hit. Minecraft 26.3 uses a void hit hook and
+     * requires the ServerLevel when killing an entity. Only server operators
+     * in Creative can activate these weapons.
      */
     @Override
-    public boolean hurtEnemy(final ItemStack stack, final LivingEntity target, final LivingEntity attacker) {
-        if (attacker.level().isClientSide() || !(attacker instanceof ServerPlayer player)) {
-            return false;
+    public void hurtEnemy(final ItemStack stack, final LivingEntity target, final LivingEntity attacker) {
+        if (!(attacker instanceof ServerPlayer player)
+                || !(attacker.level() instanceof ServerLevel level)) {
+            return;
         }
-        if (!player.getAbilities().instabuild || !player.hasPermissions(2)) {
-            return false;
+        if (!player.getAbilities().instabuild
+                || !player.getServer().getPlayerList().isOp(player.getGameProfile())) {
+            return;
         }
 
         final BigInteger currentHealth = BigInteger.valueOf((long) Math.ceil(target.getHealth()));
         if (damage.compareTo(currentHealth) >= 0) {
-            target.kill();
+            target.kill(level);
         }
-        return false; // These weapons do not lose durability.
     }
 }
