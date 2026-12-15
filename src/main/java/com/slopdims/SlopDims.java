@@ -352,6 +352,17 @@ public final class SlopDims implements ModInitializer {
             SlopMaterials.damage(8.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F)
             .fireResistant().rarity(Rarity.EPIC));
 
+    // Admin-only extreme-damage weapons. The damage values are stored as BigInteger,
+    // not converted through Minecraft's float-based attack damage attribute.
+    public static final Item BIT_64_ERASER = registerItem("bit_64_eraser", props ->
+        new BigDamageWeaponItem(props, BigDamageWeaponItem.MAX_SIGNED_LONG, false),
+        new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)
+            .sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F));
+    public static final Item TREY_VIGINTILLION_HEARTBUSTER = registerItem("trey_vigintillion_heartbuster", props ->
+        new BigDamageWeaponItem(props, BigDamageWeaponItem.TREY_VIGINTILLION, true),
+        new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)
+            .sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F));
+
     public static final Item SWORD_OF_RUPTURE_EA = registerItem("sword_of_rupture_ea", LegendaryItem::new,
         new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(100.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
     public static final Item HELLSTEEL_SWORD = registerItem("hellsteel_sword", LegendaryItem::new, new Item.Properties().sword(SlopMaterials.HELLSTEEL_TOOL, SlopMaterials.damage(3.0F, SlopMaterials.HELLSTEEL_FACTOR), -2.4F).fireResistant());
@@ -572,6 +583,7 @@ public final class SlopDims implements ModInitializer {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.accept(SLOPSTEEL_SWORD); entries.accept(SWORD_OF_RUPTURE_EA); entries.accept(PLAYFUL_CLOUD); entries.accept(INVERTED_SPEAR_OF_HEAVEN); entries.accept(HELLSTEEL_SWORD);
+            entries.accept(BIT_64_ERASER); entries.accept(TREY_VIGINTILLION_HEARTBUSTER);
             entries.accept(SLOPSTEEL_HELMET); entries.accept(SLOPSTEEL_CHESTPLATE); entries.accept(SLOPSTEEL_LEGGINGS); entries.accept(SLOPSTEEL_BOOTS);
             entries.accept(HELLSTEEL_HELMET); entries.accept(HELLSTEEL_CHESTPLATE); entries.accept(HELLSTEEL_LEGGINGS); entries.accept(HELLSTEEL_BOOTS);
         });
