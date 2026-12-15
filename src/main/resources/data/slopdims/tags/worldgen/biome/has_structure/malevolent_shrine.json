@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "slopdims:chaos_fields",
-    "slopdims:static_wastes",
-    "slopdims:glitch_marsh"
-  ]
-}

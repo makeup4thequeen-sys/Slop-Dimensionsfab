@@ -47,19 +47,19 @@ tasks.register("generateWanderingTravelerTitles", Exec) {
 	environment "OUTPUT_DIR", wanderingTravelerGeneratedResources.get().asFile.absolutePath
 }
 
-def malevolentShrineGeneratedResources = layout.buildDirectory.dir("generated/malevolent_shrine")
-sourceSets.main.resources.srcDir(malevolentShrineGeneratedResources)
+def jujutsuTechGeneratedResources = layout.buildDirectory.dir("generated/jujutsu_tech")
+sourceSets.main.resources.srcDir(jujutsuTechGeneratedResources)
 
-tasks.register("generateMalevolentShrine", Exec) {
-	inputs.file("scripts/generate_malevolent_shrine.py")
-	outputs.file(malevolentShrineGeneratedResources.map { it.file("data/slopdims/structures/malevolent_shrine.nbt") })
-	commandLine "python3", "scripts/generate_malevolent_shrine.py"
-	environment "OUTPUT_FILE", malevolentShrineGeneratedResources.get().file("data/slopdims/structures/malevolent_shrine.nbt").asFile.absolutePath
+tasks.register("generateJujutsuTech", Exec) {
+	inputs.file("scripts/generate_jujutsu_tech.py")
+	outputs.file(jujutsuTechGeneratedResources.map { it.file("data/slopdims/structures/jujutsu_tech.nbt") })
+	commandLine "python3", "scripts/generate_jujutsu_tech.py"
+	environment "OUTPUT_FILE", jujutsuTechGeneratedResources.get().file("data/slopdims/structures/jujutsu_tech.nbt").asFile.absolutePath
 }
 
 processResources {
 	dependsOn tasks.named("generateWanderingTravelerTitles")
-	dependsOn tasks.named("generateMalevolentShrine")
+	dependsOn tasks.named("generateJujutsuTech")
 	def version = project.version
 	inputs.property "version", version
 
@@ -81,5 +81,5 @@ java {
 
 tasks.named("sourcesJar") {
 	dependsOn tasks.named("generateWanderingTravelerTitles")
-	dependsOn tasks.named("generateMalevolentShrine")
+	dependsOn tasks.named("generateJujutsuTech")
 }

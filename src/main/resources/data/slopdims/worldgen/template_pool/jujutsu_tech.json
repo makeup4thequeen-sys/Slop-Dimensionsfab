@@ -4,7 +4,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "slopdims:malevolent_shrine",
+        "location": "slopdims:jujutsu_tech",
         "processors": "minecraft:empty",
         "projection": "rigid"
       },
