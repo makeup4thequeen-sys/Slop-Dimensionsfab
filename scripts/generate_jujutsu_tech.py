@@ -17,6 +17,9 @@ def string_tag(name,value):
 def int_tag(name,value):
     return tag(3,name,struct.pack(">i",value))
 
+def long_tag(name,value):
+    return tag(4,name,struct.pack(">q",value))
+
 def int_array_tag(name,values):
     return tag(11,name,struct.pack(">i",len(values))+b"".join(struct.pack(">i",v) for v in values))
 
@@ -325,10 +328,18 @@ root=[
 ]
 palette_blocks=[]
 for (x,y,z),block_state in sorted(blocks.items(),key=lambda item:(item[0][1],item[0][2],item[0][0])):
-    palette_blocks.append(compound_payload([
+    block_tags = [
         int_tag("state",block_state),
         int_array_tag("pos",[x,y,z])
-    ]))
+    ]
+    # The sealed archive barrel rolls the Shrine Scroll loot table when opened.
+    if (x,y,z) == (32,1,47):
+        block_tags.append(tag(10,"nbt",compound_payload([
+            string_tag("id","minecraft:barrel"),
+            string_tag("LootTable","slopdims:chests/jujutsu_tech_archive"),
+            long_tag("LootTableSeed",0)
+        ])))
+    palette_blocks.append(compound_payload(block_tags))
 root.append(list_tag("blocks",10,palette_blocks))
 root.append(list_tag("entities",10,[]))
 raw=bytes([10])+nbt_name("")+compound_payload(root)
