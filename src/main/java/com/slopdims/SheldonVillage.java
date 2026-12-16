@@ -65,6 +65,14 @@ public final class SheldonVillage {
 
                     ensureSheldon(level, village.x, village.z, floorY + 1);
 
+                    // Discover the village only when the player gets close enough to see it.
+                    if (distanceSquared <= DISCOVER_RADIUS * DISCOVER_RADIUS) {
+                        final var advancement = server.getAdvancements()
+                            .get(SlopDims.id("jumble/sheldon_village"));
+                        if (advancement != null) {
+                            player.getAdvancements().award(advancement, "discovered");
+                        }
+                    }
                 }
             }
         }
