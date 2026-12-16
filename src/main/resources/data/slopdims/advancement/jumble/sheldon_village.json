@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "slopdims:jumblewood_planks"
+    },
+    "title": {
+      "text": "Welcome to Jumblewood"
+    },
+    "description": {
+      "text": "Discover Sheldon’s hidden village in The Jumble."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:jumble/enter",
+  "criteria": {
+    "discovered": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}
