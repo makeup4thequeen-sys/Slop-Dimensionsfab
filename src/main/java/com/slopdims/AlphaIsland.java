@@ -38,8 +38,10 @@ final class AlphaIsland {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (player.level() == jumbleLevel
                     && player.blockPosition().distSqr(new BlockPos(CENTER_X, SURFACE_Y, CENTER_Z)) <= 18 * 18) {
-                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
-                        "execute as " + player.getStringUUID() + " run advancement grant @s only slopdims:jumble/this_is_very_familiar");
+                    final var advancement = server.getAdvancements().get(SlopDims.id("jumble/this_is_very_familiar"));
+                    if (advancement != null) {
+                        player.getAdvancements().award(advancement, "discovered");
+                    }
                 }
             }
         }
