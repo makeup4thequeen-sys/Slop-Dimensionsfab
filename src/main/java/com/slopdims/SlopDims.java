@@ -226,6 +226,9 @@ public final class SlopDims implements ModInitializer {
     public static final Item HELL_GATE_KEY = registerItem("hell_gate_key", props -> new PortalKeyItem(props, HELL_GATE_PORTAL), new Item.Properties().stacksTo(1));
     public static final Item PIRATE_SHOP_TOKEN_2026 = registerItem("pirate_shop_token_2026", Item::new, new Item.Properties().stacksTo(2));
     public static final Item PIRATE_SHOP_TOKEN_2027 = registerItem("pirate_shop_token_2027", Item::new, new Item.Properties().stacksTo(2));
+    /** Mythic relic discovered in the sealed archive beneath Jujutsu Tech. */
+    public static final Item SHRINE_SCROLL = registerItem("shrine_scroll", ShrineScrollItem::new,
+        new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     /** The classic ingredient for chainmail armor. Found in Jumble and Bloom dungeon chests. */
     public static final Item FIRE = registerItem("fire", Item::new, new Item.Properties());
@@ -576,7 +579,7 @@ public final class SlopDims implements ModInitializer {
             entries.accept(HEART_CRYSTAL); entries.accept(ROSITE_GEM); entries.accept(CHAOSIUM_GEM); entries.accept(SLOPSTEEL_INGOT);
             entries.accept(HELL_SLOP); entries.accept(HELL_SLOP_INGOT); entries.accept(POPEYES_BISCUIT); entries.accept(HELLSTEEL_UPGRADE_SMITHING_TEMPLATE); entries.accept(RANK_UP_TOKEN); entries.accept(PIRATE_SHOP_TOKEN_2026); entries.accept(PIRATE_SHOP_TOKEN_2027); entries.accept(FIRE);
             entries.accept(BLOSSOM_KEY); entries.accept(JUMBLE_KEY); entries.accept(WONDERLAND_KEY); entries.accept(HELL_GATE_KEY);
-            entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(SCP_426); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET);
+            entries.accept(GREEN_LANTERN_RING); entries.accept(GEIGER_COUNTER); entries.accept(SCP_426); entries.accept(MODEL_TRAIN); entries.accept(ALPHA_LAVA_BUCKET); entries.accept(SHRINE_SCROLL);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
             entries.accept(SLOPSTEEL_PICKAXE); entries.accept(SLOPSTEEL_AXE); entries.accept(SLOPSTEEL_SHOVEL); entries.accept(SLOPSTEEL_HOE);
