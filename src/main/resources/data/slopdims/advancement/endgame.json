@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": { "id": "slopdims:hellsteel_chestplate" },
+    "title": { "text": "NOW THIS IS ENDGAME", "color": "dark_red" },
+    "description": {
+      "text": "Obtain a full set of Hellsteel armor and every Hellsteel tool. The world will answer with 100x mob health."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "slopdims:smith",
+  "criteria": {
+    "full_hellsteel_armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "slopdims:hellsteel_helmet" },
+          { "items": "slopdims:hellsteel_chestplate" },
+          { "items": "slopdims:hellsteel_leggings" },
+          { "items": "slopdims:hellsteel_boots" }
+        ]
+      }
+    },
+    "all_hellsteel_tools": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "slopdims:hellsteel_sword" },
+          { "items": "slopdims:hellsteel_pickaxe" },
+          { "items": "slopdims:hellsteel_axe" },
+          { "items": "slopdims:hellsteel_shovel" },
+          { "items": "slopdims:hellsteel_hoe" }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["full_hellsteel_armor"],
+    ["all_hellsteel_tools"]
+  ],
+  "rewards": { "experience": 1000 }
+}
