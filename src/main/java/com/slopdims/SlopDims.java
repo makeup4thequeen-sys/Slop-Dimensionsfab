@@ -474,6 +474,7 @@ public final class SlopDims implements ModInitializer {
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_CHAOSIUM_PLACED_FEATURE);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, DEEPSLATE_HEART_CRYSTAL_PLACED_FEATURE);
         SlopCreatures.initialize();
+        MobHealthScaling.initialize();
         PompelmoosePass.initialize();
         SheldonVillage.initialize();
         registerVanillaCreativeTabs();
